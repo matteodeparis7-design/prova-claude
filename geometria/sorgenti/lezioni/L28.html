@@ -1,0 +1,272 @@
+<div class="testata"><h1>Lezione 28 – Quadriche</h1>
+<div class="sotto">Geometria I · prof. Cifra · lezione del 3/12 · versione spiegata passo passo (dispensa 28a + appunti 28b)</div></div>
+
+<div class="box intro"><p><b>Di cosa parla la lezione, in breve.</b> Le <b>quadriche</b> sono le “coniche dello spazio”: superfici date da un'equazione di secondo grado in
+\(x,y,z\). Rifacciamo per loro lo stesso cammino delle coniche (lezioni 25–26): (1) si scrive l'equazione con una matrice \(A\), ora \(4\times4\); (2) \(|A|\) e il
+<b>rango</b> dicono se la quadrica è “sana” o spezzata; (3) guardando come la superficie va all'infinito la si classifica; (4) gli <b>autovalori</b> di \(A_{00}\)
+separano ellissoidi e iperboloidi; (5) il <b>segno di \(|A|\)</b> dice se i punti sono ellittici o iperbolici; (6) gli <b>invarianti</b> danno la forma canonica senza fare
+la rotazione. In fondo: esempio del professore, schema di classificazione ed esercizi.</p></div>
+
+<div class="box rip"><div class="tit">Ripasso: cosa serve sapere</div>
+<ul>
+<li><b>Rango</b> di una matrice: il numero massimo di righe indipendenti; in pratica, l'ordine del più grande minore (sottomatrice quadrata) con determinante \(\neq0\).</li>
+<li><b>Autovalori</b> di una matrice: le radici di \(\det(A_{00}-\lambda I)=0\). Il loro <b>prodotto</b> è il determinante e la loro <b>somma</b> è la traccia (somma della diagonale).</li>
+<li><b>Teorema spettrale</b>: una matrice <b>simmetrica</b> ha autovalori reali e una base ortonormale di autovettori. Usare quella base vuol dire <b>ruotare</b> gli assi, e
+nella nuova base la parte quadratica diventa \(\lambda_1X^2+\lambda_2Y^2+\lambda_3Z^2\), senza termini misti.</li>
+<li><b>Concordi</b> = stesso segno; <b>discordi</b> = segni diversi.</li>
+<li><b>Minore principale</b> \(2\times2\): il determinante che resta cancellando la riga e la colonna \(i\)-esima (è il complemento algebrico \(\alpha_{ii}\)).</li>
+</ul></div>
+
+<h2>1. L'equazione di una quadrica <span class="pp">28a p. 1</span></h2>
+<p>Una quadrica è l'insieme dei punti dello spazio che annullano un polinomio di secondo grado in \(x,y,z\). Come per le coniche, il polinomio si scrive con una
+matrice simmetrica; cambia solo la taglia: tre variabili più la costante, quindi \(4\times4\).</p>
+<div class="box def"><div class="tit">Quadrica.</div>
+<p>È il luogo dei punti \(P=(x,y,z)\) tali che
+\[(1,x,y,z)\,A\begin{pmatrix}1\\x\\y\\z\end{pmatrix}=0,\qquad A=\begin{pmatrix}a_{00}&a_{01}&a_{02}&a_{03}\\a_{01}&a_{11}&a_{12}&a_{13}\\a_{02}&a_{12}&a_{22}&a_{23}\\a_{03}&a_{13}&a_{23}&a_{33}\end{pmatrix},\]
+cioè, facendo i prodotti: \(\ a_{11}x^2+a_{22}y^2+a_{33}z^2+2a_{12}xy+2a_{13}xz+2a_{23}yz+2a_{01}x+2a_{02}y+2a_{03}z+a_{00}=0.\)
+Il blocco \(3\times3\) in basso a destra, \(A_{00}\), è la matrice della <b>parte quadratica</b> (il professore la chiama <b>hessiana</b>).</p></div>
+<p><b>Come si scrive \(A\), in pratica.</b> In alto a sinistra il termine noto. Nel resto della riga 0 e della colonna 0 la <b>metà</b> dei coefficienti di \(x,y,z\). In
+\(A_{00}\): sulla diagonale i coefficienti di \(x^2,y^2,z^2\), fuori diagonale la <b>metà</b> dei coefficienti di \(xy,xz,yz\).
+<i>Esempio</i>: la sfera di centro \((1,0,0)\) e raggio 2 è \((x-1)^2+y^2+z^2=4\), cioè \(x^2+y^2+z^2-2x-3=0\):
+\[A=\begin{pmatrix}-3&-1&0&0\\-1&1&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix},\qquad A_{00}=I,\qquad|A|=(-3\cdot1-(-1)(-1))\cdot1\cdot1=-4.\]</p>
+<p><b>Prima classificazione.</b> Come per le coniche: la quadrica è <b>generale</b> se \(|A|\neq0\), <b>degenere</b> se \(|A|=0\). La sfera è generale.</p>
+<div class="box att"><div class="tit">Novità rispetto alle coniche: il segno di \(|A|\) conta.</div>
+<p>Moltiplicando l'equazione per \(-1\) la superficie non cambia. Per una matrice \(4\times4\) anche il determinante non cambia: \(|-A|=(-1)^4|A|=|A|\) (ogni riga
+porta un fattore \(-1\), e sono quattro). Anche cambiando riferimento il segno resta, perché \(|A'|=|N|^2|A|\) e un quadrato è positivo. Quindi, a differenza delle
+coniche (matrice \(3\times3\), dove \((-1)^3=-1\) capovolge il segno), <b>il segno di \(|A|\) è una proprietà della superficie</b>: lo useremo nel §5.</p></div>
+
+<h2>2. Quadriche degeneri: il rango di \(A\) <span class="pp">28a p. 2 · 28b pp. 3–4</span></h2>
+<p>Quando \(|A|=0\) la quadrica è “malata”; il <b>rango</b> di \(A\) dice quanto:</p>
+<ul>
+<li>\(\operatorname{rg}A=3\): <b>semplicemente degenere</b>, è un <b>cono</b> (o un cilindro, vedi §3). È <b>irriducibile</b> (non si spezza).</li>
+<li>\(\operatorname{rg}A=2\): <b>doppiamente degenere</b>, una <b>coppia di piani distinti</b>. È <b>riducibile</b>.</li>
+<li>\(\operatorname{rg}A=1\): <b>triplamente degenere</b>, una <b>coppia di piani coincidenti</b> (un piano contato due volte). È <b>riducibile</b>.</li>
+</ul>
+<p><b>Riducibile</b> vuol dire che il polinomio si spezza nel prodotto di due fattori di primo grado, e un prodotto è zero quando lo è uno dei fattori: la quadrica è
+l'unione di due piani. <i>Esempi.</i> \(2xy=0\): la matrice ha solo \(a_{12}=a_{21}=1\), rango 2; sono i piani \(x=0\) e \(y=0\). \(\ x^2=0\): solo \(a_{11}=1\), rango 1;
+è il piano \(x=0\) contato due volte. Con rango 2 i piani possono anche essere paralleli (\(x^2-1=0\), cioè \(x=\pm1\)) o <b>immaginari</b> (\(x^2+y^2=0\): gli unici punti
+reali sono quelli con \(x=y=0\), cioè l'asse \(z\)).</p>
+<p>Il caso di rango 3 contiene in realtà due superfici diverse, il <b>cono</b> e il <b>cilindro</b>: per separarle bisogna guardare come la quadrica va all'infinito.</p>
+
+<h2>3. Classificazione affine: come va all'infinito <span class="pp">28a pp. 3–4 · 28b pp. 1–2</span></h2>
+<p><b>Idea semplice.</b> Lontano dall'origine (\(x,y,z\) grandissimi) i termini di grado 2 sono molto più grandi di quelli di grado 1 e del termine noto: “comanda” la
+<b>parte quadratica</b>. Quindi le <b>direzioni</b> \((l,m,n)\) lungo cui la superficie arriva all'infinito sono quelle in cui la parte quadratica si annulla:
+\[a_{11}l^2+a_{22}m^2+a_{33}n^2+2a_{12}lm+2a_{13}ln+2a_{23}mn=0.\]
+Questa equazione è una conica (nelle “direzioni”), detta <b>conica all'infinito</b> \(\mathcal C_\infty\), e la sua matrice è proprio \(A_{00}\).</p>
+<div class="box dim"><div class="tit">Come lo dice il professore (coordinate omogenee).</div>
+<p>Si scrive \(x=\frac{x_1}{x_0},\ y=\frac{x_2}{x_0},\ z=\frac{x_3}{x_0}\) e si moltiplica per \(x_0^2\): ogni termine di primo grado prende un fattore \(x_0\) e il termine noto un fattore
+\(x_0^2\). I punti “all'infinito” sono quelli con \(x_0=0\) (il <b>piano improprio</b>): ponendo \(x_0=0\) resta solo la parte quadratica, che è l'equazione di \(\mathcal C_\infty\).
+Un punto improprio \((0,l,m,n)\) è la direzione \((l,m,n)\): è la stessa cosa detta sopra.</p></div>
+<p>\(\mathcal C_\infty\) ha matrice \(A_{00}\), quindi (come per le coniche) è <b>generale</b> se \(|A_{00}|\neq0\) e <b>degenere</b> se \(|A_{00}|=0\). Da qui la tabella:</p>
+<table class="tab">
+<tr><th></th><th>quadrica</th><th>conica all'infinito \(\mathcal C_\infty\)</th><th>condizioni</th></tr>
+<tr><td rowspan="3"><b>generali</b></td><td><b>ellissoide</b></td><td>generale, senza punti reali</td><td>\(|A|\neq0,\ |A_{00}|\neq0\)</td></tr>
+<tr><td><b>iperboloide</b></td><td>generale, con punti reali</td><td>\(|A|\neq0,\ |A_{00}|\neq0\)</td></tr>
+<tr><td><b>paraboloide</b></td><td>degenere</td><td>\(|A|\neq0,\ |A_{00}|=0\)</td></tr>
+<tr><td rowspan="2"><b>semplicemente degeneri</b></td><td><b>cono</b></td><td>generale</td><td>\(\operatorname{rg}A=3,\ |A_{00}|\neq0\)</td></tr>
+<tr><td><b>cilindro</b></td><td>degenere</td><td>\(\operatorname{rg}A=3,\ |A_{00}|=0\)</td></tr>
+</table>
+<p><b>Che significato ha.</b> L'<b>ellissoide</b> è limitato (come un pallone): non va all'infinito in nessuna direzione, e infatti la sua \(\mathcal C_\infty\) non ha punti reali.
+L'<b>iperboloide</b> va all'infinito lungo un intero cono di direzioni (per \(\frac{x^2}4+y^2-z^2=1\) sono le direzioni con \(\frac{l^2}4+m^2=n^2\)): \(\mathcal C_\infty\) ha infiniti
+punti reali. Il <b>paraboloide</b> \(\frac{x^2}{a^2}+\frac{y^2}{b^2}-z=0\) all'infinito dà \(\frac{l^2}{a^2}+\frac{m^2}{b^2}=0\), cioè la sola direzione reale \((0,0,1)\), quella dell'asse
+\(z\): è lo stesso fenomeno della parabola, che va all'infinito solo lungo il suo asse.</p>
+
+<h3>Cono e cilindro <span class="pp">28b pp. 1–2</span></h3>
+<div class="fig" style="width:38%"><img src="fig/l28_cono_cil.png"><div class="cap">Il cono \(z^2=x^2+y^2\) e il cilindro \(x^2+y^2=1\). Le rette sottili sono generatrici.</div></div>
+<p>Il <b>cono</b> \(z^2=x^2+y^2\), cioè \(x^2+y^2-z^2=0\), ha \(A=\operatorname{diag}(0,1,1,-1)\): \(|A|=0\) e \(\operatorname{rg}A=3\) (un solo zero sulla diagonale). Poi
+\(|A_{00}|=-1\neq0\): la conica all'infinito è generale, ed è un cono.</p>
+<p>Il <b>cilindro</b> \(x^2+y^2=R^2\) ha \(A=\operatorname{diag}(-R^2,1,1,0)\): ancora \(|A|=0\) e \(\operatorname{rg}A=3\), ma ora \(|A_{00}|=0\): conica all'infinito degenere, ed è un cilindro.</p>
+<p><b>Perché la differenza è proprio lì.</b> Le generatrici del cono (lezione 27) vanno in tutte le direzioni di un “cerchio di direzioni”: una conica all'infinito
+generale. Le generatrici del cilindro sono tutte parallele all'asse \(z\): all'infinito c'è una sola direzione reale, \((0,0,1)\), e la conica è degenere. Il cilindro è un cono
+con il vertice all'infinito, e per questo i due hanno lo stesso rango.</p>
+<div class="clear"></div>
+
+<h2>4. Ellissoide o iperboloide? Gli autovalori di \(A_{00}\) <span class="pp">28a p. 5 · 28b pp. 5–6</span></h2>
+<p>Ellissoide e iperboloide hanno entrambi \(|A|\neq0\) e \(|A_{00}|\neq0\): la tabella non basta. Bisogna capire se \(\mathcal C_\infty\) ha punti reali. Per il teorema spettrale,
+ruotando gli assi la parte quadratica diventa \(\lambda_1x_1^2+\lambda_2x_2^2+\lambda_3x_3^2\) (con \(\lambda_i\) autovalori di \(A_{00}\)); una rotazione non cambia l'esistenza di
+soluzioni reali, quindi basta studiare \(\ \lambda_1x_1^2+\lambda_2x_2^2+\lambda_3x_3^2=0\).</p>
+<div class="box teo"><div class="tit">Autovalori e tipo di quadrica generale (\(|A|\neq0\)).</div>
+<ul><li>Autovalori di \(A_{00}\) <b>concordi</b>: \(\mathcal C_\infty\) senza punti reali: <b>ellissoide</b>.</li>
+<li>Autovalori <b>discordi</b>: \(\mathcal C_\infty\) con punti reali: <b>iperboloide</b>.</li>
+<li>Un autovalore <b>nullo</b> (\(|A_{00}|=\lambda_1\lambda_2\lambda_3=0\)): <b>paraboloide</b>.</li></ul></div>
+<div class="box dim"><div class="tit">Perché.</div>
+<p>Una somma di quadrati con coefficienti tutti dello stesso segno si annulla solo se tutti i quadrati sono nulli. Se i \(\lambda_i\) sono tutti positivi,
+\(\lambda_1x_1^2+\lambda_2x_2^2+\lambda_3x_3^2>0\) per ogni \((x_1,x_2,x_3)\neq(0,0,0)\): l'unica soluzione è la direzione nulla, che non è una direzione. Nessun punto reale.
+(Tutti negativi: si cambia segno.) Se invece sono discordi, per esempio \(\lambda_1,\lambda_2>0>\lambda_3\), i due membri di \(\lambda_1x_1^2+\lambda_2x_2^2=-\lambda_3x_3^2\)
+sono entrambi \(\ge0\) e si possono bilanciare: basta \(x_1=1,\ x_2=0,\ x_3=\sqrt{-\lambda_1/\lambda_3}\) (reale perché \(-\lambda_1/\lambda_3>0\)).</p></div>
+<p><b>Trucco per non calcolare gli autovalori.</b> Il polinomio caratteristico di \(A_{00}\) è \(\lambda^3-(\operatorname{Tr}A_{00})\lambda^2+I\lambda-|A_{00}|\), dove \(I\) è la somma dei tre
+minori principali \(2\times2\). Vale:
+\[\text{autovalori concordi}\iff I>0\ \ \text{e}\ \ \operatorname{Tr}A_{00}\cdot|A_{00}|>0.\]
+<i>Perché</i> (caso tutti positivi): somma, somma dei prodotti a due a due e prodotto (cioè \(\operatorname{Tr},\ I,\ |A_{00}|\)) sono allora tutti positivi. Viceversa, se
+\(\operatorname{Tr},I,|A_{00}|>0\), per \(\lambda\le0\) ogni termine del polinomio è \(\le0\) e \(-|A_{00}|<0\): il polinomio non si annulla, quindi non ci sono radici \(\le0\).
+Il caso tutti negativi è simmetrico (\(\operatorname{Tr}<0\), \(|A_{00}|<0\), \(I>0\)): in entrambi i casi \(\operatorname{Tr}\cdot|A_{00}|>0\).
+<i>Esempio</i>: \(A_{00}=\begin{pmatrix}2&1&0\\1&2&0\\0&0&-1\end{pmatrix}\): \(I=(4-1)+(-2)+(-2)=-1<0\): discordi, senza calcolarli (sono \(3,1,-1\)).
+Per la sfera \(A_{00}=I_3\): \(I=3>0\) e \(\operatorname{Tr}\cdot|A_{00}|=3>0\): concordi.</p>
+
+<h2>5. Le forme canoniche metriche <span class="pp">28a pp. 6–11 · 28b p. 7</span></h2>
+<p>Con l'origine nel centro (o nel vertice) e gli assi lungo gli autovettori di \(A_{00}\), ogni quadrica generale reale ha una di <b>cinque</b> equazioni. Per capirne la forma
+conviene <b>tagliarla</b> con piani paralleli ai piani coordinati: ogni sezione è una conica che conosciamo già.</p>
+
+<h3>Ellissoide <span class="pp">p. 6</span></h3>
+<p>\[\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}+\dfrac{z^2}{c^2}=1,\qquad|A|=-\dfrac1{a^2b^2c^2}<0,\quad|A_{00}|=\dfrac1{a^2b^2c^2}>0,\quad\lambda_i=\dfrac1{a^2},\dfrac1{b^2},\dfrac1{c^2}\ \text{concordi}.\]
+\(a,b,c\) sono i semiassi (con \(a=b=c\) è la sfera). Il piano \(z=k\) taglia l'ellisse \(\frac{x^2}{a^2}+\frac{y^2}{b^2}=1-\frac{k^2}{c^2}\): si stringe al crescere di \(|k|\), diventa un
+punto per \(|k|=c\) e oltre è vuota: l'ellissoide è <b>limitato</b>. Con autovalori concordi e \(|A|>0\) si ha l'<b>ellissoide immaginario</b>, senza punti reali
+(es. \(x^2+y^2+z^2+1=0\): somma di quadrati più 1 non è mai zero).</p>
+<div class="figc"><img src="fig/l28_ellissoide.png" style="width:72%"><div class="cap">A sinistra la figura della dispensa; a destra le sezioni di \(\frac{x^2}9+\frac{y^2}4+z^2=1\): ellissi sempre più piccole, fino a sparire.</div></div>
+
+<h3>Iperboloide iperbolico (a una falda) <span class="pp">p. 7</span></h3>
+<p>\[\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}-\dfrac{z^2}{c^2}=1,\qquad|A|=\dfrac1{a^2b^2c^2}>0,\quad|A_{00}|=-\dfrac1{a^2b^2c^2}<0,\quad\lambda_i=\dfrac1{a^2},\dfrac1{b^2},-\dfrac1{c^2}\ \text{discordi}.\]
+Il piano \(z=k\) taglia l'ellisse \(\frac{x^2}{a^2}+\frac{y^2}{b^2}=1+\frac{k^2}{c^2}\), <b>mai vuota</b>: la più piccola, per \(k=0\), è la “gola”. Il piano \(x=0\) taglia l'iperbole
+\(\frac{y^2}{b^2}-\frac{z^2}{c^2}=1\). È un pezzo solo (come una clessidra aperta) e si allarga lungo il <b>cono asintotico</b> \(\frac{x^2}{a^2}+\frac{y^2}{b^2}=\frac{z^2}{c^2}\).</p>
+<div class="figc"><img src="fig/l28_iperb1.png" style="width:72%"><div class="cap">Sezioni di \(\frac{x^2}4+y^2-z^2=1\): ellissi per ogni \(k\), e un'iperbole che segue gli asintoti (in viola, la traccia del cono asintotico).</div></div>
+
+<h3>Iperboloide ellittico (a due falde) <span class="pp">p. 8</span></h3>
+<p>\[\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}-\dfrac{z^2}{c^2}=1,\qquad|A|=-\dfrac1{a^2b^2c^2}<0,\quad|A_{00}|=\dfrac1{a^2b^2c^2}>0,\quad\lambda_i=\dfrac1{a^2},-\dfrac1{b^2},-\dfrac1{c^2}\ \text{discordi}.\]
+Le sezioni utili sono con i piani \(x=k\): \(\frac{y^2}{b^2}+\frac{z^2}{c^2}=\frac{k^2}{a^2}-1\). Per \(|k|<a\) il secondo membro è negativo: niente punti. Per \(|k|=a\) ci sono i due vertici
+\((\pm a,0,0)\); per \(|k|>a\) ellissi sempre più grandi. Le due <b>falde</b> sono separate dalla striscia vuota \(|x|<a\).</p>
+<div class="figc"><img src="fig/l28_iperb2.png" style="width:72%"><div class="cap">Sezioni di \(x^2-\frac{y^2}4-z^2=1\): nessun punto per \(|x|<1\), un punto per \(x=\pm1\), poi ellissi.</div></div>
+<div class="box att"><div class="tit">\(|A_{00}|>0\) non vuol dire ellissoide.</div>
+<p>Per le coniche \(|A_{00}|>0\) bastava a dire “ellisse”. Nello spazio no: l'iperboloide a due falde ha \(|A_{00}|>0\) perché il prodotto di un autovalore positivo e due
+negativi è positivo. Il segno di \(|A_{00}|\) da solo non basta: servono gli autovalori, o il criterio \(I>0,\ \operatorname{Tr}A_{00}\cdot|A_{00}|>0\) del §4.</p></div>
+
+<h3>Paraboloide ellittico <span class="pp">p. 9</span></h3>
+<p>\[\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}-z=0,\qquad|A|=-\dfrac1{4a^2b^2}<0,\quad|A_{00}|=0,\quad\lambda_i=\dfrac1{a^2},\dfrac1{b^2},0.\]
+Il \(-\frac14\) viene dagli elementi \(a_{03}=a_{30}=-\frac12\) (metà del coefficiente di \(z\)). Il piano \(z=k\) taglia un'ellisse per \(k>0\), il solo vertice \(O\) per \(k=0\), niente per
+\(k<0\). I piani verticali per l'asse \(z\) tagliano parabole, come \(z=\frac{y^2}{b^2}\) per \(x=0\). Ha la forma di una “coppa”.</p>
+<div class="figc"><img src="fig/l28_parab_ell.png" style="width:72%"><div class="cap">Sezioni di \(\frac{x^2}4+y^2=z\): ellissi in orizzontale, parabole in verticale.</div></div>
+
+<h3>Paraboloide iperbolico (a sella) <span class="pp">pp. 10–11</span></h3>
+<p>\[\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}-z=0,\qquad|A|=\dfrac1{4a^2b^2}>0,\quad|A_{00}|=0,\quad\lambda_i=\dfrac1{a^2},-\dfrac1{b^2},0.\]
+Il piano \(z=k\) taglia l'iperbole \(\frac{x^2}{a^2}-\frac{y^2}{b^2}=k\) (per \(k>0\) l'asse focale è l'asse \(x\), per \(k<0\) l'asse \(y\), per \(k=0\) le due rette \(\frac xa=\pm\frac yb\)).
+Nel piano \(y=0\) c'è la parabola \(z=\frac{x^2}{a^2}\), rivolta verso l'alto; nel piano \(x=0\) la parabola \(z=-\frac{y^2}{b^2}\), rivolta verso il basso: è la forma di una
+<b>sella</b> (o di una patatina). \(\frac{x^2}{a^2}-\frac{y^2}{b^2}+z=0\) è la stessa superficie capovolta.</p>
+<div class="figc"><img src="fig/l28_sella.png" style="width:44%"> <img src="fig/l28_sella_sez.png" style="width:52%"><div class="cap">A sinistra la sella. A destra le sezioni di \(x^2-y^2=z\): iperboli \(x^2-y^2=k\) (blu \(k=1\), rosso \(k=-1\), tratteggiate le rette di \(k=0\)) e le due parabole con concavità opposte.</div></div>
+
+<h3>Punti ellittici e punti iperbolici <span class="pp">28b p. 7</span></h3>
+<p>Accanto a ogni forma canonica la dispensa scrive «punti ellittici» oppure «punti iperbolici», e la scelta dipende <b>solo dal segno di \(|A|\)</b>: <b>ellittici</b> se \(|A|<0\)
+(ellissoide, iperboloide a due falde, paraboloide ellittico), <b>iperbolici</b> se \(|A|>0\) (iperboloide a una falda, sella). Ha senso perché il segno di \(|A|\) non dipende dal
+riferimento né dal segno dell'equazione (§1).</p>
+<div class="figc"><img src="fig/l28_punti.png" style="width:52%"><div class="cap">A sinistra la sfera (\(|A|<0\)): il piano tangente la tocca solo in \(P\). A destra l'iperboloide a una falda (\(|A|>0\)): il piano tangente la taglia in due rette per \(P\).</div></div>
+<p><b>Cosa vuol dire, con il piano tangente.</b> In un punto <b>ellittico</b> il piano tangente tocca la quadrica <b>solo in \(P\)</b> e, vicino a \(P\), la superficie sta tutta da una
+parte (come un pallone appoggiato sul tavolo). <i>Esempio</i>: sfera \(x^2+y^2+z^2=1\) e piano \(z=1\), tangente in \((0,0,1)\): sostituendo resta \(x^2+y^2=0\), cioè il solo punto \(P\).
+In un punto <b>iperbolico</b> il piano tangente taglia la quadrica in <b>due rette reali per \(P\)</b> e la superficie lo attraversa, come una sella. <i>Esempio</i>: iperboloide
+\(x^2+y^2-z^2=1\) e piano \(x=1\), tangente in \((1,0,0)\): resta \(y^2-z^2=0\), cioè le rette \(y=\pm z\) del piano \(x=1\), che stanno tutte sull'iperboloide (\(1+t^2-t^2=1\) ✓).
+In una quadrica generale tutti i punti sono dello stesso tipo: per questo si parla di quadrica «a punti ellittici» o «a punti iperbolici».</p>
+
+<h2>6. Gli invarianti metrici <span class="pp">28a p. 12</span></h2>
+<p>Per scrivere la forma canonica <b>non serve fare la rotazione</b>: bastano alcuni numeri che non cambiano quando si ruota o si trasla il riferimento (come per le coniche).
+Per le quadriche sono quattro, e il nome ricorda il loro grado nei coefficienti \(a_{ij}\):</p>
+<ul><li>\(|A|\): invariante <b>biquadratico</b> (grado 4);&nbsp; \(|A_{00}|\): <b>cubico</b>;</li>
+<li>\(I=\alpha_{11}+\alpha_{22}+\alpha_{33}\), la somma dei tre minori principali \(2\times2\) di \(A_{00}\): <b>quadratico</b>;&nbsp; \(\operatorname{Tr}A_{00}=a_{11}+a_{22}+a_{33}\): <b>lineare</b>.</li></ul>
+<p><i>Esempio</i> con la matrice del §4: \(\operatorname{Tr}=3\), \(I=(2\cdot(-1)-0)+(2\cdot(-1)-0)+(4-1)=-1\), \(|A_{00}|=-3\).</p>
+<div class="box teo"><div class="tit">Invarianti metrici.</div>
+<p>Per ogni rototraslazione restano uguali \(|A|,\ |A_{00}|,\ I,\ \operatorname{Tr}A_{00}\). Il polinomio caratteristico è \(\lambda^3-(\operatorname{Tr}A_{00})\lambda^2+I\lambda-|A_{00}|\), quindi
+\(\ \lambda_1+\lambda_2+\lambda_3=\operatorname{Tr}A_{00},\ \ \lambda_1\lambda_2+\lambda_1\lambda_3+\lambda_2\lambda_3=I,\ \ \lambda_1\lambda_2\lambda_3=|A_{00}|.\)</p></div>
+<div class="box dim"><div class="tit">Perché.</div>
+<p>Cambiando riferimento la matrice diventa \(A'=C^TAC\), quindi \(|A'|=|C|^2|A|\). Per una <b>rotazione</b> \(|C|=\pm1\); per una <b>traslazione</b> \(C\) è triangolare con tutti 1 sulla
+diagonale, e \(|C|=1\). In entrambi i casi \(|A'|=|A|\). La traslazione non tocca la parte quadratica (sposta solo i termini di grado 1 e 0); la rotazione dà
+\(A_{00}'=C_{00}^TA_{00}C_{00}=C_{00}^{-1}A_{00}C_{00}\) (per una matrice ortogonale \(C^T=C^{-1}\)): \(A_{00}'\) è <b>simile</b> ad \(A_{00}\), quindi ha lo stesso polinomio caratteristico,
+e i suoi coefficienti \(\operatorname{Tr},\ I,\ |A_{00}|\) non cambiano.</p></div>
+<p><b>Come si usano.</b> Per un ellissoide o un iperboloide (\(|A_{00}|\neq0\)) la forma canonica è \(\lambda_1X^2+\lambda_2Y^2+\lambda_3Z^2-\rho=0\), con matrice
+\(\operatorname{diag}(-\rho,\lambda_1,\lambda_2,\lambda_3)\). Il suo determinante deve essere \(|A|\): \(\ |A|=-\rho\,\lambda_1\lambda_2\lambda_3=-\rho\,|A_{00}|\), cioè
+\[\rho=-\frac{|A|}{|A_{00}|}\qquad\text{(la stessa formula delle coniche a centro).}\]
+Per un paraboloide (\(\lambda_3=0\)) la forma è \(\lambda_1X^2+\lambda_2Y^2+2tZ=0\), e lo stesso confronto dà \(|A|=-\lambda_1\lambda_2t^2\). (Con \(\lambda_1=\frac1{a^2},\lambda_2=\frac1{b^2},t=-\frac12\)
+si ritrova il \(|A|=-\frac1{4a^2b^2}\) del paraboloide ellittico.)</p>
+
+<h2>7. L'esempio del professore <span class="pp">28a pp. 13–14</span></h2>
+<div class="box es"><div class="tit">Esempio. Ridurre a forma canonica metrica la quadrica \(2xy+2xz+2yz-1=0\).</div>
+<p>Non ci sono quadrati né termini di primo grado:
+\[A=\begin{pmatrix}-1&0&0&0\\0&0&1&1\\0&1&0&1\\0&1&1&0\end{pmatrix},\qquad A_{00}=\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}.\]
+<b>Determinanti.</b> Sviluppando lungo la prima riga (un solo elemento non nullo) \(|A|=-|A_{00}|\); e \(|A_{00}|=0-1\cdot(0-1)+1\cdot(1-0)=2\). Quindi \(|A|=-2<0\): quadrica
+<b>generale, a punti ellittici</b>. Poi \(\operatorname{Tr}A_{00}=0\) e ogni minore principale vale \(0\cdot0-1\cdot1=-1\), quindi \(I=-3\).</p>
+<p><b>Autovalori.</b> \(\lambda^3-0\cdot\lambda^2-3\lambda-2=0\), che si scompone \((\lambda+1)^2(\lambda-2)=0\) (\(\lambda=-1\) è radice: \(-1+3-2=0\)): \(\lambda_1=2,\ \lambda_2=\lambda_3=-1\),
+<b>discordi</b> (si vedeva già da \(I=-3<0\)). È un iperboloide, e con \(|A|<0\) è l'<b>iperboloide ellittico, a due falde</b>.</p>
+<p><b>Forma canonica.</b> \(\rho=-\frac{|A|}{|A_{00}|}=-\frac{-2}{2}=1\):
+\[2X^2-Y^2-Z^2=1,\qquad\text{cioè}\qquad\frac{X^2}{1/2}-Y^2-Z^2=1.\]
+Il semiasse lungo \(X\) è \(a=\frac1{\sqrt2}\), e \(b=c=1\): è un iperboloide a due falde <b>di rotazione</b>. L'asse \(X\) ha la direzione dell'autovettore di 2, cioè \((1,1,1)\)
+(infatti \(A_{00}(1,1,1)^T=(2,2,2)^T\)). Le falde stanno attorno alla retta \(x=y=z\), con i vertici in \(\pm\frac1{\sqrt6}(1,1,1)\) (lì \(2xy+2xz+2yz=\frac66=1\) ✓), a distanza
+\(\frac{\sqrt3}{\sqrt6}=\frac1{\sqrt2}=a\) da \(O\). Il centro è \(O\) perché non ci sono termini di primo grado.</p>
+<div class="figc"><img src="fig/l28_falde.png" style="width:45%"><div class="cap">La figura della dispensa: le due falde di \(2xy+2xz+2yz=1\) attorno alla retta \(x=y=z\).</div></div></div>
+
+<h2>8. Lo schema di classificazione e gli esercizi</h2>
+<p>Tutta la lezione si riassume in uno schema: si parte da \(|A|\), si guarda \(|A_{00}|\) (o il rango, se la quadrica è degenere), poi gli autovalori, e per ultimo il segno di \(|A|\).</p>
+<div class="figc"><img src="fig/l28_schema.png" style="width:88%"><div class="cap">La classificazione completa. Per le quadriche generali il segno di \(|A|\) dice anche il tipo di punti: \(|A|<0\) ellittici, \(|A|>0\) iperbolici.</div></div>
+<ol class="passi">
+<li>Scrivi \(A\) e \(A_{00}\) (fuori diagonale la <b>metà</b> dei coefficienti).</li>
+<li>Calcola \(|A|\). Se è nullo, calcola il rango: 3 cono o cilindro, 2 due piani, 1 piano doppio.</li>
+<li>Calcola \(|A_{00}|\). Se è nullo: paraboloide (se \(|A|\neq0\)) o cilindro (se \(\operatorname{rg}A=3\)).</li>
+<li>Altrimenti guarda gli autovalori di \(A_{00}\), o direttamente \(I\) e \(\operatorname{Tr}A_{00}\cdot|A_{00}|\): concordi ellissoide, discordi iperboloide.</li>
+<li>Usa il segno di \(|A|\): reale o immaginario, una o due falde, paraboloide ellittico o iperbolico.</li>
+<li>Per la forma canonica: autovalori e \(\rho=-|A|/|A_{00}|\).</li>
+</ol>
+
+<div class="box es"><div class="tit">Esercizio 1. <span class="fonte">Carrara 14.1</span> Riconoscere le quadriche (cinque casi, uno per tipo).</div>
+<p><b>a)</b> \(2x^2+y^2+2z^2-2xy+2yz+4x-2y=0\).
+\[A=\begin{pmatrix}0&2&-1&0\\2&2&-1&0\\-1&-1&1&1\\0&0&1&2\end{pmatrix},\qquad|A|=0.\] Il minore delle prime tre righe e colonne vale \(-2\neq0\): \(\operatorname{rg}A=3\), semplicemente degenere.
+Poi \(|A_{00}|=2(2-1)+1\cdot(-2)=0\): è un <b>cilindro</b>. Autovalori di \(A_{00}\): \(\lambda^3-5\lambda^2+6\lambda=0\Rightarrow0,2,3\). Le generatrici sono parallele all'autovettore di
+\(0\), cioè \((1,2,-1)\): infatti la quadrica passa per \(O\), e sostituendo \((t,2t,-t)\) tutto si annulla (\(2t^2+4t^2+2t^2-4t^2-4t^2+4t-4t=0\)): l'intera retta sta sul cilindro.
+I due autovalori non nulli sono concordi: la sezione perpendicolare alle generatrici è un'ellisse (<b>cilindro ellittico</b>).</p>
+<p><b>f)</b> \(y^2-z^2+4xy-4xz-6x+4y+2z+8=0\). \[A=\begin{pmatrix}8&-3&2&1\\-3&0&2&-2\\2&2&1&0\\1&-2&0&-1\end{pmatrix},\qquad|A|=81\neq0,\qquad|A_{00}|=0:\] <b>paraboloide</b>, e con
+\(|A|>0\) è <b>iperbolico</b> (sella). Conferma: \(\operatorname{Tr}A_{00}=0\), \(I=-1-4-4=-9\), polinomio \(\lambda^3-9\lambda\), autovalori \(0,\pm3\) discordi.</p>
+<p><b>g)</b> \(4x^2+5y^2+5z^2-2yz+8x+8y+8z+1=0\). \(|A|=-1056\), \(|A_{00}|=96\), \(\operatorname{Tr}A_{00}=14\), \(I=64\). Senza calcolare le radici, \(I>0\) e \(\operatorname{Tr}\cdot|A_{00}|>0\): autovalori
+concordi (sono \(4,4,6\)): <b>ellissoide</b>, <b>reale</b> perché \(|A|<0\).</p>
+<p><b>h)</b> \(x^2+2y^2-z^2-2xz+4y-4z=0\). \(|A|=0\), \(\operatorname{rg}A=3\) e \[|A_{00}|=\begin{vmatrix}1&0&-1\\0&2&0\\-1&0&-1\end{vmatrix}=-4\neq0:\] è un <b>cono</b>. Il vertice si trova come il centro
+di una conica, annullando le derivate parziali:
+\(\ f_x=2x-2z=0,\ f_y=4y+4=0,\ f_z=-2z-2x-4=0\Rightarrow V=(-1,-1,-1)\). Spostando l'origine in \(V\) l'equazione diventa \(X^2+2Y^2-Z^2-2XZ=0\), senza termini di grado 0 e 1:
+è omogenea, quindi con un punto contiene tutta la retta che lo unisce a \(V\) (lezione 27): è un cono di vertice \(V\). Gli autovalori \(2,\pm\sqrt2\) sono discordi, quindi il cono è
+reale (con autovalori concordi avrebbe come unico punto reale il vertice, come \(x^2+y^2+z^2=0\)).</p>
+<p><b>i)</b> \(-x^2+y^2-2xz+2yz-4x+4y=0\). Qui \(\operatorname{rg}A=2\): <b>due piani distinti</b>. Per trovarli raccogliamo \(y-x\):
+\(\ (y-x)(y+x)+2z(y-x)+4(y-x)=(y-x)(x+y+2z+4)=0\): i piani sono \(x-y=0\) e \(x+y+2z+4=0\).</p></div>
+
+<div class="box es"><div class="tit">Esercizio 2. <span class="fonte">Carrara 14.2 b</span> Forma canonica, centro e assi di \(5x^2+8y^2+5z^2+6xz-8=0\).</div>
+<p>Non ci sono termini di primo grado, quindi il centro è \(O\) e \(A\) è a blocchi: \(a_{00}=-8\) e
+\[A_{00}=\begin{pmatrix}5&0&3\\0&8&0\\3&0&5\end{pmatrix},\qquad|A_{00}|=8\,(25-9)=128,\qquad|A|=-8\cdot128=-1024.\]
+Sviluppando lungo la riga centrale il polinomio caratteristico è \((8-\lambda)\bigl[(5-\lambda)^2-9\bigr]=(8-\lambda)(\lambda-2)(\lambda-8)\): autovalori \(2,8,8\), concordi.
+<b>Ellissoide</b>, reale perché \(|A|<0\). Poi \(\rho=-\frac{|A|}{|A_{00}|}=\frac{1024}{128}=8\); mettendo su \(X\) l'autovalore 2:
+\[2X^2+8Y^2+8Z^2=8\iff\frac{X^2}4+Y^2+Z^2=1.\]
+Semiassi \(2,1,1\): ellissoide <b>di rotazione</b>. L'asse \(X\) ha la direzione dell'autovettore di 2, \((1,0,-1)\). L'autovalore 8 è doppio, con autospazio generato da \((1,0,1)\) e
+\((0,1,0)\): per la simmetria di rotazione va bene come asse ogni retta per \(O\) nel piano \(x=z\). <i>Controllo</i>: il punto \(\sqrt2(1,0,-1)\), a distanza 2 da \(O\), soddisfa
+\(10+10-12-8=0\) ✓.</p></div>
+
+<div class="box es"><div class="tit">Esercizio 3 (d'esame, con parametro). <span class="fonte">Carrara 14.9</span></div>
+<p>Sia \(Q:\ (1+2k)x^2+y^2+z^2+2kyz-kz=1+k\). (a) Per quali \(k\) è un paraboloide? (b) Di che tipo? (c) Che conica si ottiene tagliando con \(z=0\)?</p>
+<p>Portando tutto a sinistra il termine noto è \(-(1+k)\), e \(a_{03}=-\frac k2\) (metà del coefficiente di \(z\)):
+\[A=\begin{pmatrix}-(1+k)&0&0&-\frac k2\\0&1+2k&0&0\\0&0&1&k\\-\frac k2&0&k&1\end{pmatrix},\qquad|A_{00}|=(1+2k)(1-k^2).\]
+Un paraboloide richiede \(|A_{00}|=0\), cioè \(k=-\frac12\) oppure \(k=\pm1\), e insieme \(|A|\neq0\). Sviluppando \(|A|\) lungo la seconda riga:
+\(\ |A|=(1+2k)\Bigl[-(1+k)(1-k^2)-\frac{k^2}4\Bigr].\)</p>
+<ul><li>\(k=-\frac12\): il fattore \(1+2k\) si annulla e \(|A|=0\): la quadrica è degenere, <b>non</b> è un paraboloide.</li>
+<li>\(k=1\): \(|A|=3\left(0-\frac14\right)=-\frac34<0\): <b>paraboloide ellittico</b>. Conferma: autovalori di \(A_{00}\): \((3-\lambda)\bigl[(1-\lambda)^2-1\bigr]\Rightarrow3,2,0\), concordi.</li>
+<li>\(k=-1\): \(|A|=(-1)\left(0-\frac14\right)=\frac14>0\): <b>paraboloide iperbolico</b>, autovalori \(-1,2,0\) discordi.</li></ul>
+<p>(c) Con \(z=0\) resta \((1+2k)x^2+y^2=1+k\). Per \(k=1\) è l'ellisse \(3x^2+y^2=2\). Per \(k=-1\) è \(y^2-x^2=0\), cioè le due rette \(y=\pm x\): è il §5 in azione! Per \(k=-1\) l'equazione
+è \(-x^2+(y-z)^2+z=0\): \(O\) sta su \(Q\), la parte di primo grado è \(z\), quindi \(z=0\) è il <b>piano tangente</b> in \(O\); e il piano tangente taglia due rette reali per \(O\): \(O\) è un
+punto iperbolico, come deve essere con \(|A|>0\).</p></div>
+
+<section class="formulario"><h2>Formulario – Lezione 28</h2>
+<div class="colonne">
+<h4>Definizioni</h4><ul>
+<li><b>Quadrica</b>: \((1,x,y,z)\,A\,(1,x,y,z)^T=0\), \(A\) simmetrica \(4\times4\) (fuori diagonale le metà); \(A_{00}\) = blocco della parte quadratica.</li>
+<li><b>Generale</b> \(|A|\neq0\); <b>degenere</b> \(|A|=0\).</li>
+<li>\(\operatorname{rg}A=3\): cono o cilindro (irriducibili); \(\operatorname{rg}A=2\): due piani distinti; \(\operatorname{rg}A=1\): piano doppio.</li>
+<li><b>Conica all'infinito</b>: parte quadratica \(=0\) (direzioni verso l'infinito), matrice \(A_{00}\).</li>
+<li>\(|-A|=|A|\): il <b>segno di \(|A|\)</b> è della superficie. <b>Punti ellittici</b> \(|A|<0\) (piano tangente \(\cap Q=\{P\}\)); <b>iperbolici</b> \(|A|>0\) (due rette per \(P\)).</li></ul>
+<h4>Classificazione</h4><ul>
+<li>\(|A|\neq0,\ |A_{00}|\neq0\), autovalori concordi: <b>ellissoide</b> (reale se \(|A|<0\), immaginario se \(|A|>0\)).</li>
+<li>\(|A|\neq0,\ |A_{00}|\neq0\), discordi: <b>iperboloide</b> (una falda \(|A|>0\), due falde \(|A|<0\)).</li>
+<li>\(|A|\neq0,\ |A_{00}|=0\): <b>paraboloide</b> (ellittico \(|A|<0\), iperbolico/sella \(|A|>0\)).</li>
+<li>\(\operatorname{rg}A=3\): <b>cono</b> se \(|A_{00}|\neq0\), <b>cilindro</b> se \(|A_{00}|=0\).</li>
+<li>Concordi \(\iff I>0\) e \(\operatorname{Tr}A_{00}\cdot|A_{00}|>0\). Attenzione: \(|A_{00}|>0\) <b>non</b> basta per l'ellissoide.</li></ul>
+<h4>Forme canoniche metriche</h4><ul>
+<li>Ellissoide \(\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1\): \(|A|=-\frac1{a^2b^2c^2}\).</li>
+<li>Una falda \(\frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}=1\): \(|A|=\frac1{a^2b^2c^2}\).</li>
+<li>Due falde \(\frac{x^2}{a^2}-\frac{y^2}{b^2}-\frac{z^2}{c^2}=1\): \(|A|=-\frac1{a^2b^2c^2}\).</li>
+<li>Par. ellittico \(\frac{x^2}{a^2}+\frac{y^2}{b^2}-z=0\): \(|A|=-\frac1{4a^2b^2}\).</li>
+<li>Sella \(\frac{x^2}{a^2}-\frac{y^2}{b^2}-z=0\): \(|A|=\frac1{4a^2b^2}\).</li>
+<li>Cono \(x^2+y^2-z^2=0\); cilindro \(x^2+y^2=R^2\); piani \(2xy=0\), \(x^2=0\).</li></ul>
+<h4>Invarianti metrici</h4><ul>
+<li>\(|A|\) (biquadratico), \(|A_{00}|\) (cubico), \(I=\alpha_{11}+\alpha_{22}+\alpha_{33}\) (quadratico), \(\operatorname{Tr}A_{00}\) (lineare).</li>
+<li>\(\lambda^3-\operatorname{Tr}\lambda^2+I\lambda-|A_{00}|\): \(\sum\lambda_i=\operatorname{Tr}\), \(\sum_{i<j}\lambda_i\lambda_j=I\), \(\prod\lambda_i=|A_{00}|\).</li></ul>
+<h4>Forma canonica e ricetta</h4><ul>
+<li>A centro: \(\lambda_1X^2+\lambda_2Y^2+\lambda_3Z^2=\rho\), \(\rho=-\frac{|A|}{|A_{00}|}\). Paraboloide: \(\lambda_1X^2+\lambda_2Y^2+2tZ=0\), \(|A|=-\lambda_1\lambda_2t^2\).</li>
+<li>Assi: direzioni degli autovettori di \(A_{00}\); centro/vertice del cono: \(f_x=f_y=f_z=0\).</li>
+<li>Ricetta: \(|A|\) (rango se \(=0\)) \(\to|A_{00}|\to\) autovalori o \(I,\ \operatorname{Tr}\cdot|A_{00}|\to\) segno di \(|A|\to\rho\) e forma canonica.</li></ul>
+</div></section>

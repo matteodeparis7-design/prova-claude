@@ -1,0 +1,361 @@
+<div class="testata"><h1>Lezione 27 – Curve, parabola, coni e cilindri</h1>
+<div class="sotto">Geometria I · prof. Cifra · lezione del 1/12 · versione spiegata passo passo (appunti 27a + 27b)</div></div>
+
+<div class="box intro"><p><b>Di cosa parla la lezione, in breve.</b> Nella lezione 26 abbiamo studiato le coniche che hanno un <b>centro</b> (ellisse e iperbole).
+La <b>parabola</b> un centro non ce l'ha, quindi serve un'altra strada. L'attrezzo nuovo è il <b>gradiente</b>: un vettore che è sempre
+<b>perpendicolare</b> alla curva. Con il gradiente troviamo l'<b>asse</b> della parabola; da lì vengono vertice, forma canonica, fuoco, direttrice e
+trasformazione normalizzante. Poi vediamo l'<b>eccentricità</b>, un solo numero che dice se una conica è ellisse, parabola o iperbole. Nella seconda parte
+passiamo dalle curve alle <b>superfici</b>: sfera, <b>coni</b> e <b>cilindri</b>.</p></div>
+
+<div class="box rip"><div class="tit">Ripasso: cosa serve sapere (dalle lezioni 24–26)</div>
+<ul>
+<li><b>Matrice di una conica.</b> L'equazione \(a_{11}x^2+2a_{12}xy+a_{22}y^2+2a_{01}x+2a_{02}y+a_{00}=0\) si scrive con la matrice simmetrica
+\(A=\begin{pmatrix}a_{00}&a_{01}&a_{02}\\a_{01}&a_{11}&a_{12}\\a_{02}&a_{12}&a_{22}\end{pmatrix}\). <b>Attenzione:</b> fuori dalla diagonale va la <b>metà</b> dei coefficienti
+(per esempio \(a_{01}\) è metà del coefficiente di \(x\)).</li>
+<li>\(A_{00}=\begin{pmatrix}a_{11}&a_{12}\\a_{12}&a_{22}\end{pmatrix}\) è la matrice della sola <b>parte quadratica</b> (i termini di grado 2).</li>
+<li>\(|A|\neq0\): conica <b>generale</b> (non spezzata in rette). Poi il segno di \(|A_{00}|\) dice il tipo: \(>0\) ellisse, \(<0\) iperbole, \(=0\) <b>parabola</b>.</li>
+<li><b>Invariante</b>: un numero che non cambia quando si ruota o si trasla il riferimento. \(|A|\), \(|A_{00}|\) e \(\operatorname{Tr}A_{00}\) sono invarianti:
+per questo si possono usare per trovare la forma canonica senza fare la rotazione.</li>
+<li><b>Derivata parziale</b> \(f_x\): si deriva \(f(x,y)\) rispetto a \(x\) trattando \(y\) come un numero (e viceversa per \(f_y\)).</li>
+</ul></div>
+
+<h2>1. Curve: velocità e gradiente <span class="pp">27a pp. 1–7</span></h2>
+<p>Una curva si percorre con <b>un solo numero</b>, il parametro \(t\): come il tempo per un'auto su una strada. A ogni istante \(t\) corrisponde un punto.</p>
+<div class="box def"><div class="tit">Curva in \(\mathbb{R}^n\).</div>
+<p>È l'insieme dei punti \(P=(x_1,\dots,x_n)\) dati da \(\ x_1=\varphi_1(t),\ \dots,\ x_n=\varphi_n(t)\), con \(t\in E\subseteq\mathbb{R}\). Queste sono le
+<b>equazioni parametriche</b>. Si dice che i punti sono \(\infty^1\): “infiniti, ma dipendenti da un solo numero”.</p></div>
+<div class="figc"><img src="fig/l27_curve3.png" style="width:92%"><div class="cap">Da sinistra: \(x=t,\ y=t^2\) (parabola \(y=x^2\)); \(x=\cos t,\ y=\sin t\) con \(t\in[0,\pi]\) (solo la metà superiore della circonferenza); l'elica \(x=\cos t,\ y=\sin t,\ z=t\).</div></div>
+<p><b>Tre esempi.</b> (1) \(x=t,\ y=t^2\): sostituendo \(t=x\) si ha \(y=x^2\), una parabola. (2) \(x=\cos t,\ y=\sin t\), \(t\in[0,\pi]\): poiché \(\cos^2t+\sin^2t=1\)
+i punti stanno sulla circonferenza \(x^2+y^2=1\), ma con \(t\in[0,\pi]\) si ha \(y=\sin t\ge0\): <b>solo metà</b> circonferenza. L'equazione cartesiana non “vede”
+l'intervallo di \(t\), le parametriche sì. (3) L'<b>elica</b>: il punto gira sulla circonferenza unitaria mentre la quota \(z=t\) sale; a ogni giro sale di \(2\pi\).</p>
+
+<div class="box def"><div class="tit">Curva semplice, regolare, chiusa.</div>
+<ul><li><b>semplice</b>: non passa due volte per lo stesso punto (la funzione \(t\mapsto P(t)\) è iniettiva; per una curva chiusa si guarda \(t\in[a,b)\));</li>
+<li><b>regolare</b>: le derivate \(\varphi_1',\varphi_2'\) esistono, sono continue e <b>non sono mai nulle insieme</b> (il punto non si ferma mai);</li>
+<li><b>chiusa</b>: \(t\in[a,b]\) e il punto finale coincide con quello iniziale, \(P(a)=P(b)\).</li></ul></div>
+<p><b>Perché serve “regolare”?</b> Se il punto si ferma possono nascere delle punte. Per esempio \(x=t^2,\ y=t^3\) ha \(x'=2t\) e \(y'=3t^2\), entrambe nulle per \(t=0\):
+lì la curva \(y^2=x^3\) ha una punta e non esiste una tangente sensata.</p>
+
+<h3>La velocità è tangente <span class="pp">pp. 4–5</span></h3>
+<div class="fig" style="width:38%"><img src="fig/l27_velocita.png"><div class="cap">Il vettore \(\Delta\vec S\) sta sulla secante; quando \(\Delta t\to0\) la secante diventa la tangente.</div></div>
+<p>Prendiamo due punti vicini della curva, \(P(t)\) e \(P(t+\Delta t)\). Il vettore che va dall'uno all'altro, \(\Delta\vec S=\overrightarrow{OP}(t+\Delta t)-\overrightarrow{OP}(t)\),
+sta sulla <b>secante</b>. Dividiamo per \(\Delta t\) e facciamo il limite, una componente alla volta:
+\[\lim_{\Delta t\to0}\frac{\Delta\vec S}{\Delta t}=\bigl(x'(t),\ y'(t)\bigr)=\vec v(t).\]
+È la <b>velocità</b>. Quando i due punti si avvicinano, la secante diventa la <b>tangente</b>: quindi \(\vec v(t)\) <b>è sempre tangente alla curva</b>
+(purché non sia nullo, e questo è proprio ciò che garantisce “regolare”).</p>
+<div class="clear"></div>
+
+<h3>Forma cartesiana e gradiente <span class="pp">pp. 5–7</span></h3>
+<p>Eliminando \(t\) dalle equazioni parametriche si arriva a un'equazione \(f(x,y)=0\): la <b>forma cartesiana</b>. Il <b>gradiente</b> di \(f\) è il vettore delle derivate
+parziali, \(\nabla f=(f_x,\ f_y)\).</p>
+<div class="box teo"><div class="tit">Il gradiente è perpendicolare alla curva.</div>
+<p>Se la curva ha equazione \(f(x,y)=0\) e velocità \(\vec v=(x'(t),y'(t))\), allora in ogni punto
+\[f_x\,x'(t)+f_y\,y'(t)=0,\qquad\text{cioè}\qquad\nabla f\cdot\vec v=0.\]</p></div>
+<div class="box dim"><div class="tit">Perché.</div>
+<p>Ogni punto della curva soddisfa l'equazione, quindi \(f\bigl(x(t),y(t)\bigr)=0\) <b>per ogni</b> \(t\): è una funzione di \(t\) sempre uguale a \(0\), e la sua derivata è \(0\).
+Per derivarla si usa la <b>regola della catena</b> in due variabili: \(t\) entra in \(f\) sia attraverso \(x\) sia attraverso \(y\), quindi la derivata è
+\(f_x\,x'(t)+f_y\,y'(t)\). Risultato: \(\nabla f\cdot\vec v=0\). Prodotto scalare nullo vuol dire <b>perpendicolari</b>; e poiché \(\vec v\) è tangente, \(\nabla f\) è perpendicolare
+alla tangente, cioè alla curva.</p></div>
+<div class="fig" style="width:33%"><img src="fig/l27_gradiente.png"><div class="cap">\(x-y^2=0\): il gradiente (blu) è perpendicolare alla tangente (tratteggiata) in ogni punto.</div></div>
+<p><b>Conseguenza pratica: la retta tangente.</b> In un punto \(P_0=(x_0,y_0)\) della curva, la tangente è la retta per \(P_0\) che ha \(\nabla f(P_0)\) come
+vettore <b>normale</b> (perpendicolare). Ricordando che la retta per \(P_0\) con normale \((a,b)\) è \(a(x-x_0)+b(y-y_0)=0\):
+\[f_x(P_0)\,(x-x_0)+f_y(P_0)\,(y-y_0)=0.\]
+<i>Esempio.</i> \(x-y^2=0\): \(f_x=1,\ f_y=-2y\), quindi \(\nabla f=(1,-2y)\). Nell'origine \(\nabla f=(1,0)\) è orizzontale, e infatti lì la tangente è
+l'asse \(y\) (verticale). Controllo con le parametriche \(x=t^2,\ y=t\): \(\vec v=(2t,1)\) e \(\nabla f\cdot\vec v=1\cdot2t+(-2t)\cdot1=0\) ✓.</p>
+<div class="clear"></div>
+
+<div class="box es"><div class="tit">Esercizio: due tangenti.</div>
+<p><b>(a)</b> <span class="fonte">Capparelli, Eserc. 45 n. 2</span> L'elica \(x=2\cos\theta,\ y=2\sin\theta,\ z=3\theta\) passa per \(P_0=(1,\sqrt3,\pi)\)? Scrivere la tangente in
+\(P_0\) e mostrare che forma un angolo costante con l'asse \(z\).<br>
+<i>Passa?</i> Cerchiamo \(\theta\): da \(z=3\theta=\pi\) viene \(\theta_0=\frac\pi3\); controllo: \(2\cos\frac\pi3=1\) ✓, \(2\sin\frac\pi3=\sqrt3\) ✓.
+<i>Velocità</i> (si deriva ogni componente): \(\vec v(\theta)=(-2\sin\theta,\ 2\cos\theta,\ 3)\), che in \(\theta_0\) vale \((-\sqrt3,\ 1,\ 3)\).
+<i>Tangente</i>: retta per \(P_0\) con questa direzione, \(\ \dfrac{x-1}{-\sqrt3}=\dfrac{y-\sqrt3}{1}=\dfrac{z-\pi}{3}\).
+<i>Angolo con l'asse \(z\)</i> (versore \((0,0,1)\)):
+\[\cos\alpha=\frac{\vec v\cdot(0,0,1)}{\|\vec v\|}=\frac{3}{\sqrt{4\sin^2\theta+4\cos^2\theta+9}}=\frac{3}{\sqrt{13}}:\]
+non dipende da \(\theta\), quindi l'angolo è <b>costante</b> (l'elica sale sempre con la stessa pendenza).</p>
+<p><b>(b)</b> <span class="fonte">tema d'esame 16/1/2019</span> La circonferenza \(f(x,y)=x^2+y^2-2x=0\) (centro \((1,0)\), raggio 1). Tangente in \(P=\left(1+\frac{2}{\sqrt5},\frac1{\sqrt5}\right)\).<br>
+<i>\(P\) sta sulla curva</i>: \(f=(x-1)^2+y^2-1\), e \(\left(\frac2{\sqrt5}\right)^2+\left(\frac1{\sqrt5}\right)^2=\frac45+\frac15=1\) ✓.
+<i>Gradiente</i>: \(\nabla f=(2x-2,\ 2y)\); in \(P\): \(\left(\frac4{\sqrt5},\frac2{\sqrt5}\right)\). <i>Tangente</i>:
+\(\frac4{\sqrt5}\left(x-1-\frac2{\sqrt5}\right)+\frac2{\sqrt5}\left(y-\frac1{\sqrt5}\right)=0\); moltiplicando per \(\frac{\sqrt5}2\): \(\ 2x+y-2-\frac5{\sqrt5}=0\), cioè
+\[2x+y-2-\sqrt5=0.\]
+Il gradiente in \(P\) è parallelo al raggio \(\overrightarrow{CP}=\left(\frac2{\sqrt5},\frac1{\sqrt5}\right)\): ritroviamo che la tangente a una circonferenza è perpendicolare al raggio.</p></div>
+
+<h2>2. La parabola: primo esempio <span class="pp">27a pp. 8–15</span></h2>
+<p>Per ellisse e iperbole si partiva dal centro. La parabola non ha centro (\(|A_{00}|=0\)), quindi l'ordine cambia: <b>prima l'asse</b>, poi il <b>vertice</b>, che per la
+parabola fa la parte del centro. Lavoriamo sulla conica
+\[x^2-2xy+y^2-2x-1=0,\qquad a_{11}=1,\ a_{12}=-1,\ a_{22}=1,\ a_{01}=-1,\ a_{02}=0,\ a_{00}=-1\]
+(\(a_{12}=-1\) perché \(-2xy=2\cdot(-1)\,xy\); \(a_{01}=-1\) perché \(-2x=2\cdot(-1)\,x\)).</p>
+
+<h3>Che conica è, e in che direzione va l'asse <span class="pp">pp. 8–9</span></h3>
+<p>Sviluppando \(|A|\) lungo la prima riga:
+\[|A|=\begin{vmatrix}-1&-1&0\\-1&1&-1\\0&-1&1\end{vmatrix}=-1\begin{vmatrix}1&-1\\-1&1\end{vmatrix}+1\begin{vmatrix}-1&-1\\0&1\end{vmatrix}=-1\cdot0+1\cdot(-1)=-1\neq0,\qquad
+|A_{00}|=\begin{vmatrix}1&-1\\-1&1\end{vmatrix}=0.\]
+Conica generale con \(|A_{00}|=0\): è una <b>parabola</b>. Autovalori di \(A_{00}\): \(\lambda^2-2\lambda=0\), cioè \(\lambda_1=0\) e \(\lambda_2=2\).
+<b>Perché uno è sempre zero?</b> Il prodotto degli autovalori è \(|A_{00}|=0\), quindi uno è nullo; e la somma è la traccia, quindi l'altro vale \(\operatorname{Tr}A_{00}\).
+Autovettori: \(\lambda_1=0\to\) direzione \((1,1)\) (retta \(y=x\)); \(\ \lambda_2=2\to\) direzione \((1,-1)\).</p>
+<p><b>La direzione dell'asse.</b> Una parabola, andando all'infinito, si allunga lungo il suo asse (pensa a \(y=ax^2\): i rami salgono verso l'alto, cioè nella direzione
+dell'asse \(y\)). Questa direzione “verso l'infinito” si chiama <b>punto improprio</b> e si trova annullando la parte quadratica: qui
+\(x^2-2xy+y^2=(x-y)^2=0\) dà solo \(y=x\), cioè la direzione \((1,1)\). È proprio l'autovettore di \(\lambda=0\): <b>l'asse ha la direzione dell'autovettore
+dell'autovalore nullo</b>.</p>
+
+<h3>L'asse con il gradiente <span class="pp">pp. 9–10</span></h3>
+<p>Conosciamo la direzione dell'asse; ci manca un suo punto. Sia \(\vec N=(1,-1)\) il vettore <b>perpendicolare</b> all'asse. L'asse è il luogo dei punti dove
+\(\nabla f\cdot\vec N=0\):
+\[\nabla f=(2x-2y-2,\ -2x+2y),\qquad\nabla f\cdot\vec N=4x-4y-2=0\iff 2x-2y-1=0.\]</p>
+<div class="fig" style="width:35%"><img src="fig/l27_corde.png"><div class="cap">Le corde perpendicolari all'asse (gialle) hanno il punto medio sull'asse. Nel punto medio \(M\) il gradiente non ha componente lungo \(\vec N\).</div></div>
+<p><b>Perché funziona.</b> Prendi una retta perpendicolare all'asse (direzione \(\vec N\)). Taglia la parabola in due punti, e per simmetria il <b>punto medio</b> della corda sta
+sull'asse. Lungo la retta, \(f\) diventa un polinomio di grado 2 nel parametro \(s\): una parabola “di liceo”, che ha il vertice (derivata nulla) proprio a metà tra le
+due radici. Per la regola della catena quella derivata è \(\nabla f\cdot\vec N\). Quindi \(\nabla f\cdot\vec N=0\) nei punti medi delle corde, cioè sull'asse.</p>
+<div class="clear"></div>
+<div class="box teo"><div class="tit">Regola pratica: l'asse di una parabola.</div>
+<p>In una parabola la parte quadratica è sempre un quadrato perfetto (a meno di un numero): \(k\,(Ax+By)^2\). Allora \(\vec N=(A,B)\) e l'asse è
+\[A\,f_x+B\,f_y=0\qquad\text{(“dentro } Ax+By \text{ metti } f_x \text{ al posto di } x \text{ e } f_y \text{ al posto di } y\text{”).}\]</p></div>
+<p>Qui \((x-y)^2\): \(A=1,\ B=-1\), e \(f_x-f_y=(2x-2y-2)-(-2x+2y)=4x-4y-2=0\): lo stesso asse \(2x-2y-1=0\).</p>
+
+<h3>Vertice <span class="pp">p. 11</span></h3>
+<p>Il <b>vertice</b> è dove l'asse taglia la parabola. Sull'asse \(x-y=\frac12\), quindi \((x-y)^2=\frac14\) e l'equazione diventa di primo grado:
+\[\begin{cases}x-y=\frac12\\(x-y)^2-2x-1=0\end{cases}\Rightarrow\ \frac14-2x-1=0\Rightarrow x=-\frac38,\quad y=x-\frac12=-\frac78,\qquad V=\left(-\tfrac38,-\tfrac78\right).\]
+Succede sempre così: sull'asse la quantità \(Ax+By\) è costante, quindi il quadrato diventa un numero e il vertice è uno solo.</p>
+
+<h3>Forma canonica <span class="pp">p. 12</span></h3>
+<p>Cerchiamo l'equazione nel riferimento con origine in \(V\) e asse \(Y'\) lungo l'asse della parabola. Lì la parabola è \(Y'=aX'^2\), che scriviamo
+\(\lambda X'^2-\rho Y'=0\) (con \(\lambda\) l'autovalore non nullo). Per trovare \(\rho\) usiamo un invariante.</p>
+<div class="box teo"><div class="tit">Forma canonica della parabola.</div>
+<p>Se \(|A|\neq0\) e \(|A_{00}|=0\): \(\quad\lambda X'^2-\rho Y'=0\iff Y'=aX'^2,\qquad\lambda=\operatorname{Tr}A_{00},\quad\rho^2=-\dfrac{4|A|}{\lambda},\quad a=\dfrac{\lambda}{\rho}.\)</p></div>
+<p><b>Da dove viene \(\rho^2\).</b> L'equazione \(\lambda X'^2-\rho Y'=0\) ha matrice \(\begin{pmatrix}0&0&-\rho/2\\0&\lambda&0\\-\rho/2&0&0\end{pmatrix}\), il cui determinante è
+\(-\frac{\lambda\rho^2}4\). Poiché \(|A|\) <b>non cambia</b> cambiando riferimento (è un invariante), deve essere \(|A|=-\frac{\lambda\rho^2}4\), da cui la formula.
+Nell'esempio \(\lambda=2,\ |A|=-1\):
+\[-\frac{2\rho^2}4=-1\Rightarrow\rho^2=2,\ \rho=\sqrt2,\qquad 2X'^2-\sqrt2\,Y'=0\iff Y'=\sqrt2\,X'^2,\quad a=\sqrt2.\]
+Si prende \(\rho>0\) e si orienta l'asse \(Y'\) verso la concavità. <i>Controllo gratuito</i>: \(\rho^2>0\) obbliga \(|A|\) e \(\lambda\) ad avere segni opposti.</p>
+
+<h3>Fuoco e direttrice <span class="pp">pp. 12–14</span></h3>
+<p>Per \(Y'=aX'^2\) il fuoco è \(F'=\left(0,\frac1{4a}\right)\) e la direttrice è \(Y'=-\frac1{4a}\) (lezione 24). Quindi il fuoco sta <b>sull'asse</b>, a distanza
+\(\overline{FV}=\frac1{4|a|}=\frac1{4\sqrt2}\) dal vertice. I punti dell'asse sono \(\left(-\frac38+t,\ -\frac78+t\right)\) (direzione \((1,1)\)); la loro distanza da \(V\) è
+\(\sqrt{2t^2}\), e imponendo \(2t^2=\frac1{32}\) si trova \(t=\pm\frac18\):
+\[F_1=\left(-\tfrac14,-\tfrac34\right),\qquad F_2=\left(-\tfrac12,-1\right).\]
+<b>Quale è il fuoco?</b> Quello dalla parte della concavità. L'equazione si scrive \((x-y)^2=2x+1\): il primo membro è \(\ge0\), quindi sulla curva \(x\ge-\frac12\) e la
+parabola si apre verso le \(x\) crescenti: il fuoco è \(F=F_1=\left(-\frac14,-\frac34\right)\). <i>Test senza disegno</i> (con \(\lambda>0\)): il fuoco è il punto in cui
+\(f<0\) (cioè “dentro” la parabola): \(f(F_1)=\frac14+\frac12-1=-\frac14<0\), mentre \(f(F_2)=\frac14+1-1=\frac14>0\).</p>
+<p><b>Direttrice.</b> \(F_2\) è il simmetrico di \(F\) rispetto a \(V\) e sta sulla direttrice (il vertice è equidistante da fuoco e direttrice). La direttrice è la retta per
+\(F_2\) perpendicolare all'asse (coefficiente angolare \(-1\)): \(\ y+1=-\left(x+\frac12\right)\iff x+y+\frac32=0\).
+<i>Controllo</i>: \(\overline{VF}=\sqrt{\frac1{64}+\frac1{64}}=\frac{\sqrt2}8\) e \(d(V,d)=\frac{|-\frac38-\frac78+\frac32|}{\sqrt2}=\frac{1/4}{\sqrt2}=\frac{\sqrt2}8\) ✓.</p>
+<div class="figc"><img src="fig/l27_parabola1.png" style="width:44%;vertical-align:top"> <img src="fig/l27_parabola1_can.png" style="width:27%;vertical-align:top">
+<div class="cap">A sinistra la parabola \(x^2-2xy+y^2-2x-1=0\): asse (verde), tangente nel vertice (puntinata), direttrice (blu), fuoco \(F\); le frecce \(X',Y'\) sono il nuovo riferimento. A destra la stessa parabola in forma canonica \(Y'=\sqrt2X'^2\).</div></div>
+
+<h3>Trasformazione normalizzante <span class="pp">p. 15</span></h3>
+<p><b>Idea.</b> Le nuove coordinate sono (multipli delle) <b>distanze con segno</b> da due rette perpendicolari. Nella forma \(Y'=aX'^2\): \(X'=0\) è l'<b>asse</b> della
+parabola e \(Y'=0\) è la <b>tangente nel vertice</b> (la retta per \(V\) perpendicolare all'asse): \(\ y+\frac78=-\left(x+\frac38\right)\iff x+y+\frac54=0\). Quindi
+\[X'=\rho_1\left(x-y-\tfrac12\right),\qquad Y'=\rho_2\left(x+y+\tfrac54\right),\qquad|\rho_1|=|\rho_2|=\frac1{\|(1,\pm1)\|}=\frac1{\sqrt2}\]
+(si divide per la lunghezza del vettore normale, così si ottengono proprio distanze). Con \(\rho_1=\rho_2=\frac1{\sqrt2}\) la matrice ha determinante
+\(\frac12+\frac12=1\): è una <b>rotazione</b> più una traslazione. <i>Controllo</i>: \(x-y=\sqrt2X'+\frac12\) e \(2x+1=\sqrt2X'+\sqrt2Y'+\frac14\), quindi
+\((x-y)^2=2x+1\) diventa \(2X'^2+\sqrt2X'+\frac14=\sqrt2X'+\sqrt2Y'+\frac14\), cioè \(Y'=\sqrt2X'^2\) ✓.</p>
+<div class="box att"><div class="tit">Il segno di \(\rho_2\) non è libero.</div>
+<p>\(Y'\) compare al <b>primo grado</b>: cambiando il segno di \(\rho_2\), \(Y'=aX'^2\) diventerebbe \(Y'=-aX'^2\) (parabola rovesciata). Il segno giusto è quello che rende
+\(Y'\) <b>positivo nel fuoco</b>: \(Y'(F)=\frac{-\frac14-\frac34+\frac54}{\sqrt2}=\frac1{4\sqrt2}>0\) ✓. Il segno di \(\rho_1\) invece è libero, perché \(X'\) compare al quadrato.</p></div>
+
+<h2>3. Secondo esempio: parabola dati fuoco e direttrice <span class="pp">27a pp. 16–21</span></h2>
+<div class="fig" style="width:34%"><img src="fig/l27_parabola2.png"><div class="cap">Fuoco \(F=(0,2)\), direttrice \(y=x\): per ogni punto \(P\) le due distanze tratteggiate sono uguali. \(V\) è il punto medio di \(FH\).</div></div>
+<p><b>Problema.</b> Parabola di fuoco \(F=(0,2)\) e direttrice \(d:\ y=x\). Per definizione (lezione 24) è il luogo dei punti <b>equidistanti</b> da \(F\) e da \(d\):
+\(\overline{PF}=\overline{Pd}\), cioè \(\sqrt{x^2+(y-2)^2}=\frac{|x-y|}{\sqrt2}\). Elevando al quadrato e moltiplicando per 2:
+\[\begin{aligned}2x^2+2y^2-8y+8&=x^2-2xy+y^2\\\iff\ x^2+2xy+y^2-8y+8&=0\\\iff\ (x+y)^2-8y+8&=0.\end{aligned}\]</p>
+<p><b>Asse.</b> Parte quadratica \((x+y)^2\): \(A=B=1\). Con \(f_x=2x+2y\), \(f_y=2x+2y-8\): \(\ f_x+f_y=4x+4y-8=0\), cioè \(x+y-2=0\).</p>
+<p><b>Vertice.</b> Sull'asse \(x+y=2\): \(4-8y+8=0\Rightarrow y_V=\frac32\), \(x_V=\frac12\): \(\ V=\left(\frac12,\frac32\right)\).</p>
+<p><b>Strada più corta</b> (quando fuoco e direttrice sono dati): l'asse è la retta per \(F\) perpendicolare a \(d\), cioè \(x+y=2\); essa taglia \(d\) in \(H\):
+\(y=x,\ x+y=2\Rightarrow H=(1,1)\). Il vertice è il <b>punto medio</b> di \(FH\) (equidistante da fuoco e direttrice): \(\left(\frac{0+1}2,\frac{2+1}2\right)=\left(\frac12,\frac32\right)\) ✓.</p>
+<div class="clear"></div>
+<p><b>Forma canonica.</b> \(\operatorname{Tr}A_{00}=2\), quindi \(\lambda=2\). Con \(a_{00}=8,\ a_{01}=0,\ a_{02}=-4\):
+\[|A|=\begin{vmatrix}8&0&-4\\0&1&1\\-4&1&1\end{vmatrix}=8(1-1)-4\,(0+4)=-16,\qquad\rho^2=-\frac{4(-16)}2=32,\ \rho=4\sqrt2,\]
+\[2X'^2-4\sqrt2\,Y'=0\iff Y'=\frac{2}{4\sqrt2}X'^2=\frac{\sqrt2}4X'^2,\qquad a=\frac{\sqrt2}4.\]
+<i>Controllo con il fuoco</i>: \(\overline{FV}=\sqrt{\frac14+\frac14}=\frac1{\sqrt2}\) e \(\frac1{4a}=\frac{1}{\sqrt2}\) ✓.</p>
+<p><b>Trasformazione normalizzante.</b> Asse \(x+y-2=0\); tangente nel vertice: retta per \(V\) perpendicolare all'asse, \(y-\frac32=x-\frac12\), cioè \(x-y+1=0\). Quindi
+\(X'=\rho_1(x+y-2)\), \(Y'=\rho_2(x-y+1)\), \(|\rho_i|=\frac1{\sqrt2}\). Ora scegliamo i segni con la regola del riquadro rosso: con \(\rho_2=+\frac1{\sqrt2}\) il fuoco avrebbe
+\(Y'(F)=\frac{0-2+1}{\sqrt2}<0\) (parabola rovesciata), quindi serve \(\rho_2=-\frac1{\sqrt2}\):
+\[X'=\tfrac1{\sqrt2}x+\tfrac1{\sqrt2}y-\sqrt2,\qquad Y'=-\tfrac1{\sqrt2}x+\tfrac1{\sqrt2}y-\tfrac1{\sqrt2},\qquad\det=\tfrac12+\tfrac12=1.\]
+Ora \(Y'(F)=\frac1{\sqrt2}>0\) ✓ ed è una rotazione più una traslazione. <i>Controllo</i>: \(x+y=\sqrt2X'+2\), \(y=\frac{\sqrt2X'+\sqrt2Y'+3}2\); sostituendo,
+\((x+y)^2-8y+8=2X'^2+4\sqrt2X'+4-4\sqrt2X'-4\sqrt2Y'-12+8=2X'^2-4\sqrt2Y'\), che si annulla proprio quando \(Y'=\frac{\sqrt2}4X'^2\) ✓.</p>
+
+<h2>4. La ricetta per la parabola</h2>
+<ol class="passi">
+<li><b>Tipo.</b> \(|A|\neq0\) e \(|A_{00}|=0\). Autovalori \(0\) e \(\lambda=\operatorname{Tr}A_{00}\). Se \(\lambda<0\) moltiplica l'equazione per \(-1\) (così valgono i test sul segno di \(f\)).</li>
+<li><b>Direzione dell'asse.</b> Scrivi la parte quadratica come \(k(Ax+By)^2\): l'asse ha direzione \((-B,A)\) (autovettore di \(0\)) e \(\vec N=(A,B)\) è perpendicolare.</li>
+<li><b>Asse:</b> \(A f_x+B f_y=0\) (luogo dei punti medi delle corde perpendicolari all'asse).</li>
+<li><b>Vertice:</b> asse \(\cap\) parabola; sull'asse \(Ax+By\) è costante, quindi resta un'equazione di primo grado.</li>
+<li><b>Forma canonica:</b> \(\rho^2=-\frac{4|A|}{\lambda}\), \(\ Y'=aX'^2\) con \(a=\frac\lambda\rho\) (perché \(|A|\) è invariante).</li>
+<li><b>Fuoco e direttrice:</b> i due punti dell'asse a distanza \(\frac1{4a}\) da \(V\); il fuoco è quello con \(f(F)<0\), l'altro è \(H\); la direttrice è la retta per \(H\) perpendicolare all'asse.</li>
+<li><b>Trasformazione:</b> \(X'=\rho_1\cdot(\text{asse})\), \(Y'=\rho_2\cdot(\text{tangente nel vertice})\), \(|\rho_i|=\frac1{\|\text{normale}\|}\), segno di \(\rho_2\) tale che \(Y'(F)>0\).</li>
+<li><b>Grafico:</b> asse, \(V\), \(F\), direttrice, e la curva che passa per \(V\) e si apre verso \(F\).</li>
+</ol>
+<p>Se sono dati fuoco e direttrice, i passi 3 e 4 si fanno a vista: asse = retta per \(F\) perpendicolare a \(d\); \(V\) = punto medio di \(FH\).</p>
+
+<div class="box es"><div class="tit">Esercizio. <span class="fonte">Carrara 13.4 (5) e 13.6 c</span></div>
+<p>Studiare la parabola \(\ x^2+4xy+4y^2-6x+1=0\).</p>
+<div class="fig" style="width:36%"><img src="fig/l27_parabola3.png"><div class="cap">Asse, tangente nel vertice (puntinata), direttrice (blu), \(V\) e \(F\).</div></div>
+<p><b>1. Tipo.</b> \(a_{11}=1,\ a_{12}=2,\ a_{22}=4,\ a_{01}=-3,\ a_{02}=0,\ a_{00}=1\). Lungo la prima riga:
+\(|A|=\begin{vmatrix}1&-3&0\\-3&1&2\\0&2&4\end{vmatrix}=1(4-4)+3(-12-0)=-36\neq0\); \(\ |A_{00}|=4-4=0\): parabola, \(\lambda=\operatorname{Tr}A_{00}=5\).</p>
+<p><b>2–3. Asse.</b> Parte quadratica \((x+2y)^2\): \(A=1,\ B=2\), asse con direzione \((-2,1)\). Con \(f_x=2x+4y-6,\ f_y=4x+8y\):
+\(f_x+2f_y=10x+20y-6=0\iff x+2y=\frac35\).</p>
+<p><b>4. Vertice.</b> Sull'asse \((x+2y)^2=\frac9{25}\), quindi \(\frac9{25}-6x+1=0\Rightarrow x=\frac{34}{150}=\frac{17}{75}\) e \(y=\frac12\left(\frac35-\frac{17}{75}\right)=\frac{14}{75}\):
+\(V=\left(\frac{17}{75},\frac{14}{75}\right)\).</p>
+<div class="clear"></div>
+<p><b>5. Forma canonica.</b> \(\rho^2=-\frac{4(-36)}5=\frac{144}5\), \(\rho=\frac{12}{\sqrt5}\), \(a=\frac\lambda\rho=\frac{5\sqrt5}{12}\):
+\(\ 5X'^2-\frac{12}{\sqrt5}Y'=0\iff Y'=\frac{5\sqrt5}{12}X'^2\).</p>
+<p><b>6. Fuoco e direttrice.</b> \(\overline{FV}=\frac1{4a}=\frac{3}{5\sqrt5}\). Poiché \((x+2y)^2=6x-1\ge0\), sulla curva \(x\ge\frac16\): la parabola si apre verso le \(x\) crescenti,
+cioè nel verso del versore \(\frac{(2,-1)}{\sqrt5}\). Allora \(\ F=V+\frac{3}{5\sqrt5}\cdot\frac{(2,-1)}{\sqrt5}=V+\frac3{25}(2,-1)=\left(\frac7{15},\frac1{15}\right)\) e
+\(H=V-\frac3{25}(2,-1)=\left(-\frac1{75},\frac{23}{75}\right)\). Controllo: \(f(F)=\frac{81}{225}-\frac{42}{15}+1=-\frac{324}{225}<0\) ✓. Direttrice: retta per \(H\) perpendicolare all'asse,
+\(2x-y+k=0\) con \(k=\frac{25}{75}=\frac13\): \(\ 6x-3y+1=0\).</p>
+<p><b>7. Trasformazione.</b> Tangente nel vertice: \(2x-y+k=0\) per \(V\), \(k=-\frac4{15}\). \(X'=\rho_1\left(x+2y-\frac35\right)\), \(Y'=\rho_2\left(2x-y-\frac4{15}\right)\), \(|\rho_i|=\frac1{\sqrt5}\).
+In \(F\): \(2\cdot\frac7{15}-\frac1{15}-\frac4{15}=\frac9{15}>0\), quindi \(\rho_2=+\frac1{\sqrt5}\). Con \(\rho_1=-\frac1{\sqrt5}\) la matrice
+\(\frac1{\sqrt5}\begin{pmatrix}-1&-2\\2&-1\end{pmatrix}\) ha determinante \(\frac{1+4}5=1\): rotazione più traslazione.</p></div>
+
+<h2>5. Complemento: l'eccentricità <span class="pp">27a pp. 22–24</span></h2>
+<p>Nella lezione 24 ellisse e iperbole erano definite con <b>due fuochi</b>, la parabola con <b>fuoco e direttrice</b>. Qui vediamo che basta una sola definizione per
+tutte e tre: si usa un <b>rapporto</b> di distanze invece di un'uguaglianza.</p>
+<div class="box def"><div class="tit">Eccentricità.</div>
+<p>Fissati un punto \(F\) (fuoco), una retta \(d\) (direttrice) e un numero \(e>0\), la conica è il luogo dei punti \(P\) tali che \(\dfrac{\overline{FP}}{\overline{PH}}=e\),
+dove \(\overline{PH}\) è la distanza di \(P\) dalla direttrice. Il numero \(e\) è l'<b>eccentricità</b>.</p></div>
+<div class="fig" style="width:37%"><img src="fig/l27_polare.png"><div class="cap">Fuoco nell'origine, direttrice \(x=d\): \(\overline{PH}=d-\rho\cos\theta\).</div></div>
+<p>Per \(e=1\) è proprio la parabola. Per trovare l'equazione mettiamo il fuoco nell'origine e la direttrice sulla retta \(x=d\), e usiamo le <b>coordinate polari</b>:
+\(\rho=\overline{FP}\) (distanza dall'origine) e \(\theta\) (angolo con l'asse \(x\)). Il punto \(P\) ha ascissa \(x=\rho\cos\theta\), quindi la sua distanza dalla
+direttrice è \(\overline{PH}=d-\rho\cos\theta\).</p>
+<div class="clear"></div>
+<div class="box dim"><div class="tit">Calcolo dell'equazione.</div>
+<p>\(\dfrac{\rho}{d-\rho\cos\theta}=e\Rightarrow\rho=ed-e\rho\cos\theta\Rightarrow\rho\,(1+e\cos\theta)=ed\Rightarrow\rho=\dfrac{ed}{1+e\cos\theta}.\)
+Posto \(p=ed\), per la forma cartesiana si usa \(\rho=\sqrt{x^2+y^2}\) e \(\rho\cos\theta=x\): da \(\rho=p-e\rho\cos\theta\) viene
+\(\sqrt{x^2+y^2}=p-ex\), ed elevando al quadrato \(\ (1-e^2)\,x^2+y^2+2pe\,x-p^2=0.\)</p></div>
+<div class="box teo"><div class="tit">Equazione polare di una conica.</div>
+<p>\(\rho=\dfrac{p}{1+e\cos\theta}\), \(p=ed\). &nbsp; \(e=1\): <b>parabola</b>; \(\ e>1\): <b>iperbole</b>; \(\ e<1\): <b>ellisse</b>.</p></div>
+<div class="fig" style="width:37%"><img src="fig/l27_eccentricita.png"><div class="cap">Stesso fuoco e stessa direttrice: ellisse (\(e=\frac12\)), parabola (\(e=1\)), iperbole (\(e=2\), due rami).</div></div>
+<p><b>Perché \(e\) decide il tipo.</b> Nella forma cartesiana la parte quadratica è \((1-e^2)x^2+y^2\): \(A_{00}=\operatorname{diag}(1-e^2,\ 1)\), con autovalori \(1-e^2\) e \(1\).
+Se \(e<1\) sono entrambi positivi (concordi: ellisse); se \(e>1\) sono discordi (iperbole); se \(e=1\) uno è nullo (parabola). Inoltre
+\(|A|=-p^2(1-e^2)-p^2e^2=-p^2\neq0\): la conica non è mai degenere. Più \(e\) è grande, più la curva “si apre”.</p>
+<p><b>Nell'ellisse \(e=\frac ca\)</b> (semidistanza focale su semiasse maggiore). Completando il quadrato:
+\((1-e^2)\left(x+\frac{pe}{1-e^2}\right)^2+y^2=\frac{p^2}{1-e^2}\). Il centro dista \(c=\frac{pe}{1-e^2}\) dal fuoco, il semiasse è \(a=\frac{p}{1-e^2}\), e il rapporto
+\(\frac ca\) è proprio \(e\). Siccome nell'ellisse \(c<a\), si ha \(e<1\); per l'iperbole vale la stessa formula con \(c>a\), quindi \(e>1\).</p>
+<div class="clear"></div>
+
+<div class="box es"><div class="tit">Esercizio. <span class="fonte">Capparelli, Eserc. 23 n. 3</span></div>
+<p>Dati \(A=(1,1)\), la retta \(d:\ x+y=1\) ed \(e=\frac12\), scrivere il luogo dei punti \(P\) con \(\frac{\overline{PA}}{\overline{Pd}}=e\) e la sua forma canonica.</p>
+<p><b>Equazione.</b> Al quadrato: \((x-1)^2+(y-1)^2=\frac14\cdot\frac{(x+y-1)^2}{2}\). Moltiplicando per 8 e sviluppando:
+\(8(x-1)^2+8(y-1)^2=(x+y-1)^2\iff 7x^2-2xy+7y^2-14x-14y+15=0\).</p>
+<p><b>Tipo.</b> Con \(e<1\) dev'essere un'ellisse: infatti \(|A|=\begin{vmatrix}15&-7&-7\\-7&7&-1\\-7&-1&7\end{vmatrix}=-64\neq0\) e \(|A_{00}|=49-1=48>0\).</p>
+<p><b>Centro</b> (dove \(f_x=f_y=0\)): \(f_x=14x-2y-14=0\), \(f_y=-2x+14y-14=0\). Sottraendo si ha \(x=y\), poi \(12x=14\): \(C=\left(\frac76,\frac76\right)\).
+<b>Autovalori</b>: \(\lambda^2-14\lambda+48=0\Rightarrow6\) e \(8\). Poi \(\rho=-\frac{|A|}{|A_{00}|}=\frac{64}{48}=\frac43\) (formula della lezione 26). Mettendo su \(X'\) l'autovalore minore:
+\[6X'^2+8Y'^2=\tfrac43\iff\frac{X'^2}{2/9}+\frac{Y'^2}{1/6}=1,\qquad a=\tfrac{\sqrt2}3,\ \ b=\tfrac1{\sqrt6},\ \ c^2=\tfrac29-\tfrac16=\tfrac1{18},\ \ c=\tfrac{\sqrt2}6.\]
+<b>Controllo</b>: \(\frac ca=\frac{\sqrt2/6}{\sqrt2/3}=\frac12=e\) ✓. L'asse focale ha la direzione dell'autovettore di 6, cioè \((1,1)\): è la retta \(x-y=0\). I fuochi sono
+\(C\pm c\,\frac{(1,1)}{\sqrt2}=\left(\frac76\pm\frac16,\frac76\pm\frac16\right)\), cioè \((1,1)\) e \(\left(\frac43,\frac43\right)\): uno dei due è proprio \(A\) ✓.</p></div>
+
+<h2>6. Superfici <span class="pp">27b pp. 1–3</span></h2>
+<p>Una curva dipende da <b>un</b> parametro; una superficie da <b>due</b>.</p>
+<div class="box def"><div class="tit">Superficie in \(\mathbb{R}^3\).</div>
+<p>È l'insieme dei punti dati da \(x=x(u,v),\ y=y(u,v),\ z=z(u,v)\), con \((u,v)\in D\subseteq\mathbb{R}^2\) (<b>equazioni parametriche</b>, \(\infty^2\) punti). Eliminando \(u\) e \(v\)
+si arriva a un'equazione \(f(x,y,z)=0\), la <b>forma cartesiana</b>.</p></div>
+<div class="fig" style="width:36%"><img src="fig/l27_paraboloide.png"><div class="cap">Il paraboloide \(z=x^2+y^2\): sezioni orizzontali (circonferenze) e verticali (parabole).</div></div>
+<p>Ogni coppia \((u,v)\) dà un punto. Fissando \(v\) e muovendo \(u\) si percorre una curva sulla superficie: la superficie è una “famiglia di curve”.</p>
+<p><b>Paraboloide.</b> \(x=u,\ y=v,\ z=u^2+v^2\): sostituendo \(u=x,\ v=y\) si ha \(z=x^2+y^2\). Tagliando con \(z=h>0\) si ottiene \(x^2+y^2=h\), una circonferenza di raggio
+\(\sqrt h\); tagliando con un piano verticale per l'asse \(z\) (per esempio \(y=0\)) si ottiene la parabola \(z=x^2\).</p>
+<div class="clear"></div>
+<div class="fig" style="width:36%"><img src="fig/l27_sfera.png"><div class="cap">Coordinate polari nello spazio: \(\varphi\) si misura dall'asse \(z\), \(\theta\) nel piano \(xy\).</div></div>
+<p><b>Sfera.</b> \(x=R\sin\varphi\cos\theta,\ y=R\sin\varphi\sin\theta,\ z=R\cos\varphi\), con \(0\le\theta\le2\pi\) e \(0\le\varphi\le\pi\). Sommando i quadrati e usando due volte
+\(\cos^2+\sin^2=1\):
+\[x^2+y^2+z^2=R^2\sin^2\varphi\,(\cos^2\theta+\sin^2\theta)+R^2\cos^2\varphi=R^2,\]
+la sfera di centro l'origine e raggio \(R\). <b>Significato dei parametri</b> (coordinate polari nello spazio): \(R\) è la distanza dall'origine, \(\varphi\) l'angolo tra
+\(OP\) e l'asse \(z\), \(\theta\) l'angolo che l'“ombra” di \(OP\) sul piano \(xy\) forma con l'asse \(x\). L'ombra è lunga \(R\sin\varphi\): per questo
+\(x=(R\sin\varphi)\cos\theta\) e \(y=(R\sin\varphi)\sin\theta\), come le coordinate polari del piano; la quota è \(z=R\cos\varphi\).</p>
+<div class="clear"></div>
+
+<h2 style="break-before:page">7. Coni <span class="pp">27b pp. 4, 6–9</span></h2>
+<div class="fig" style="width:25%"><img src="fig/l27_cono.png"><div class="cap">Cono su una direttrice \(\gamma\) qualsiasi: le generatrici passano tutte per \(V\).</div></div>
+<div class="box def" style="overflow:hidden"><div class="tit">Cono.</div>
+<p>È l'insieme delle rette che passano per un punto \(V\) (il <b>vertice</b>) e si appoggiano su una curva \(\gamma\) (la <b>direttrice</b>).</p></div>
+<p>Ogni punto di \(\gamma\), unito a \(V\), dà una retta: la <b>generatrice</b>. Il cono è l'unione di tutte le generatrici. Le rette proseguono oltre \(V\), quindi il cono ha
+<b>due falde</b>. Il cono “della scuola” è il caso in cui \(\gamma\) è una circonferenza e \(V\) sta sulla perpendicolare al suo piano passante per il centro.</p>
+<div class="clear"></div>
+<h3>Le equazioni del cono <span class="pp">pp. 6–7</span></h3>
+<p>Vertice \(V=(x_0,y_0,z_0)\), direttrice \(\gamma:\ x=x(t),\ y=y(t),\ z=z(t)\). Il punto generico di \(\gamma\) è \(P=(x(t),y(t),z(t))\); la retta \(VP\) ha direzione
+\(\overrightarrow{VP}=\bigl(x(t)-x_0,\ y(t)-y_0,\ z(t)-z_0\bigr)\), e i suoi punti sono \(V+s\,\overrightarrow{VP}\). Facendo variare \(P\) su \(\gamma\):</p>
+<div class="box teo"><div class="tit">Equazioni parametriche del cono.</div>
+<p>\(x-x_0=\bigl(x(t)-x_0\bigr)s,\quad y-y_0=\bigl(y(t)-y_0\bigr)s,\quad z-z_0=\bigl(z(t)-z_0\bigr)s,\qquad t\in E,\ s\in\mathbb{R}.\)</p></div>
+<p>I parametri sono due, come per ogni superficie: \(t\) sceglie la generatrice, \(s\) il punto su di essa (\(s=0\): il vertice; \(s=1\): il punto di \(\gamma\)).
+Per la forma cartesiana si eliminano \(s\) e \(t\).</p>
+
+<h3>Primo esempio <span class="pp">pp. 7–8</span></h3>
+<div class="fig" style="width:33%"><img src="fig/l27_cono_es1.png"><div class="cap">Cono di vertice \((1,2,-3)\) sulla parabola \(y=x^2\) del piano \(z=0\).</div></div>
+<p>Vertice \(V=(1,2,-3)\), direttrice la parabola \(\gamma:\ x=t,\ y=t^2,\ z=0\). Le equazioni:
+\(\ x-1=(t-1)s,\ \ y-2=(t^2-2)s,\ \ z+3=3s.\)</p>
+<p><b>Eliminiamo i parametri, uno alla volta.</b> Dalla terza \(s=\frac{z+3}3\) (vale fuori dal piano \(z=-3\) del vertice). Dalla prima
+\(t-1=\frac{x-1}{s}=\frac{3(x-1)}{z+3}\), cioè \(t=1+\frac{3(x-1)}{z+3}\). Sostituendo nella seconda e moltiplicando per \(3(z+3)\):
+\[\begin{aligned}&3(y-2)(z+3)=\bigl[(z+3)+3(x-1)\bigr]^2-2(z+3)^2\\&\Longrightarrow\ 9x^2+6xz-3yz-z^2-9y-6z=0.\end{aligned}\]
+<b>Controllo veloce</b>: tagliando con il piano della direttrice, \(z=0\), resta \(9x^2-9y=0\), cioè \(y=x^2\): ritroviamo \(\gamma\) ✓. (Negli appunti manca un \(-2\) dentro la
+parentesi; con quella versione per \(z=0\) verrebbe \(y=x^2+2\), sbagliato: è così che il controllo scopre gli errori.)</p>
+<div class="clear"></div>
+<div class="fig" style="width:30%"><img src="fig/l27_cono_circ.png"><div class="cap">Il cono \(x^2+y^2=(1-z)^2\): vertice \((0,0,1)\), direttrice la circonferenza unitaria del piano \(z=0\).</div></div>
+<p><b>Osservazione.</b> L'equazione è <b>omogenea</b> (tutti i termini dello stesso grado, qui 2) nelle differenze \(x-x_0,\ y-y_0,\ z-z_0\). Il motivo: se \(P\) sta sul cono ci sta
+tutta la retta \(VP\), cioè ogni punto \(V+k(P-V)\); un'equazione che resta vera moltiplicando tutte le differenze per qualsiasi \(k\) deve essere omogenea in esse.</p>
+
+<h3>Secondo esempio: il cono circolare <span class="pp">pp. 8–9</span></h3>
+<p>Direttrice la circonferenza \(\gamma:\ x=\cos t,\ y=\sin t,\ z=0\); vertice \(V=(0,0,1)\). Le equazioni diventano \(x=s\cos t,\ y=s\sin t,\ z-1=-s\).
+Da \(s=1-z\): \(x=(1-z)\cos t,\ y=(1-z)\sin t\). Elevando al quadrato e sommando, \(\cos^2t+\sin^2t=1\) elimina \(t\):
+\[x^2+y^2=(1-z)^2.\]
+Alla quota \(z\) la sezione è una circonferenza di raggio \(|1-z|\), che si riduce al vertice per \(z=1\). L'equazione è omogenea in \(x,\ y,\ z-1\).</p>
+<div class="clear"></div>
+
+<h2>8. Cilindri <span class="pp">27b pp. 5, 10–12</span></h2>
+<div class="fig" style="width:27%"><img src="fig/l27_cilindro.png"><div class="cap">Cilindro su una direttrice \(\gamma\): generatrici tutte parallele a \((l,m,n)\).</div></div>
+<div class="box def" style="overflow:hidden"><div class="tit">Cilindro.</div>
+<p>È l'insieme delle rette con una <b>direzione fissata</b> \((l,m,n)\) (quindi parallele tra loro) che si appoggiano su una curva \(\gamma\), la <b>direttrice</b>.</p></div>
+<p>È come un cono con il vertice “spostato all'infinito”: invece di passare tutte per un punto, le generatrici hanno tutte la stessa direzione. Coni e cilindri sono
+<b>superfici rigate</b>: per ogni loro punto passa una retta tutta contenuta nella superficie.</p>
+<div class="clear"></div>
+<p>Per scrivere le equazioni basta la retta per il punto generico \(P=(x(t),y(t),z(t))\) di \(\gamma\) con direzione \((l,m,n)\):</p>
+<div class="box teo"><div class="tit">Equazioni parametriche del cilindro.</div>
+<p>\(x-x(t)=l\,s,\quad y-y(t)=m\,s,\quad z-z(t)=n\,s,\qquad t\in E,\ s\in\mathbb{R}.\)</p></div>
+<h3>Primo esempio <span class="pp">p. 11</span></h3>
+<div class="fig" style="width:38%"><img src="fig/l27_cil_ellisse.png"><div class="cap">Cilindro di direzione \((3,2,1)\) sull'ellisse \(x^2+\frac{y^2}4=1\); tratteggiata la sezione \(z=1\).</div></div>
+<p>Direzione \((3,2,1)\), direttrice l'ellisse \(\gamma:\ x=\cos t,\ y=2\sin t,\ z=0\) (cioè \(x^2+\frac{y^2}4=1\) nel piano \(z=0\)). Le equazioni sono
+\(x-\cos t=3s,\ y-2\sin t=2s,\ z=s\). <b>Trucco</b>: isolare \(\cos t\) e \(\sin t\), poi usare \(\cos^2t+\sin^2t=1\). Con \(s=z\):
+\(\ \cos t=x-3z,\ \ \sin t=\frac{y-2z}2\), quindi
+\[(x-3z)^2+\left(\frac{y-2z}2\right)^2=1.\]
+Per \(z=0\) si ritrova l'ellisse \(\gamma\) ✓. A ogni quota \(z=h\) la sezione è la stessa ellisse spostata di \((3h,2h)\).</p>
+<div class="clear"></div>
+<h3>Secondo esempio: il cilindro circolare <span class="pp">p. 12</span></h3>
+<div class="fig" style="width:31%"><img src="fig/l27_cil_circ.png"><div class="cap">Il cilindro circolare \(x^2+y^2=R^2\).</div></div>
+<p>Direttrice la circonferenza \(x=R\cos t,\ y=R\sin t,\ z=0\) e direzione \((0,0,1)\) (verticale). Le equazioni: \(x-R\cos t=0,\ y-R\sin t=0,\ z=s\). Restano
+\(x=R\cos t,\ y=R\sin t\), quindi
+\[x^2+y^2=R^2.\]
+La \(z\) è libera e non compare nell'equazione, perché le generatrici sono parallele all'asse \(z\). <b>Regola generale</b>: un'equazione in cui manca una variabile rappresenta
+un cilindro con le generatrici parallele all'asse di quella variabile (attenzione: nello spazio \(x^2+y^2=R^2\) non è una circonferenza, è un cilindro!).</p>
+<div class="clear"></div>
+
+<section class="formulario"><h2>Formulario – Lezione 27</h2>
+<div class="colonne">
+<h4>Curve</h4><ul>
+<li><b>Curva</b>: \(x_i=\varphi_i(t)\), \(t\in E\) (\(\infty^1\) punti); forma cartesiana \(f(x,y)=0\).</li>
+<li><b>Semplice</b>: non ripassa per un punto; <b>regolare</b>: \(\varphi_i'\) continue, mai nulle insieme; <b>chiusa</b>: \(P(a)=P(b)\).</li>
+<li><b>Velocità</b> \(\vec v=(x'(t),y'(t))\): sempre <b>tangente</b>.</li>
+<li>\(\nabla f=(f_x,f_y)\perp\) curva (deriva \(f(x(t),y(t))=0\)).</li>
+<li>Tangente in \(P_0\): \(f_x(P_0)(x-x_0)+f_y(P_0)(y-y_0)=0\).</li></ul>
+<h4>Parabola (\(|A|\neq0,\ |A_{00}|=0\))</h4><ul>
+<li>Autovalori \(0\) e \(\lambda=\operatorname{Tr}A_{00}\) (se \(\lambda<0\), cambia segno all'equazione).</li>
+<li>Parte quadratica \(k(Ax+By)^2\): asse con direzione \((-B,A)\), \(\vec N=(A,B)\).</li>
+<li><b>Asse</b>: \(A f_x+B f_y=0\) (punti medi delle corde \(\perp\) asse).</li>
+<li><b>Vertice</b>: asse \(\cap\) parabola (equazione di 1° grado).</li>
+<li><b>Forma canonica</b>: \(\lambda X'^2-\rho Y'=0\), \(\rho^2=-\frac{4|A|}{\lambda}\), \(Y'=aX'^2\), \(a=\frac\lambda\rho\); controllo: \(|A|\) e \(\lambda\) discordi.</li>
+<li><b>Fuoco</b>: sull'asse, \(\overline{FV}=\frac1{4|a|}\), dalla parte con \(f(F)<0\).</li>
+<li><b>Direttrice</b>: per \(H=2V-F\), perpendicolare all'asse.</li>
+<li>Dati \(F\) e \(d\): asse = retta per \(F\perp d\); \(V\) = punto medio di \(FH\).</li>
+<li><b>Trasf. normalizzante</b>: \(X'=\rho_1(\text{asse})\), \(Y'=\rho_2(\text{tangente in }V)\), \(|\rho_i|=\frac1{\|\text{normale}\|}\), \(Y'(F)>0\), \(\det=1\).</li></ul>
+<h4>Eccentricità</h4><ul>
+<li>\(\frac{\overline{FP}}{\overline{PH}}=e\); polare \(\rho=\frac{p}{1+e\cos\theta}\), \(p=ed\).</li>
+<li>Cartesiana \((1-e^2)x^2+y^2+2pex-p^2=0\), \(|A|=-p^2\).</li>
+<li>\(e=1\) parabola, \(e>1\) iperbole, \(e<1\) ellisse; ellisse: \(e=\frac ca\).</li></ul>
+<h4>Superfici</h4><ul>
+<li>\(x=x(u,v),\dots\) (\(\infty^2\) punti); cartesiana \(f(x,y,z)=0\).</li>
+<li>Paraboloide: \((u,v,u^2+v^2)\), \(z=x^2+y^2\).</li>
+<li>Sfera: \((R\sin\varphi\cos\theta,\ R\sin\varphi\sin\theta,\ R\cos\varphi)\), \(x^2+y^2+z^2=R^2\).</li></ul>
+<h4>Coni e cilindri</h4><ul>
+<li><b>Cono</b> (vertice \(V\), direttrice \(\gamma\)): \(x-x_0=(x(t)-x_0)s\), ecc.; equazione omogenea in \(x-x_0,y-y_0,z-z_0\).</li>
+<li><b>Cilindro</b> (direzione \((l,m,n)\)): \(x-x(t)=ls\), \(y-y(t)=ms\), \(z-z(t)=ns\).</li>
+<li>Eliminare \(t\): isola \(\cos t,\ \sin t\) e usa \(\cos^2t+\sin^2t=1\). Controllo: la sezione col piano di \(\gamma\) ridà \(\gamma\).</li>
+<li>Manca una variabile \(\Rightarrow\) cilindro parallelo a quell'asse (\(x^2+y^2=R^2\)).</li>
+<li>Esempi: \(x^2+y^2=(1-z)^2\) (cono), \((x-3z)^2+\frac{(y-2z)^2}4=1\) (cilindro).</li></ul>
+</div></section>
