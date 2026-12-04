@@ -1,0 +1,244 @@
+<style>
+html { font-size: 10.3pt; }
+body { line-height: 1.36; }
+h2 { margin: 0.7em 0 0.45em; font-size: 12pt; }
+h3 { margin: 0.6em 0 0.25em; font-size: 10.6pt; }
+.box { padding: 0.35em 0.7em; margin: 0.45em 0; }
+p { margin: 0.18em 0 0.32em; }
+table.tab { font-size: 0.93em; margin: 0.35em 0; }
+table.tab td, table.tab th { padding: 0.2em 0.45em; }
+ol.passi > li { margin: 0.18em 0; }
+.es2 { break-before: page; }
+.mini { font-size: 0.92em; }
+</style>
+
+<div class="testata"><h1>Guida all'esame di Geometria – gli esercizi</h1>
+<div class="sotto">Prof. B. A. Cifra · Ingegneria, sede di Latina · costruita sui 7 appelli dell'a.a. 2025-26 · da portare all'esame</div></div>
+
+<div class="box intro"><p><b>Come usarla.</b> Il compito ha sempre <b>5 esercizi dello stesso tipo</b>: 1 sistema con parametri, 2 geometria nello spazio,
+3 applicazioni lineari e sottospazi, 4 coniche, 5 trasformazioni del piano. Per ognuno trovi: <b>come lo riconosci</b> (blu), <b>cosa fare</b> (passi numerati),
+i <b>casi</b> da distinguere (tabelle), i <b>controlli</b> (verde) e gli <b>errori da evitare</b> (rosso). Il professore chiede di <i>“giustificare adeguatamente tutti
+i passaggi”</i>: scrivi sempre <b>quale teorema usi e perché</b> (le frasi in corsivo dopo “Scrivi:” sono pronte da copiare).</p>
+<p><b>Strategia.</b> Leggi tutto il compito; comincia da quello che ti sembra più facile. Alla fine di ogni esercizio fai il <b>controllo</b>: è il modo più sicuro
+per scoprire un errore di conto. Ricorda: nelle matrici delle coniche/quadriche fuori diagonale va la <b>metà</b> dei coefficienti.</p></div>
+
+<!-- =============================== ESERCIZIO 1 =============================== -->
+<h2>Esercizio 1 – Sistema lineare con parametri \(k,h\)</h2>
+<div class="box def"><div class="tit">Come lo riconosci.</div>
+<p>“Si studi al variare di \(k\) e \(h\) la compatibilità del sistema e se ne dia un'interpretazione geometrica… si esplicitino le soluzioni per \(k=\dots,\ h=\dots\)”.
+Due varianti: <b>3 equazioni in 3 incognite</b> (gen., mar., lug., set., ott.) oppure <b>3 equazioni in 2 incognite</b> (feb., giu.).</p></div>
+<div class="box rip"><div class="tit">Il teorema da usare (Rouché-Capelli).</div>
+<p>Il sistema è <b>compatibile</b> (ha soluzioni) \(\iff\operatorname{rg}A=\operatorname{rg}(A|B)\). In tal caso le soluzioni sono \(\infty^{n-r}\) (\(n\) = numero incognite,
+\(r\) = rango): \(\infty^0\) = <b>una sola</b>, \(\infty^1\) = una retta di soluzioni, \(\infty^2\) = un piano di soluzioni.
+<i>Scrivi: “Per il teorema di Rouché-Capelli il sistema è compatibile se e solo se il rango della matrice dei coefficienti è uguale a quello della completa.”</i></p></div>
+
+<h3>Variante A: 3 equazioni, 3 incognite</h3>
+<ol class="passi">
+<li><b>Scrivi</b> \(A\) (coefficienti) e \((A|B)\) (con la colonna dei termini noti).</li>
+<li><b>Calcola \(\det A\)</b> (Sarrus o Laplace) e <b>scomponilo</b> (raccogli, Ruffini). Trucchi: se ogni riga ha la stessa somma, somma tutte le colonne alla prima e
+raccogli; se una colonna ha un solo elemento non nullo, sviluppa lungo quella.</li>
+<li><b>Valori di \(k\) con \(\det A\neq0\)</b>: \(\operatorname{rg}A=3=\operatorname{rg}(A|B)\) (la completa non può superare 3) \(\Rightarrow\) compatibile <b>per ogni \(h\)</b>, una sola soluzione.</li>
+<li><b>Per ogni \(k\) che annulla \(\det A\)</b>: sostituiscilo, riduci \((A|B)\) con <b>Gauss</b> (\(R_2\to R_2-R_1\), …) e guarda le righe che diventano \((0\ 0\ 0\ |\ \text{qualcosa})\):
+il sistema è compatibile solo se quel “qualcosa” è 0 → ottieni la condizione su \(h\).</li>
+<li><b>Tabella riassuntiva</b> (valori, \(\operatorname{rg}A\), \(\operatorname{rg}(A|B)\), numero soluzioni, geometria). Al professore piace.</li>
+<li><b>Interpretazione</b>: ogni equazione è un <b>piano</b> con normale = coefficienti \((a,b,c)\). Usa la tabella qui sotto.</li>
+<li><b>Soluzione richiesta</b>: sostituisci \(k,h\). Se \(\det A\neq0\): Gauss (sottrai le equazioni) oppure Cramer \(x=\frac{\det A_x}{\det A}\) (\(A_x\) = colonna della \(x\) sostituita dai termini noti).
+Se le soluzioni sono \(\infty^1\): poni una variabile \(=t\) e ricava le altre.</li>
+</ol>
+<table class="tab">
+<tr><th>\(\operatorname{rg}A\)</th><th>\(\operatorname{rg}(A|B)\)</th><th>soluzioni</th><th>tre piani…</th></tr>
+<tr><td>3</td><td>3</td><td>una</td><td>si incontrano in <b>un punto</b></td></tr>
+<tr><td>2</td><td>2</td><td>\(\infty^1\)</td><td>hanno una <b>retta</b> in comune (<b>fascio</b> di piani; due possono coincidere)</td></tr>
+<tr><td>2</td><td>3</td><td>nessuna</td><td>se due normali sono proporzionali: <b>due piani paralleli</b> tagliati dal terzo; altrimenti <b>prisma</b> (a due a due si tagliano in 3 rette parallele)</td></tr>
+<tr><td>1</td><td>1</td><td>\(\infty^2\)</td><td>tutti <b>coincidenti</b></td></tr>
+<tr><td>1</td><td>2</td><td>nessuna</td><td>tutti <b>paralleli</b> (confronta i termini noti per vedere quali coincidono)</td></tr>
+</table>
+
+<h3>Variante B: 3 equazioni, 2 incognite (\(x,y\))</h3>
+<ol class="passi">
+<li>\(A\) è \(3\times2\) quindi \(\operatorname{rg}A\le2\); \((A|B)\) è \(3\times3\). <b>Calcola i 3 minori \(2\times2\) di \(A\)</b> (righe 1-2, 1-3, 2-3): \(\operatorname{rg}A=2\) se almeno uno è \(\neq0\).</li>
+<li><b>Calcola \(\det(A|B)\)</b>: se \(\neq0\) allora \(\operatorname{rg}(A|B)=3>\operatorname{rg}A\) \(\Rightarrow\) <b>incompatibile</b>. Imponendo \(\det(A|B)=0\) trovi la condizione su \(h\) (spesso uguale per tutti i \(k\)).</li>
+<li>Casi con \(\operatorname{rg}A=1\): righe proporzionali → confronta i termini noti.</li>
+<li><b>Interpretazione in \(\mathbb R^2\)</b>: tre <b>rette</b> (per un punto / parallele / coincidenti / triangolo). <b>In \(\mathbb R^3\)</b>: le stesse equazioni (senza \(z\)) sono <b>piani paralleli
+all'asse \(z\)</b>; le soluzioni aumentano di un grado (\(\infty^1\) = retta parallela all'asse \(z\)).</li>
+</ol>
+<div class="box teo"><div class="tit">Controlli.</div><p>Sostituisci la soluzione trovata in <b>tutte e tre</b> le equazioni. Se \(\det A\) si annulla per \(k=k_0\), il caso \(k_0\) va <b>sempre</b> studiato a parte.</p></div>
+<div class="box att"><div class="tit">Errori da evitare.</div><p>Dire “incompatibile” solo perché \(\det A=0\) (serve confrontare i ranghi). Dimenticare un caso (es. \(k=0\) in cui un'equazione diventa \(0=h\): non è un piano!).
+Se \(\det A\) è <b>sempre</b> 0 (lug.), una riga è multipla di un'altra: \(R_1\to R_1-k\,R_2\) dà \((0\,0\,0\,|\,\dots)\).</p></div>
+
+<!-- =============================== ESERCIZIO 2 =============================== -->
+<h2>Esercizio 2 – Geometria analitica nello spazio</h2>
+<div class="box def"><div class="tit">Come lo riconosci.</div>
+<p>Rette, piani, sfere, coni. È l'esercizio più vario: qui sotto c'è la <b>cassetta degli attrezzi</b> e poi i <b>tipi</b> usciti, con la ricetta per ciascuno.</p></div>
+<h3>Cassetta degli attrezzi</h3>
+<table class="tab">
+<tr><th>cosa</th><th>come</th></tr>
+<tr><td>retta parametrica</td><td>\(P_0+t\vec u\): \(P_0\) = numeri senza \(t\), \(\vec u\) = coefficienti di \(t\)</td></tr>
+<tr><td>retta come 2 piani → parametrica</td><td>poni una variabile \(=t\) e ricava le altre; oppure \(\vec u=\vec n_1\wedge\vec n_2\)</td></tr>
+<tr><td>parametrica → cartesiana</td><td>ricava \(t\) da un'equazione e sostituisci nelle altre due</td></tr>
+<tr><td>piano per \(P_0\) con normale \((a,b,c)\)</td><td>\(a(x-x_0)+b(y-y_0)+c(z-z_0)=0\)</td></tr>
+<tr><td>normale a due direzioni</td><td>\(\vec u\wedge\vec v=\begin{vmatrix}\vec i&\vec j&\vec k\\u_1&u_2&u_3\\v_1&v_2&v_3\end{vmatrix}\)</td></tr>
+<tr><td>fascio di piani per una retta \(\pi_1\cap\pi_2\)</td><td>\(\lambda\,\pi_1+\mu\,\pi_2=0\) (poi imponi la condizione)</td></tr>
+<tr><td>distanza punto–piano</td><td>\(\dfrac{|ax_0+by_0+cz_0+d|}{\sqrt{a^2+b^2+c^2}}\)</td></tr>
+<tr><td>distanza punto–retta</td><td>\(\dfrac{|\overrightarrow{P_0P}\wedge\vec u|}{|\vec u|}\)</td></tr>
+<tr><td>angolo fra due rette</td><td>\(\cos\theta=\dfrac{|\vec u\cdot\vec v|}{|\vec u||\vec v|}\)</td></tr>
+<tr><td>area triangolo / parallelogramma</td><td>\(\frac12|\vec a\wedge\vec b|\) / \(|\vec a\wedge\vec b|\)</td></tr>
+<tr><td>sfera</td><td>\((x-x_0)^2+(y-y_0)^2+(z-z_0)^2=R^2\); da \(x^2+y^2+z^2+ax+by+cz+d=0\): centro \(\left(-\frac a2,-\frac b2,-\frac c2\right)\), \(R^2=\frac{a^2+b^2+c^2}4-d\)</td></tr>
+</table>
+<h3>Posizione di due rette (\(P,\vec u\)) e (\(Q,\vec v\))</h3>
+<p>\(\vec u\parallel\vec v\) → <b>parallele</b> (o coincidenti). Altrimenti calcola il <b>prodotto misto</b> \(\det(\overrightarrow{PQ}\,|\,\vec u\,|\,\vec v)\): se \(=0\) sono <b>incidenti</b> (complanari),
+se \(\neq0\) sono <b>sghembe</b>. Il punto comune si trova uguagliando le coordinate (\(t\) di una, \(s\) dell'altra). <i>Scrivi: “due rette sono complanari se e solo se sono
+incidenti o parallele”.</i></p>
+
+<h3>I tipi usciti e come si fanno</h3>
+<table class="tab">
+<tr><th>richiesta</th><th>procedimento</th></tr>
+<tr><td><b>Piano che contiene due rette incidenti</b> (gen., ott.)</td><td>normale \(\vec n=\vec u\wedge\vec v\), piano per il punto comune. Controllo: sostituisci un punto generico di ciascuna retta.</td></tr>
+<tr><td><b>Bisettrici</b> di due rette incidenti (gen.)</td><td>direzioni \(\hat u\pm\hat v\) (versori! se \(|\vec u|=|\vec v|\) basta \(\vec u\pm\vec v\)), rette per il punto comune. Controllo: le due bisettrici sono perpendicolari.</td></tr>
+<tr><td><b>Rette sghembe: piani paralleli e minima distanza</b> (set.)</td><td>\(\vec n=\vec u\wedge\vec v\); \(\alpha\) per \(P\), \(\beta\) per \(Q\), stessa normale. Punti di minima distanza: \(H=P+t\vec u\), \(K=Q+s\vec v\), imponi \(\overrightarrow{HK}\cdot\vec u=0\) e \(\overrightarrow{HK}\cdot\vec v=0\) (sistema in \(t,s\)). Controllo: \(|HK|=\) distanza fra i piani.</td></tr>
+<tr><td><b>Rette per \(P\) incidenti \(r\) con angolo \(\theta\)</b> (mar.)</td><td>piede \(H\) della perpendicolare: punto generico \(Q_t\in r\), imponi \(\overrightarrow{PQ_t}\cdot\vec u=0\). Poi \(\overline{HQ}=\overline{PH}/\tan\theta\) e \(Q=H\pm\overline{HQ}\,\hat u\): <b>due rette</b> \(PQ\). Controllo: \(\cos\) dell'angolo.</td></tr>
+<tr><td><b>Rette per \(A\) che formano un triangolo di area data</b> (ott.)</td><td>vertici: punto comune \(O'\), \(A\), \(B\) generico sull'altra retta; \(\text{Area}=\frac12|\overrightarrow{O'A}\wedge\overrightarrow{O'B}|\) → equazione nel parametro (con modulo: <b>due</b> soluzioni).</td></tr>
+<tr><td><b>Sfere tangenti a due piani, centro su \(r\)</b> (feb.)</td><td>centro generico \(C_t\in r\); imponi \(d(C_t,\alpha)=d(C_t,\beta)\): con i moduli \(|\dots|=|\dots|\) → <b>due</b> casi (\(\pm\)), due sfere. Raggio = la distanza.</td></tr>
+<tr><td><b>Sfera con centro su due rette, tangente a \(\alpha\) in \(T\)</b> (giu.)</td><td>centro = \(r\cap s\); \(R=d(C,\alpha)\); \(T\) = proiezione: retta \(C+t\vec n_\alpha\) intersecata con \(\alpha\). Controllo: \(|CT|=R\).</td></tr>
+<tr><td><b>Cono di vertice \(V\) su direttrice \(\gamma\)</b>, tangente a un piano (lug.)</td><td>il piano tangente <b>passa per \(V\)</b> e la sua traccia sul piano di \(\gamma\) è <b>tangente</b> a \(\gamma\) (sostituisci: soluzione doppia). Equazione: punto generico \(P\), la retta \(VP\) incontra il piano di \(\gamma\) in un punto che deve soddisfare \(\gamma\). Controllo: per il piano di \(\gamma\) ritrovi \(\gamma\).</td></tr>
+</table>
+<div class="box att"><div class="tit">Errori da evitare.</div><p>Usare \(\vec u\pm\vec v\) per le bisettrici con vettori di lunghezze diverse (servono i <b>versori</b>). Dimenticare il <b>\(\pm\)</b> del valore assoluto (quasi sempre le soluzioni
+sono <b>due</b>). Confondere vettore normale di un piano e direzione di una retta.</p></div>
+
+<!-- =============================== ESERCIZIO 3 =============================== -->
+<h2>Esercizio 3 – Applicazioni lineari e sottospazi</h2>
+<div class="box def"><div class="tit">Come lo riconosci.</div>
+<p>Due famiglie. <b>(A) Endomorfismo \(T\)</b> dato su certi vettori: “mostrare che \(b\) è una base, scrivere \(A\) (canonica) e \(A_b\), nucleo e immagine, diagonalizzabilità”
+(gen., mar., giu., ott.). <b>(B) Sottospazi di \(\mathbb R^4\)</b>: “proiettare \(\vec v\) su \(W\), caratterizzare \(W^\perp\), matrice del proiettore”, oppure \(M+N\), \(M\cap N\) (feb., lug., set.).</p></div>
+<div class="box rip"><div class="tit">Le tre regole d'oro.</div>
+<ul><li>\(\{b_1,b_2,b_3\}\) è una <b>base</b> \(\iff\det(b_1|b_2|b_3)\neq0\).</li>
+<li>La matrice di \(T\) in una base ha per <b>colonne le immagini dei vettori di quella base, scritte in quella base</b>. Canonica: colonne \(T(e_1),T(e_2),T(e_3)\).</li>
+<li>\((1,2,1)_b\) vuol dire \(1\cdot b_1+2\cdot b_2+1\cdot b_3\). Componenti di \(v\) in base \(b\): risolvi \(\alpha b_1+\beta b_2+\gamma b_3=v\).</li></ul></div>
+
+<h3>Famiglia A: matrici, nucleo, immagine, diagonalizzazione</h3>
+<ol class="passi">
+<li><b>Base</b>: \(\det\neq0\). <i>Scrivi: “i vettori sono indipendenti, quindi formano una base di \(\mathbb R^3\)”.</i></li>
+<li><b>Immagini dei vettori di \(b\)</b>. Se il testo dà \(T(b_1+b_2)\) e \(T(b_1-b_2)\): <b>somma e sottrai</b> (linearità) per avere \(T(b_1),T(b_2)\).
+Se dà \(Tb_i\) direttamente: <b>colonne di \(A_b\)</b> = componenti in base \(b\) di \(Tb_1,Tb_2,Tb_3\).</li>
+<li><b>Matrice canonica \(A\)</b>: scrivi \(e_1,e_2,e_3\) come combinazioni dei vettori su cui conosci \(T\) (spesso a occhio, es. \(e_1=\frac12b_3\)), poi applica \(T\) per linearità.
+Formula generale: \(A=B\,A_b\,B^{-1}\) e \(A_b=B^{-1}AB\), con \(B=(b_1|b_2|b_3)\).</li>
+<li><b>Nucleo</b>: risolvi \(A\vec x=\vec0\). \(\dim\ker T=3-\operatorname{rg}A\); le equazioni cartesiane sono le righe indipendenti di \(A\) (ridotta).</li>
+<li><b>Immagine</b>: è generata dalle <b>colonne</b> di \(A\); \(\dim\operatorname{Im}T=\operatorname{rg}A\). Se ha dimensione 2 in \(\mathbb R^3\): normale = prodotto vettoriale di due colonne
+indipendenti → un'equazione \(ax+by+cz=0\).</li>
+<li><b>Autovalori</b>: \(\det(A-\lambda I)=0\) (oppure su \(A_b\): stesso polinomio, perché sono simili). Se \(A\) è <b>triangolare</b>, gli autovalori sono sulla diagonale.</li>
+<li><b>Diagonalizzabilità</b> (tabella sotto). <b>Matrice diagonalizzante</b> \(P\) = autovettori in colonna, nello stesso ordine degli autovalori in \(D\): \(P^{-1}AP=D\).</li>
+</ol>
+<table class="tab">
+<tr><th>situazione</th><th>conclusione</th></tr>
+<tr><td>3 autovalori <b>reali distinti</b></td><td>diagonalizzabile (autovettori di autovalori distinti sono indipendenti)</td></tr>
+<tr><td>autovalore ripetuto (\(m_a=2\) o 3)</td><td>calcola \(m_g=3-\operatorname{rg}(A-\lambda I)\): diagonalizzabile \(\iff m_g=m_a\) per ogni \(\lambda\)</td></tr>
+<tr><td>radici complesse</td><td>non diagonalizzabile (su \(\mathbb R\))</td></tr>
+<tr><td>matrice <b>simmetrica</b></td><td>sempre diagonalizzabile, anche con base ortonormale (teorema spettrale)</td></tr>
+<tr><td>3 autovettori indipendenti con lo <b>stesso</b> \(\lambda\) (gen.)</td><td>\(T=\lambda\,\mathrm{Id}\): \(A=A_b=\lambda I\)</td></tr>
+</table>
+<p class="mini"><b>Autovettori gratis</b>: se il testo dice \(Tb_i=\lambda b_i\), allora \(b_i\) è autovettore di \(\lambda\); il nucleo è l'autospazio di \(\lambda=0\).</p>
+
+<h3>Famiglia B: proiezioni e sottospazi di \(\mathbb R^4\)</h3>
+<ol class="passi">
+<li><b>\(W\) dato da equazioni</b>: \(\dim W=4-(\text{n. equazioni indipendenti})\). Base di \(W\): ricava le variabili e metti i parametri.
+<b>\(W^\perp\)</b> è generato dai <b>vettori dei coefficienti</b> delle equazioni (perché \(ax+by+cz+dw=0\) dice \((a,b,c,d)\perp(x,y,z,w)\)). Le equazioni di \(W^\perp\) hanno come
+coefficienti i vettori della base di \(W\).</li>
+<li><b>Proiezione</b>: se i generatori \(\vec n_1,\vec n_2\) di \(W^\perp\) sono <b>ortogonali</b> (\(\vec n_1\cdot\vec n_2=0\), succede spesso): \(\ P_{W^\perp}(\vec v)=\frac{\vec v\cdot\vec n_1}{|\vec n_1|^2}\vec n_1+\frac{\vec v\cdot\vec n_2}{|\vec n_2|^2}\vec n_2\)
+e \(\boxed{P_W(\vec v)=\vec v-P_{W^\perp}(\vec v)}\). Se non sono ortogonali, prima Gram-Schmidt: \(\vec n_2'=\vec n_2-\frac{\vec n_2\cdot\vec n_1}{|\vec n_1|^2}\vec n_1\).</li>
+<li><b>Matrice del proiettore</b>: \(P_{W^\perp}=\frac{\vec n_1\vec n_1^T}{|\vec n_1|^2}+\frac{\vec n_2\vec n_2^T}{|\vec n_2|^2}\) (\(\vec n\vec n^T\): elemento \((i,j)\) = \(n_in_j\)). Se \(W\) ha dimensione 1
+(\(W=\langle\vec d\rangle\)): \(P_W=\frac{\vec d\vec d^T}{|\vec d|^2}\) e \(P_{W^\perp}=I-P_W\).</li>
+<li><b>\(M+N\) e \(M\cap N\)</b>: \(M+N\) è generato dall'unione delle basi → Gauss per il rango. \(M\cap N\): prendi il vettore generico di \(N\) (\(a\vec n_1+b\vec n_2\)) e imponi le
+equazioni di \(M\). <b>Grassmann</b>: \(\dim(M+N)+\dim(M\cap N)=\dim M+\dim N\). Numero di equazioni cartesiane = \(4-\dim\).</li>
+</ol>
+<div class="box teo"><div class="tit">Controlli.</div><p>\(P_W(\vec v)\) deve soddisfare le equazioni di \(W\). Il proiettore è <b>simmetrico</b>, la <b>traccia</b> è la dimensione dello spazio su cui proietta, i vettori di \(W^\perp\) restano fermi
+e quelli di \(W\) vanno in \(\vec0\). Per \(A\): verifica \(A\,b_1=T(b_1)\). \(\dim\ker+\dim\operatorname{Im}=3\). Per \(P\): \(A\,v_i=\lambda_iv_i\) colonna per colonna.</p></div>
+<div class="box att"><div class="tit">Errori da evitare.</div><p>Mettere in \(A_b\) le immagini scritte in coordinate <b>canoniche</b> invece che in base \(b\). Dimenticare di dividere per \(|\vec n|^2\). Ordine sbagliato tra autovettori in \(P\) e autovalori in \(D\).</p></div>
+
+<!-- =============================== ESERCIZIO 4 =============================== -->
+<h2>Esercizio 4 – Coniche</h2>
+<div class="box def"><div class="tit">Come lo riconosci.</div>
+<p>(A) è data l'<b>equazione</b>: classificazione, centro/vertice, assi, fuochi, asintoti, forma normale, trasformazione (set., ott.). (B) è data la conica con <b>dati geometrici</b>
+(asintoti e un punto; fuochi e semiasse; asse, vertice e un punto; direttrice e vertice) e si chiede prima l'equazione (gen., feb., mar., giu., lug.).</p></div>
+<div class="box rip"><div class="tit">Le matrici.</div>
+<p>\(a_{11}x^2+2a_{12}xy+a_{22}y^2+2a_{13}x+2a_{23}y+a_{33}=0\ \Rightarrow\ B=\begin{pmatrix}a_{11}&a_{12}&a_{13}\\a_{12}&a_{22}&a_{23}\\a_{13}&a_{23}&a_{33}\end{pmatrix},\ A=\begin{pmatrix}a_{11}&a_{12}\\a_{12}&a_{22}\end{pmatrix}\)
+(fuori diagonale la <b>metà</b>: \(6xy\Rightarrow a_{12}=3\), \(-8y\Rightarrow a_{23}=-4\)). Autovalori di \(A\): \(\lambda^2-(\operatorname{tr}A)\lambda+\det A=0\).</p></div>
+<h3>Classificazione</h3>
+<table class="tab">
+<tr><th>\(\det B\)</th><th>\(\det A\)</th><th>conica</th></tr>
+<tr><td>\(\neq0\)</td><td>\(>0\)</td><td><b>ellisse</b> (reale se \(\det B\cdot\operatorname{tr}A<0\), altrimenti immaginaria; circonferenza se \(a_{11}=a_{22}\), \(a_{12}=0\))</td></tr>
+<tr><td>\(\neq0\)</td><td>\(<0\)</td><td><b>iperbole</b> (<b>equilatera</b> se \(\operatorname{tr}A=0\))</td></tr>
+<tr><td>\(\neq0\)</td><td>\(=0\)</td><td><b>parabola</b> (la parte quadratica è un quadrato perfetto \(k(Ax+By)^2\))</td></tr>
+<tr><td>\(=0\)</td><td>—</td><td><b>degenere</b>: coppia di rette (si fattorizza)</td></tr>
+</table>
+<h3>Ellisse e iperbole (hanno un centro)</h3>
+<ol class="passi">
+<li><b>Centro</b>: risolvi \(f_x=0,\ f_y=0\) (derivate parziali).</li>
+<li><b>Forma normale</b>: \(\lambda_1X^2+\lambda_2Y^2=\rho\) con \(\boxed{\rho=-\frac{\det B}{\det A}}\); dividi per \(\rho\): \(\frac{X^2}{\rho/\lambda_1}+\frac{Y^2}{\rho/\lambda_2}=1\). I denominatori positivi sono \(a^2,b^2\).</li>
+<li><b>Assi</b>: rette per il centro con le direzioni degli <b>autovettori</b> di \(A\). Per l'iperbole l'<b>asse trasverso</b> (quello con vertici e fuochi) è quello del denominatore positivo.</li>
+<li><b>Fuochi</b>: ellisse \(c^2=a^2-b^2\) (\(a\) il maggiore), iperbole \(c^2=a^2+b^2\); sono \(C\pm c\,\hat u\) sull'asse focale (\(\hat u\) versore). <b>Vertici</b>: \(C\pm a\,\hat u\).</li>
+<li><b>Asintoti</b> (iperbole): rette per \(C\) nelle direzioni in cui la <b>parte quadratica si annulla</b> (poni \(y=mx\) e risolvi in \(m\)); oppure \(Y=\pm\frac baX\).</li>
+</ol>
+<h3>Parabola (non ha centro)</h3>
+<ol class="passi">
+<li>Parte quadratica \(=k(Ax+By)^2\). <b>Asse</b>: \(\boxed{A\,f_x+B\,f_y=0}\) (direzione \((-B,A)\)).</li>
+<li><b>Vertice</b>: asse \(\cap\) parabola (sull'asse \(Ax+By\) è costante → equazione di primo grado).</li>
+<li><b>Forma normale</b>: \(\lambda=\operatorname{tr}A\), \(\rho^2=-\frac{4\det B}{\lambda}\), \(\boxed{Y=aX^2,\ a=\frac\lambda\rho}\) (oppure \(X^2=2pY\) con \(2p=\frac1a\)).</li>
+<li><b>Fuoco</b>: sull'asse a distanza \(\frac1{4a}\) da \(V\), dalla parte in cui si apre (test: \(f(F)<0\) se \(\lambda>0\)). <b>Direttrice</b>: perpendicolare all'asse, a distanza \(\frac1{4a}\) dall'altra parte.</li>
+</ol>
+<h3>Conica data con dati geometrici: come trovare l'equazione</h3>
+<table class="tab">
+<tr><th>dati</th><th>equazione</th></tr>
+<tr><td>iperbole: <b>due asintoti</b> \(a_1=0,\ a_2=0\) e un punto (feb., lug.)</td><td>\(a_1\cdot a_2=\lambda\); \(\lambda\) dal punto. Centro = \(a_1\cap a_2\); assi = bisettrici degli asintoti; trasverso = quello nell'angolo che contiene il punto. \(\frac ba=\tan(\text{angolo asintoto–asse trasverso})\).</td></tr>
+<tr><td>iperbole/ellisse: <b>fuochi</b> \(F_1,F_2\) e semiasse \(a\) (giu.)</td><td>centro = punto medio; \(c=\frac12|F_1F_2|\); \(b^2=c^2-a^2\) (iperbole) o \(a^2-c^2\) (ellisse). Scrivi \(\frac{X^2}{a^2}\mp\frac{Y^2}{b^2}=1\) con \(X=\hat u\cdot(P-C)\), \(Y=\hat v\cdot(P-C)\) e <b>sostituisci</b>: ottieni insieme equazione e trasformazione.</td></tr>
+<tr><td>parabola: <b>asse parallelo a una retta, vertice, un punto</b> (gen.)</td><td>asse e tangente nel vertice (perpendicolare all'asse) per \(V\): \((\text{asse})^2=\lambda\,(\text{tangente in }V)\); \(\lambda\) dal punto.</td></tr>
+<tr><td>parabola: <b>fuoco e direttrice</b>, o <b>direttrice e vertice</b> (mar.)</td><td>\(\overline{PF}^2=d(P,d)^2\). Se hai \(V\) e \(d\): asse = retta per \(V\perp d\), \(D=\) asse\(\cap d\), \(F=2V-D\).</td></tr>
+<tr><td>iperbole equilatera del tipo \(2xy+\dots\) (ott.)</td><td>fattorizza \((x-x_0)(y-y_0)=k\): centro \((x_0,y_0)\), asintoti \(x=x_0,\ y=y_0\); trasverso: bisettrice \(m=-1\) se \(k<0\), \(m=+1\) se \(k>0\).</td></tr>
+</table>
+<h3>Trasformazione ortogonale normalizzante</h3>
+<p>Le nuove coordinate sono le <b>distanze con segno</b> da due rette perpendicolari per il centro/vertice (gli assi; per la parabola: asse e tangente nel vertice):
+\(X=\frac{\text{equazione di una retta}}{\sqrt{a^2+b^2}}\), \(Y=\frac{\text{equazione dell'altra}}{\sqrt{a^2+b^2}}\). Per la parabola \(Y\) va scelto con il segno che rende \(Y(F)>0\).
+<b>Verifica che sia una rotazione</b> sulla matrice dei coefficienti di \(x,y\) (i termini noti non contano): righe di lunghezza 1, righe perpendicolari, \(\det=+1\) (se viene \(-1\)
+cambia segno a una riga). Poi <b>sostituisci</b> (conviene ricavare \(x,y\) sommando e sottraendo le due equazioni) e semplifica.</p>
+<div class="box teo"><div class="tit">Controlli.</div><p><b>Invarianti</b>: i coefficienti di \(X^2\) e \(Y^2\) devono essere gli autovalori di \(A\) (a meno di un fattore comune). Il punto dato deve stare sulla conica.
+Parabola: \(\overline{VF}=d(V,\text{direttrice})\). Iperbole: \(|PF_1-PF_2|=2a\); ellisse: \(PF_1+PF_2=2a\).</p></div>
+<div class="box att"><div class="tit">Errori da evitare.</div><p>Dimenticare la <b>metà</b> fuori diagonale. Per l'iperbole scambiare asse trasverso e non trasverso. Per la parabola sbagliare il segno di \(Y\) (la parabola viene rovesciata).
+\(c^2=a^2+b^2\) vale per l'iperbole, \(c^2=a^2-b^2\) per l'ellisse.</p></div>
+
+<!-- =============================== ESERCIZIO 5 =============================== -->
+<h2>Esercizio 5 – Trasformazioni del piano</h2>
+<div class="box def"><div class="tit">Come lo riconosci.</div>
+<p>\(x'=ax+by+e,\ y'=cx+dy+f\), cioè \(P'=AP+B\): “determinare direzioni invarianti, punti e rette uniti; descrizione geometrica”. A volte va prima <b>costruita</b> (dai punti fissi,
+oppure come composizione di rotazione e simmetria, oppure glissosimmetria data).</p></div>
+<ol class="passi">
+<li><b>Matrice e determinante</b>: \(A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\). \(\det A\neq0\): affinità. \(|\det A|\) = fattore delle <b>aree</b> (\(|\det A|=1\): <i>equivalente</i>); \(\det A<0\): inverte l'orientamento.</li>
+<li><b>Direzioni invarianti</b> = autovettori: \(\lambda^2-(\operatorname{tr}A)\lambda+\det A=0\); per ogni \(\lambda\) risolvi \((A-\lambda I)\vec v=\vec0\). Radici complesse → nessuna direzione invariante.</li>
+<li><b>Punti uniti</b>: risolvi \(x'=x,\ y'=y\). Tre esiti: un punto, una retta di punti, nessuno (equazioni contraddittorie).</li>
+<li><b>Rette unite</b>: devono avere una direzione invariante. Per la direzione \(\vec v=(v_1,v_2)\) le rette sono \(v_2x-v_1y=c\): calcola \(v_2x'-v_1y'\) in funzione di \(v_2x-v_1y\);
+la retta \(c\) va nella retta \(c'\): è unita se \(c'=c\) (se \(c'=c\) per ogni \(c\), <b>tutte</b> quelle rette sono unite).</li>
+<li><b>Riconosci la trasformazione</b> con la tabella e scrivila con il suo nome (è la “descrizione geometrica”).</li>
+</ol>
+<table class="tab">
+<tr><th>com'è \(A\)</th><th>punti uniti</th><th>trasformazione</th></tr>
+<tr><td>\(A=I\)</td><td>nessuno (se \(B\neq0\))</td><td><b>traslazione</b> di vettore \(B\)</td></tr>
+<tr><td>ortogonale, \(\det=+1\): \(\begin{pmatrix}c&-s\\s&c\end{pmatrix}\), \(c^2+s^2=1\)</td><td>un punto \(C\)</td><td><b>rotazione</b> di centro \(C\), \(\cos\theta=c,\ \sin\theta=s\)</td></tr>
+<tr><td>ortogonale, \(\det=-1\): \(\begin{pmatrix}c&s\\s&-c\end{pmatrix}\)</td><td>una retta</td><td><b>simmetria assiale</b> (asse = retta dei punti fissi)</td></tr>
+<tr><td>ortogonale, \(\det=-1\)</td><td>nessuno</td><td><b>glissosimmetria</b>: simmetria + traslazione lungo l'asse (asse = unica retta unita)</td></tr>
+<tr><td>\(\begin{pmatrix}a&-b\\b&a\end{pmatrix}\), \(\det=a^2+b^2\neq1\)</td><td>un punto \(C\)</td><td><b>similitudine diretta</b> (rotomotetia): rotazione di centro \(C\) + omotetia di rapporto \(k=\sqrt{a^2+b^2}\)</td></tr>
+<tr><td>\(\begin{pmatrix}a&b\\b&-a\end{pmatrix}\), \(\det=-(a^2+b^2)\)</td><td>un punto \(C\)</td><td><b>similitudine inversa</b>: simmetria (asse per \(C\), direzione dell'autovettore con \(\lambda>0\)) + omotetia di rapporto \(\sqrt{a^2+b^2}\)</td></tr>
+<tr><td>\(A^2=I\), \(\det=-1\), non ortogonale (\(\lambda=\pm1\))</td><td>una retta</td><td><b>simmetria obliqua</b>: asse = retta fissa, direzione = autovettore di \(\lambda=-1\)</td></tr>
+<tr><td>\(A^2=I\), \(\det=-1\), non ortogonale</td><td>nessuno</td><td><b>glissosimmetria obliqua</b>: asse = unica retta unita, glissé \(=\frac12(A+I)B\)</td></tr>
+<tr><td>altro</td><td>—</td><td><b>affinità</b> generica: descrivi con direzioni, punti e rette uniti</td></tr>
+</table>
+<h3>Costruire la trasformazione</h3>
+<table class="tab">
+<tr><th>dati</th><th>come</th></tr>
+<tr><td>retta di punti fissi + un punto \(C\mapsto C'\) (feb.)</td><td>6 incognite: prendi 2 punti della retta (vanno in se stessi) + \(C\mapsto C'\): due sistemi \(3\times3\) (uno per \(x'\), uno per \(y'\)).</td></tr>
+<tr><td>rotazione di centro \(C\) e angolo \(\theta\)</td><td>\(P'=C+R_\theta(P-C)\), \(R_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}\)</td></tr>
+<tr><td>simmetria rispetto a \(y=x\) / a \(ax+by+c=0\)</td><td>\((x,y)\mapsto(y,x)\) / \(P'=P-\frac{2(ax+by+c)}{a^2+b^2}(a,b)\)</td></tr>
+<tr><td>composizione “prima \(f\), poi \(g\)”</td><td>calcola \(f\), poi sostituisci il risultato in \(g\): \(g(f(P))\)</td></tr>
+<tr><td>glissosimmetria di asse \(a\), glissé \(\vec g\) (lug.)</td><td>simmetria rispetto ad \(a\), poi traslazione di \(\vec g\) (\(\vec g\) deve essere parallelo all'asse)</td></tr>
+</table>
+<div class="box teo"><div class="tit">Controlli e domande extra.</div><p>Il punto unito deve tornare in se stesso. Se \(A^2=I\) e non ci sono punti fissi, \(f(f(P))=P+(A+I)B\) è una traslazione parallela all'asse (conferma la glissosimmetria).
+<b>Perimetro/lunghezze</b>: una similitudine di rapporto \(k\) moltiplica le lunghezze per \(k\) (mar.: perimetro \(10\to10\sqrt5\)). <b>Aree</b>: moltiplicate per \(|\det A|\) (lug.: il quadrato va in un
+parallelogramma della stessa area se \(|\det A|=1\); verifica calcolando l'area di \(Q'\) come \(|\det(\overrightarrow{A'B'},\overrightarrow{A'D'})|\)).</p></div>
+<div class="box att"><div class="tit">Errori da evitare.</div><p>Cercare rette unite in direzioni non invarianti. Dire “simmetria” quando non ci sono punti fissi (è una <b>glisso</b>simmetria). Dimenticare l'ordine nella composizione.</p></div>
