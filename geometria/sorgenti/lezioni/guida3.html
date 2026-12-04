@@ -236,11 +236,43 @@ Area \(=\frac{\sqrt3}2|s|=2\sqrt3\Rightarrow s=\pm4\): \(B=(5,0,4)\) o \((-3,0,-
 <li>\(A\) (canonica) e \(A_b\) rappresentano la stessa \(T\): sono <b>simili</b>, hanno gli stessi autovalori, lo stesso determinante e la stessa traccia.</li>
 </ul></div>
 
+<div class="box teo"><div class="tit">Mappa: frase del testo → sezione da seguire</div>
+<table class="tab"><tr><th>se nel testo leggi…</th><th>vai alla sezione</th></tr>
+<tr><td>«dopo aver mostrato che \(b\) è una base…»</td><td>«mostra che \(b\) è una base»</td></tr>
+<tr><td>«si individuino esplicitamente (forma canonica) i vettori della base \(b\)»</td><td>«individua i vettori della base \(b\)» (qui sotto)</td></tr>
+<tr><td>«rappresentazione matriciale di \(T\) nella base \(b\)» / «\(A_b\)» / «\(A_b^b\)»</td><td>«scrivi la matrice \(A_b\)» (<b>rappresentazione matriciale = matrice di \(T\)</b>)</td></tr>
+<tr><td>«rappresentazione matriciale nella base canonica» / «\(A\)»</td><td>«scrivi la matrice \(A\) nella base canonica»</td></tr>
+<tr><td>«\(\ker T\)», «\(\operatorname{Im}T\)», «nucleo», «immagine»</td><td>le due sezioni su nucleo e immagine</td></tr>
+<tr><td>«diagonalizzabilità», «matrice diagonalizzante»</td><td>le due sezioni sulla diagonalizzazione</td></tr>
+<tr><td>«proiettare \(\vec v\) su \(W\)», «\(W^\perp\)», «proiettore», «\(M+N\)», «\(M\cap N\)»</td><td>la parte sui sottospazi di \(\mathbb R^4\)</td></tr></table></div>
+
 <h3 class="q">«mostra che \(b=\{b_1,b_2,b_3\}\) è una base»</h3>
 <p>Metti i tre vettori come colonne di una matrice e calcola il determinante. Se è \(\neq0\) sono indipendenti, quindi sono una base.
 Scrivi: <i>“\(\det(b_1|b_2|b_3)=\dots\neq0\), quindi i vettori sono linearmente indipendenti; essendo tre in \(\mathbb R^3\), formano una base.”</i></p>
 
-<h3 class="q">«scrivi la matrice \(A_b\) nella base \(b\)»</h3>
+<h3 class="q">«si individuino esplicitamente (in forma canonica) i vettori della base \(b\)»</h3>
+<p>Succede quando il testo <b>non</b> ti dà \(b_1,b_2,b_3\), ma ti dice quanto vale \(T\) su certi vettori <b>scritto in base \(b\)</b>, per esempio \(Tv_1=(1,2,1)_b\).
+“Forma canonica” vuol dire: scrivi \(b_1,b_2,b_3\) con le normali coordinate \((x,y,z)\).</p>
+<ol class="passi">
+<li><b>Calcola le immagini in un altro modo</b>, con le coordinate normali. Di solito il testo ti dà un'informazione in più: per esempio se \(v_i\) è <b>autovettore</b> con autovalore \(\lambda\), allora \(Tv_i=\lambda v_i\), che sai calcolare.</li>
+<li><b>Traduci le coordinate in base \(b\)</b>: \((1,2,1)_b\) vuol dire \(1\cdot b_1+2\cdot b_2+1\cdot b_3\).</li>
+<li><b>Uguaglia</b> le due scritture: ottieni un sistema in cui le incognite sono i <b>vettori</b> \(b_1,b_2,b_3\). Si risolve esattamente come un sistema di numeri (sottrai le equazioni, sostituisci).</li>
+<li><b>Controllo</b>: \(\det(b_1|b_2|b_3)\neq0\) (è davvero una base) e una delle equazioni di partenza è verificata.</li>
+</ol>
+<p><span class="why">un vettore si può scrivere sia in coordinate normali sia in base \(b\); le due scritture indicano lo stesso vettore, quindi devono coincidere.</span></p>
+<div class="box es"><div class="tit">Esempio svolto (16 gennaio).</div>
+<p>\(v_1=(2,0,1),\ v_2=(1,0,1),\ v_3=(1,1,0)\) sono autovettori con \(\lambda=2\); \(Tv_1=(1,2,1)_b,\ Tv_2=(0,1,1)_b,\ Tv_3=(1,1,1)_b\).</p>
+<p><b>1.</b> Autovettori con \(\lambda=2\): \(Tv_1=2v_1=(4,0,2)\), \(Tv_2=2v_2=(2,0,2)\), \(Tv_3=2v_3=(2,2,0)\).<br>
+<b>2–3.</b> Uguagliando:
+\(\ b_1+2b_2+b_3=(4,0,2),\quad b_2+b_3=(2,0,2),\quad b_1+b_2+b_3=(2,2,0).\)<br>
+• (1ª) − (3ª): \(b_2=(4,0,2)-(2,2,0)=(2,-2,2)\).<br>
+• dalla 2ª: \(b_3=(2,0,2)-b_2=(0,2,0)\).<br>
+• dalla 3ª: \(b_1=(2,2,0)-b_2-b_3=(0,2,-2)\).<br>
+<b>4.</b> \(\det\begin{pmatrix}0&2&0\\2&-2&2\\-2&2&0\end{pmatrix}=-8\neq0\) ✓; \(b_1+2b_2+b_3=(0,2,-2)+(4,-4,4)+(0,2,0)=(4,0,2)\) ✓.</p>
+<p><b>Poi le matrici.</b> Qui \(v_1,v_2,v_3\) sono una base (\(\det=-1\neq0\)) fatta di autovettori tutti con \(\lambda=2\): allora \(T\) moltiplica <b>ogni</b> vettore per 2, cioè \(T=2\,\mathrm{Id}\).
+Quindi \(T(b_j)=2b_j\) e \(T(e_j)=2e_j\): <b>\(A_b=A=2I\)</b> (colonne \((2,0,0),(0,2,0),(0,0,2)\)). È diagonalizzabile (è già diagonale).</p></div>
+
+<h3 class="q">«scrivi la matrice \(A_b\) nella base \(b\)» (= «rappresentazione matriciale di \(T\) nella base \(b\)»)</h3>
 <ul>
 <li><b>Il testo dà \(Tb_1,Tb_2,Tb_3\) come combinazioni di \(b_1,b_2,b_3\)</b>: i coefficienti sono già le colonne. <i>Es. (19 ottobre)</i>: \(Tb_1=3b_1\to(3,0,0)\),
 \(Tb_2=b_1-b_3\to(1,0,-1)\), \(Tb_3=b_3\to(0,0,1)\), quindi \(A_b=\begin{pmatrix}3&1&0\\0&0&0\\0&-1&1\end{pmatrix}\).</li>
