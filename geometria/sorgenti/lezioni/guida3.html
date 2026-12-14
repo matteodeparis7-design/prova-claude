@@ -147,7 +147,7 @@ proporzionale tutta l'equazione (anche il termine noto). Le soluzioni sono i pun
 \(\mathbb R^3\) le stesse equazioni sono <b>piani paralleli all'asse \(z\)</b> (perché la \(z\) non compare), e le soluzioni hanno un parametro in più.</p>
 <p><b>Con 4 incognite</b> \(x,y,z,w\) e 3 equazioni («interpretazione in \(\mathbb R^4\)»): \(\operatorname{rg}A\le3\); per vedere se è 3 cerca un determinante \(3\times3\) non nullo
 scegliendo 3 delle 4 colonne. Ogni equazione è un <b>iperpiano</b> di \(\mathbb R^4\); le soluzioni sono \(\infty^{4-r}\): con \(r=3\) i tre iperpiani hanno in comune una <b>retta</b>,
-con \(r=2\) un <b>piano</b>, con \(r=1\) coincidono (spazio di dimensione 3).</p>
+con \(r=2\) un <b>piano</b>, con \(r=1\) coincidono (spazio di dimensione 3). <span class="why">le soluzioni hanno \(4-r\) parametri liberi, e un insieme con 1 parametro è una retta, con 2 un piano.</span></p>
 
 <h3 class="q">«si esplicitino le soluzioni per \(k=\dots\) e \(h=\dots\)»</h3>
 <ol class="passi">
@@ -240,7 +240,7 @@ Quindi \(\vec n_\beta=\vec u\wedge\vec n_\alpha\), e \(\beta\) passa per un punt
 <li>\(Q=H\pm\overline{HQ}\cdot\hat u\): <b>due</b> punti, quindi <b>due</b> rette \(PQ\) (direzione \(Q-P\)).</li></ol>
 <p><b>Controllo</b>: con la direzione trovata \(\vec d\), \(\frac{|\vec d\cdot\vec u|}{|\vec d||\vec u|}=\cos\theta\). (Esempio: 16 marzo, \(\theta=\frac\pi3\), \(\overline{PH}=\frac{2\sqrt2}3\).)</p>
 <p><b>Variante: angolo con un altro vettore \(\vec w\)</b> (es. con la normale di un piano, o con un'altra retta \(s\)). Prendi il punto generico \(Q_t\) della retta da incontrare,
-\(\vec d=Q_t-P\), imponi \(\frac{|\vec d\cdot\vec w|}{|\vec d||\vec w|}=\cos\alpha\) ed eleva al quadrato: equazione di 2° grado in \(t\) → al massimo <b>due</b> rette (una sola se la radice è doppia).
+\(\vec d=Q_t-P\), imponi \(\frac{|\vec d\cdot\vec w|}{|\vec d||\vec w|}=\cos\alpha\) ed eleva al quadrato: equazione di 2° grado in \(t\) → al massimo <b>due</b> rette (una sola se la radice è doppia). <span class="why">l'angolo fra due direzioni si misura sempre con il prodotto scalare; il valore assoluto serve perché una retta non ha verso.</span>
 <i>Es. (14 febbraio 2025)</i>: \(P=(3,3,-1)\), \(s:(t,t,t)\), \(\vec w=\vec n_\pi=(2,-1,2)\), \(\cos\alpha=\frac23\). \(\vec d=(t-3,t-3,t+1)\), \(\vec d\cdot\vec w=3t-1\):
 \((3t-1)^2=4(3t^2-10t+19)\Rightarrow3t^2-34t+75=0\Rightarrow t=3,\ t=\frac{25}3\): direzioni \((0,0,1)\) e \((4,4,7)\). <b>Controllo</b>: \(\frac{|(4,4,7)\cdot\vec w|}{9\cdot3}=\frac{18}{27}=\frac23\) ✓.</p>
 
@@ -271,7 +271,7 @@ Area \(=\frac{\sqrt3}2|s|=2\sqrt3\Rightarrow s=\pm4\): \(B=(5,0,4)\) o \((-3,0,-
 <i>Es. (14 giugno 2024)</i>: \(C_t=(t,-t,1-2t)\), \(\frac{|2t+3|}{\sqrt3}=\sqrt3\Rightarrow t=0,-3\): centri \((0,0,1)\), \((-3,3,7)\); tangenza in \((1,1,2)\), \((-4,2,6)\).</li>
 <li><b>«tangente ad \(\alpha\) nel punto \(T\) e tangente a \(\beta\)» (è unica?)</b>: il centro sta sulla normale ad \(\alpha\) per \(T\): \(C=T+t\,\vec n_\alpha\), \(R=|t|\,|\vec n_\alpha|\); imponi \(d(C,\beta)=R\).
 <i>Es. (16 febbraio 2024)</i>: \(\alpha:2x+y+2z=0\), \(T=O\), \(\beta:x-2y+2z-5=0\). \(C=(2t,t,2t)\), \(R=3|t|\), \(d(C,\beta)=\frac{|4t-5|}3\): \(|4t-5|=9|t|\Rightarrow t=-1\) (\(C=(-2,-1,-2)\), \(R=3\))
-oppure \(t=\frac5{13}\) (\(R=\frac{15}{13}\)): <b>due</b> sfere, quindi <b>non</b> è unica. (Per rispondere «è unica?» conta semplicemente le soluzioni.)</li>
+oppure \(t=\frac5{13}\) (\(R=\frac{15}{13}\)):&nbsp;<b>due</b> sfere, quindi <b>non</b> è unica. (Per rispondere «è unica?» conta semplicemente le soluzioni.)</li>
 </ul></div>
 
 <h3 class="q">«sfera con centro \(C\) tangente al piano \(\alpha\): trova il punto di tangenza \(T\)»</h3>
@@ -348,7 +348,7 @@ Sfere di raggio \(\sqrt5\): \(\hat n=\frac{(1,0,2)}{\sqrt5}\), \(C=T\pm(1,0,2)\)
 Scrivi: <i>“\(\det(b_1|b_2|b_3)=\dots\neq0\), quindi i vettori sono linearmente indipendenti; essendo tre in \(\mathbb R^3\), formano una base.”</i></p>
 <p><b>Se non conosci i vettori</b> (es. «\(b_1,b_2,b_3\) non nulli con \(Tb_1=2b_1,\ Tb_2=b_1+2b_2,\ Tb_3=3b_3\)», 13 giugno 2025): parti da \(\alpha b_1+\beta b_2+\gamma b_3=\vec0\) (*), applica \(T\)
 e sottrai 2·(*): \(\beta b_1+\gamma b_3=\vec0\). Applica di nuovo \(T\) e sottrai 2 volte: \(\gamma b_3=\vec0\Rightarrow\gamma=0\), poi \(\beta=0\), poi \(\alpha=0\): sono indipendenti
-(si usa che i vettori sono non nulli).</p>
+(si usa che i vettori sono non nulli). <span class="why">tre vettori sono una base se l'unica combinazione che dà \(\vec0\) è quella con tutti i coefficienti nulli.</span></p>
 
 <h3 class="q">«si individuino esplicitamente (in forma canonica) i vettori della base \(b\)»</h3>
 <p>Succede quando il testo <b>non</b> ti dà \(b_1,b_2,b_3\), ma ti dice quanto vale \(T\) su certi vettori <b>scritto in base \(b\)</b>, per esempio \(Tv_1=(1,2,1)_b\).
@@ -411,7 +411,7 @@ Nella notazione del professore il <b>pedice</b> è la base in cui scrivi il vett
 <p>\(\det B=3\neq0\) (base). \(B^{-1}=\frac13\begin{pmatrix}1&-1&2\\1&2&-1\\-1&1&1\end{pmatrix}\), \(A=B\,A_b^b\,B^{-1}=\frac13\begin{pmatrix}5&1&-5\\-1&7&1\\-3&3&3\end{pmatrix}\).
 <b>Controllo</b>: \(A\,b_2=\frac13(6,6,0)=2b_2\) ✓. \(\ker T=\operatorname{span}\{b_1\}\): \(x-z=0,\ y=0\). \(\operatorname{Im}T=\operatorname{span}\{b_2,b_3\}\): \(b_2\wedge b_3=(1,-1,2)\) → \(x-y+2z=0\).
 Diagonalizzabile: \(P=B\), \(D=\operatorname{diag}(0,2,3)\).</p>
-<p class="mini"><b>Altri risultati per controllo</b>: 13 settembre 2024 (\(A_b^b\) data) \(A=\begin{pmatrix}3&1&0\\3&1&0\\4&1&0\end{pmatrix}\); 12 settembre 2025 (\(Tb_j=\beta_j\)): \(A_b^\beta=I\),
+<p><b>Altri risultati per controllo</b>: 13 settembre 2024 (\(A_b^b\) data) \(A=\begin{pmatrix}3&1&0\\3&1&0\\4&1&0\end{pmatrix}\); 12 settembre 2025 (\(Tb_j=\beta_j\)): \(A_b^\beta=I\),
 \(C_\beta^b=\begin{pmatrix}2&1&1\\1&1&0\\-1&0&1\end{pmatrix}\), \(A=B_\beta B^{-1}=\begin{pmatrix}1&1&0\\0&1&0\\0&0&2\end{pmatrix}\), non diagonalizzabile (\(\lambda=1\) doppio, \(\operatorname{rg}(A-I)=2\));
 13 giugno 2025: \((C^b)^{-1}\) dà \(b_1=(-1,-1,-1),\ b_2=(-1,0,-1),\ b_3=(-1,0,-2)\).</p></div>
 
@@ -503,7 +503,7 @@ Grassmann: \(3+1=2+2\) ✓.</p></div>
 
 <h3 class="q">«\(T\) definita sull'insieme delle matrici \(2\times2\)»</h3>
 <p>Ogni matrice \(\begin{pmatrix}a&b\\c&d\end{pmatrix}\) si tratta come il vettore \((a,b,c,d)\) di \(\mathbb R^4\): le matrici canoniche \(A,B,C,D\) (un solo 1) sono \(e_1,e_2,e_3,e_4\).
-Poi tutto come in \(\mathbb R^4\): matrice \(4\times4\) con colonne le immagini, nucleo, immagine, autovalori. Alla fine riscrivi i risultati come matrici.</p>
+Poi tutto come in \(\mathbb R^4\): matrice \(4\times4\) con colonne le immagini, nucleo, immagine, autovalori. Alla fine riscrivi i risultati come matrici. <span class="why">una matrice \(2\times2\) è fatta di 4 numeri indipendenti, proprio come un vettore di \(\mathbb R^4\), e somma e prodotto per un numero si fanno allo stesso modo.</span></p>
 <div class="box es"><div class="tit">Esempio svolto (16 giugno 2023): \(T(A)=B,\ T(B)=C,\ T(C)=T(D)=D\).</div>
 <p>Colonne \((0,1,0,0),(0,0,1,0),(0,0,0,1),(0,0,0,1)\): \(M_T=\begin{pmatrix}0&0&0&0\\1&0&0&0\\0&1&0&0\\0&0&1&1\end{pmatrix}\), rango 3.
 \(\ker T\): \(a=0,\ b=0,\ c+d=0\) → \(\operatorname{span}\left\{\begin{pmatrix}0&0\\1&-1\end{pmatrix}\right\}\), dim 1. \(\operatorname{Im}T=\operatorname{span}\{B,C,D\}\): le matrici con \(a=0\), dim 3 (\(1+3=4\) ✓).
@@ -605,9 +605,9 @@ nell'angolo che contiene il punto. Inoltre \(\frac ba=\tan(\text{angolo fra asin
 <tr><td><b>parabola</b>: direttrice \(d\) e vertice \(V\)</td><td>asse = retta per \(V\) perpendicolare a \(d\); \(D=\) asse \(\cap\,d\); il fuoco è \(F=2V-D\) (il vertice è a metà); poi come sopra.</td></tr>
 <tr><td><b>ellisse/iperbole</b>: i fuochi (o un fuoco e gli assi) e un punto \(P\)</td><td>se hai un solo fuoco: centro \(C\) = intersezione degli assi, l'asse focale è quello che passa per il fuoco, l'altro fuoco è \(F_1=2C-F_2\).
 Calcola \(|PF_1|\) e \(|PF_2|\): ellisse \(2a=|PF_1|+|PF_2|\), iperbole \(2a=\big||PF_1|-|PF_2|\big|\). Se una delle due dà \(a=c\) è <b>degenere</b> (\(P\) sta sulla retta dei fuochi): la conica giusta è l'altra.
-Poi come nella riga sopra.</td></tr>
-<tr><td><b>parabola</b>: fuoco \(F\) e vertice \(V\)</td><td>asse = retta \(FV\); \(D=2V-F\); direttrice = retta per \(D\) perpendicolare all'asse; poi “fuoco e direttrice”.</td></tr>
-<tr><td><b>parabola</b>: direttrice \(d\), asse (o retta per un punto dato, perpendicolare a \(d\)) e un punto \(A\)</td><td>il fuoco sta sull'asse: scrivilo con un parametro, \(F=(f,\dots)\); imponi \(|AF|^2=d(A,d)^2\): 2° grado in \(f\) → di solito <b>due</b> parabole (una se la radice è doppia).</td></tr>
+Poi come nella riga sopra. <span class="why">nell'ellisse la somma delle distanze dai fuochi è la stessa per tutti i punti (\(=2a\)), nell'iperbole lo è la differenza.</span></td></tr>
+<tr><td><b>parabola</b>: fuoco \(F\) e vertice \(V\)</td><td>asse = retta \(FV\); \(D=2V-F\); direttrice = retta per \(D\) perpendicolare all'asse; poi “fuoco e direttrice”. <span class="why">il vertice è il punto della parabola sull'asse, quindi è equidistante da \(F\) e da \(D\).</span></td></tr>
+<tr><td><b>parabola</b>: direttrice \(d\), asse (o retta per un punto dato, perpendicolare a \(d\)) e un punto \(A\)</td><td>il fuoco sta sull'asse: scrivilo con un parametro, \(F=(f,\dots)\); imponi \(|AF|^2=d(A,d)^2\): 2° grado in \(f\) → di solito <b>due</b> parabole (una se la radice è doppia). <span class="why">ogni punto della parabola è equidistante dal fuoco e dalla direttrice, e il fuoco sta sempre sull'asse.</span></td></tr>
 <tr><td>equazione del tipo \(2xy+\dots\) (iperbole equilatera)</td><td>prova a fattorizzare in \((x-x_0)(y-y_0)=k\): centro \((x_0,y_0)\), asintoti \(x=x_0\), \(y=y_0\); asse trasverso con pendenza \(-1\) se \(k<0\), \(+1\) se \(k>0\).</td></tr></table>
 <div class="box es"><div class="tit">Esempio svolto: asintoti \(y=0\), \(y=\sqrt3x+\sqrt3\), punto \(P=\left(0,\frac1{\sqrt3}\right)\) (13 febbraio).</div>
 <p>\(y(\sqrt3x-y+\sqrt3)=\lambda\); in \(P\): \(\frac1{\sqrt3}\left(-\frac1{\sqrt3}+\sqrt3\right)=\frac23=\lambda\). Centro: \(y=0\) e \(\sqrt3x+\sqrt3=0\Rightarrow C=(-1,0)\).
@@ -657,7 +657,7 @@ che partono dai vertici e si avvicinano agli asintoti; parabola che parte dal ve
 <tr><td>simmetria rispetto a una retta \(ax+by+c=0\)</td><td>\(P'=P-\frac{2(ax+by+c)}{a^2+b^2}\,(a,b)\)</td></tr>
 <tr><td>“prima \(f\), poi \(g\)” (composizione)</td><td>calcola \(f(P)=(x_1,y_1)\), poi applica \(g\) a \((x_1,y_1)\).</td></tr>
 <tr><td>glissosimmetria (asse e vettore glissé \(\vec g\))</td><td>simmetria rispetto all'asse, poi aggiungi \(\vec g\) (deve essere parallelo all'asse).</td></tr><tr><td>due rette \(r,s\) <b>unite</b> (invarianti) e un punto \(P\mapsto P'\)</td><td>\(O'=r\cap s\) è un <b>punto unito</b>; le direzioni \(\vec u\) di \(r\) e \(\vec v\) di \(s\) sono autovettori: \(A\vec u=\lambda\vec u\), \(A\vec v=\mu\vec v\). Scrivi \(P-O'=\alpha\vec u+\beta\vec v\),
-allora \(P'-O'=\alpha\lambda\vec u+\beta\mu\vec v\): trovi \(\lambda,\mu\). Infine \(A=(\vec u|\vec v)\operatorname{diag}(\lambda,\mu)(\vec u|\vec v)^{-1}\).</td></tr>
+allora \(P'-O'=\alpha\lambda\vec u+\beta\mu\vec v\): trovi \(\lambda,\mu\). Infine \(A=(\vec u|\vec v)\operatorname{diag}(\lambda,\mu)(\vec u|\vec v)^{-1}\). <span class="why">se due rette vanno in se stesse, anche il loro unico punto comune va in se stesso; e una retta unita conserva la sua direzione.</span></td></tr>
 <tr><td>simmetria (obliqua) di asse \(ax+by+c=0\) e direzione (traccia) \(\vec s\)</td><td>\(P'=P-\dfrac{2(ax+by+c)}{a s_1+b s_2}\,\vec s\). Se \(\vec s=(a,b)\) è la simmetria ortogonale. Se il testo dice che lascia fissa (unita) una retta non parallela all'asse, \(\vec s\) è la direzione di quella retta.
 <span class="why">ti muovi lungo \(\vec s\) fino all'asse e poi altrettanto oltre.</span></td></tr>
 </table>
