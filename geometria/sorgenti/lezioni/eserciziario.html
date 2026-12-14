@@ -1,0 +1,287 @@
+<style>
+html { font-size: 10.2pt; }
+body { line-height: 1.38; }
+h2 { margin: 0.9em 0 0.5em; }
+.box { padding: 0.35em 0.75em; margin: 0.45em 0; }
+p { margin: 0.2em 0 0.35em; }
+.es { break-inside: avoid; }
+.es .tit::before { content: "✏️ "; }
+.guida { color: #5e2d8c; font-size: 0.95em; }
+.guida::before { content: "▸ Guida: "; font-weight: 700; }
+table.tab td, table.tab th { padding: 0.22em 0.45em; vertical-align: top; }
+.sol td:first-child { white-space: nowrap; font-weight: 700; color: #5e2d8c; }
+.check { display:inline-block; width:0.9em; height:0.9em; border:1.2px solid #5e2d8c; border-radius:2px; margin-right:0.35em; vertical-align:-0.1em; }
+</style>
+
+<div class="testata"><h1>Eserciziario di Geometria – un esercizio per ogni tipo di domanda</h1>
+<div class="sotto">Prof. B. A. Cifra · Ingegneria, Latina · esercizi presi dagli appelli dal 2022-23 al 2025-26 · da usare con la Guida all'esame</div></div>
+
+<div class="box intro">
+<p><b>Come si usa.</b> Ogni esercizio è il testo vero di un appello ed è scelto in modo da coprire un tipo di domanda. Sotto ogni testo trovi
+<span class="guida">la sezione della guida da seguire</span>. Prova da solo, poi controlla i <b>risultati</b> alle ultime pagine (non guardarli prima!).
+Spunta il quadratino <span class="check"></span> quando l'esercizio ti viene giusto.</p>
+<p>Per i tipi usciti <b>una sola volta</b> l'unico esercizio esistente è quello già svolto nella guida: rifallo <b>coprendo la soluzione</b>. Sono: sfera di minimo
+volume tangente a due rette sghembe (13/1/2023), luogo dei centri (10/7/2023), sfere tangenti a tre piani (16/6/2023), sfera tangente in un punto e a un altro piano
+(16/2/2024), sfere con asse diametrale (14/6/2024), due sfere tangenti (16/7/2024), cilindro (13/1/2025), base ortonormale (14/6/2024), matrici \(2\times2\) (16/6/2023),
+affinità con due rette unite (13/1/2023), parabola da fuoco e vertice (13/10/2025).</p></div>
+
+<h2>Esercizio 1 – Sistemi con parametri</h2>
+
+<div class="box es"><div class="tit"><span class="check"></span>1.1 · 13 gennaio 2023 · tre equazioni, tre incognite, due parametri</div>
+<p>Si studi al variare dei parametri reali \(k\) ed \(h\) la compatibilità del sistema
+\(\begin{cases}x-ky+z=h\\x+z=-h\\y+kz=1\end{cases}\) e se ne dia un'interpretazione geometrica in \(\mathbb R^3\). Per \(k=h=4\) si calcoli, se esiste, la soluzione.</p>
+<p class="guida">«compatibilità (3 equazioni e 3 incognite)», «interpretazione geometrica», «esplicita le soluzioni».</p></div>
+
+<div class="box es"><div class="tit"><span class="check"></span>1.2 · 14 giugno 2024 · incognite solo \(x,y\)</div>
+<p>Si studi al variare dei parametri \(h\) e \(k\) la compatibilità del sistema \(\begin{cases}x+hy=k\\kx+y=k\\kx+ky=k\end{cases}\) e se ne dia un'interpretazione
+geometrica in \(\mathbb R^2\). Si esprimano esplicitamente le soluzioni (se esistono).</p>
+<p class="guida">«la stessa domanda, ma le incognite sono solo \(x\) e \(y\)».</p></div>
+
+<div class="box es"><div class="tit"><span class="check"></span>1.3 · 14 febbraio 2025 · quattro incognite</div>
+<p>Si studi al variare del parametro \(k\) la compatibilità del sistema \(\begin{cases}x+ky+z+w=2k\\kx+y+kz+w=2\\x-y+kz+w=1+k\end{cases}\) e se ne dia un'interpretazione
+geometrica in \(\mathbb R^4\). Si esprimano esplicitamente le soluzioni.</p>
+<p class="guida">«interpretazione geometrica», paragrafo «Con 4 incognite».</p></div>
+
+<h2>Esercizio 2 – Rette, piani, sfere e coni</h2>
+
+<div class="box es"><div class="tit"><span class="check"></span>2.1 · 18 ottobre 2023 · rette sghembe</div>
+<p>Si considerino le rette \(r:\begin{cases}x=2t\\y=2t\\z=1+4t\end{cases}\) e \(s:\begin{cases}x=1+3s\\y=6s\\z=-3s\end{cases}\). Determinare la distanza tra esse e si individuino i punti di minima distanza.</p>
+<p class="guida">«complanari / non complanari», «punti di minima distanza», «distanza fra due rette sghembe».</p></div>
+
+<div class="box es"><div class="tit"><span class="check"></span>2.2 · 22 marzo 2024 · piano perpendicolare a un piano che contiene una retta</div>
+<p>Si consideri la retta \(r:\begin{cases}x=t\\y=t\\z=1+2t\end{cases}\) e il piano \(\alpha:\ x+2y-2z+1=0\). Verificare che \(\alpha\) non contiene la retta \(r\) e determinare l'equazione
+del piano \(\beta\) perpendicolare ad \(\alpha\) e contenente \(r\).</p>
+<p class="guida">«verifica che \(\alpha\) non contiene \(r\)» e «piano \(\beta\) perpendicolare ad \(\alpha\)».</p></div>
+
+<div class="box es"><div class="tit"><span class="check"></span>2.3 · 7 ottobre 2024 · piano per due punti perpendicolare a un piano</div>
+<p>Si scriva l'equazione del piano \(\alpha\) passante per i punti \(A=(-2,1,0)\), \(B=(1,2,-1)\) e perpendicolare al piano \(\beta:\ x-y+z=2\).</p>
+<p class="guida">stessa sezione dell'esercizio 2.2 (caso «che passa per \(A\) e \(B\)»).</p></div>
+
+<div class="box es"><div class="tit"><span class="check"></span>2.4 · 17 marzo 2025 · piano di due rette, piani ortogonali, bisettrici</div>
+<p>Assegnate le rette \(r_1:\begin{cases}x=1-t\\y=t\\z=0\end{cases}\) e \(r_2:\begin{cases}x=1+s\\y=0\\z=s\end{cases}\): 1) si scriva l'equazione del piano \(\alpha\) a cui appartengono;
+2a) si scriva l'equazione del piano \(\alpha_1\) contenente \(r_1\) e ortogonale ad \(\alpha\); 2b) del piano \(\alpha_2\) contenente \(r_2\) e ortogonale ad \(\alpha\);
+3) si scrivano le equazioni delle bisettrici delle rette \(r_1\) e \(r_2\).</p>
+<p class="guida">«piano che contiene \(r\) e \(s\)», «piano \(\beta\) perpendicolare ad \(\alpha\)», «bisettrici».</p></div>
+
+<div class="box es"><div class="tit"><span class="check"></span>2.5 · 13 ottobre 2025 · area del triangolo formato da tre rette</div>
+<p>Con le stesse rette \(r_1,r_2\) dell'esercizio 2.4: 1) si scriva l'equazione del piano \(\alpha\) a cui appartengono; 2) si scriva l'equazione del piano \(\beta\) ortogonale
+ad \(\alpha\) e passante per \(A=(1,2,0)\) e \(B=(2,3,1)\); 3) si valuti l'area del triangolo determinato dalle rette \(s=\alpha\cap\beta\), \(r_1\) e \(r_2\).</p>
+<p class="guida">«piano \(\beta\) perpendicolare ad \(\alpha\)» e, nelle idee di base, «Area del triangolo formato da tre rette».</p></div>
+
+<div class="box es"><div class="tit"><span class="check"></span>2.6 · 13 giugno 2025 · retta che forma un angolo dato</div>
+<p>Date le rette \(s:\begin{cases}x=3s+1\\y=-4s\\z=1\end{cases}\) ed \(r:\begin{cases}2x-y=0\\2x+z=0\end{cases}\), si valuti la loro posizione reciproca (parallele, incidenti, sghembe).
+Si scriva l'equazione di una retta \(t\) passante per \(S=(1,0,1)\in s\), formante un angolo di \(\frac\pi3\) con \(s\) e incidente la retta \(r\). Tale retta è unica? Motivare la risposta.</p>
+<p class="guida">«complanari / non complanari» e «rette per \(P\) che incontrano \(r\) formando un angolo» (Variante: angolo con un altro vettore).</p></div>
+
+<div class="box es"><div class="tit"><span class="check"></span>2.7 · 12 gennaio 2024 · sfera tangente a due piani con centro su una retta</div>
+<p>Dati i piani \(\alpha:\ x+y-z-1=0\) e \(\beta:\ x-y-z+2=0\), scrivere l'equazione della sfera tangente contemporaneamente ad \(\alpha\) e \(\beta\) e avente il centro sulla retta
+\(r:\ x=y=z\). Si mostri che tale sfera è unica.</p>
+<p class="guida">«sfere tangenti ai piani \(\alpha\) e \(\beta\) con il centro sulla retta \(r\)».</p></div>
+
+<div class="box es"><div class="tit"><span class="check"></span>2.8 · 13 settembre 2024 · cono e piano tangente</div>
+<p>Si scriva l'equazione della superficie conica di vertice \(V=(0,0,1)\) e direttrice \(\begin{cases}x=\cos\theta\\y=\frac12\sin\theta\\z=0\end{cases}\) (\(0\le\theta\le2\pi\)).
+Si scriva infine l'equazione del piano tangente alla superficie conica trovata nel suo punto \(P=(1,0,0)\).</p>
+<p class="guida">«cono di vertice \(V\) e direttrice \(\gamma\)», «superficie cilindrica» (passo 1: eliminare \(\theta\)), «piano tangente alla superficie».</p></div>
+
+<h2>Esercizio 3 – Applicazioni lineari e sottospazi</h2>
+
+<div class="box es"><div class="tit"><span class="check"></span>3.1 · 14 settembre 2023 · \(T\) data su tre vettori</div>
+<p>Sia \(T:\mathbb R^3\to\mathbb R^3\) un endomorfismo tale che \(T(1,1,1)=(6,4,10)\), \(T(0,-3,2)=(0,0,0)\), \(T(1,0,1)=(4,2,6)\). a) Si scriva la rappresentazione matriciale
+di \(T\) nella base canonica; b) si caratterizzino \(\ker T\) ed \(\operatorname{Im}T\) (dimensione ed equazioni cartesiane); c) si studi la diagonalizzabilità di \(T\).</p>
+<p class="guida">«matrice \(A\) nella base canonica», «\(\ker T\)», «\(\operatorname{Im}T\)», «diagonalizzabilità».</p></div>
+
+<div class="box es"><div class="tit"><span class="check"></span>3.2 · 22 marzo 2024 · autovettori dati</div>
+<p>Dopo aver mostrato che \(b=\{b_1=(0,2,1),\ b_2=(1,0,1),\ b_3=(1,1,1)\}\) è una base di \(\mathbb R^3\), si consideri l'applicazione lineare \(T\) tale che \(b_1\) e \(b_2\) siano
+autovettori relativi all'autovalore \(\lambda=1\) e \(Tb_3=(2,2,2)\). a) Si scriva la matrice di \(T\) nella base canonica; b) si descrivano \(\ker T\) e \(\operatorname{Im}T\);
+c) discutere la diagonalizzabilità di \(T\).</p>
+<p class="guida">«mostra che \(b\) è una base», «matrice \(A\)» (metodo 1), poi nucleo, immagine, diagonalizzabilità.</p></div>
+
+<div class="box es"><div class="tit"><span class="check"></span>3.3 · 17 marzo 2025 · matrice data in base \(b\)</div>
+<p>Dopo aver mostrato che \(b=\{b_1=(1,1,2),\ b_2=(1,0,1),\ b_3=(2,0,0)\}\) è una base, si consideri l'endomorfismo \(T\) la cui matrice in base \(b\) è
+\(A_b^b=\begin{pmatrix}2&1&0\\0&2&0\\0&0&3\end{pmatrix}\). a) Si determini \(A\); b) si descrivano \(\ker T\) e \(\operatorname{Im}T\); c) si discuta la diagonalizzabilità e si scriva
+l'eventuale matrice diagonalizzante.</p>
+<p class="guida">«ti danno la matrice in un'altra base» (prima riga della tabella).</p></div>
+
+<div class="box es"><div class="tit"><span class="check"></span>3.4 · 16 luglio 2024 · matrice «dalla base canonica alla base \(b\)»</div>
+<p>Dopo aver mostrato che \(b=\{b_1=(0,1,1),\ b_2=(1,0,1),\ b_3=(1,1,1)\}\) è una base, si consideri l'endomorfismo \(T\) la cui matrice di rappresentazione dalla base
+canonica alla base \(b\) è \(A^b=\begin{pmatrix}1&0&1\\1&0&1\\2&1&3\end{pmatrix}\). a) Si determinino \(A_b^b\) e \(A\); b) \(\ker T\) e \(\operatorname{Im}T\); c) diagonalizzabilità.</p>
+<p class="guida">«ti danno la matrice in un'altra base» (riga \(A^b\)).</p></div>
+
+<div class="box es"><div class="tit"><span class="check"></span>3.5 · 7 ottobre 2024 · \(T\) data con la formula, matrice in un'altra base</div>
+<p>Sia \(T(x,y,z)=(x+2y+3z,\ x-y,\ y+z)\). a) Matrice di \(T\) nella base canonica; b) \(\ker T\) e \(\operatorname{Im}T\); c) matrice di \(T\) nella base
+\(b=\{(1,1,1),(1,1,0),(1,0,0)\}\); d) diagonalizzabilità di \(T\).</p>
+<p class="guida">«matrice \(A\)» (colonne = \(T(e_1),T(e_2),T(e_3)\)), «ti danno la matrice in un'altra base» (\(A_b^b=B^{-1}AB\)).</p></div>
+
+<div class="box es"><div class="tit"><span class="check"></span>3.6 · 18 luglio 2025 · individuare i vettori della base \(b\)</div>
+<p>Siano \(v=\{v_1=(2,0,1),\ v_2=(1,0,1),\ v_3=(1,1,0)\}\) e \(b=\{b_1,b_2,b_3\}\) due basi. \(T\) è tale che \(Tv_1=2v_1=(1,2,1)_b\), \(Tv_2=v_2=(0,1,1)_b\), \(Tv_3=v_3=(1,1,1)_b\).
+a) Si individuino esplicitamente i vettori della base \(b\); b) la matrice di \(T\) nella base \(b\); c) nella base canonica; d) diagonalizzabilità.</p>
+<p class="guida">«si individuino esplicitamente i vettori della base \(b\)» (uguale al 16 gennaio, cambiano i numeri).</p></div>
+
+<div class="box es"><div class="tit"><span class="check"></span>3.7 · 12 settembre 2025 · cambiamento di base</div>
+<p>Siano \(b=\{(1,0,1),(0,1,1),(1,1,1)\}\) e \(\beta=\{\beta_1=(1,0,2),\ \beta_2=(1,1,2),\ \beta_3=(2,1,2)\}\) due basi. \(T\) è tale che \(Tb_1=\beta_1,\ Tb_2=\beta_2,\ Tb_3=\beta_3\).
+a) Si scriva la matrice del cambiamento di base \(C_\beta^b\); b) la rappresentazione matriciale \(A_b^\beta\); c) diagonalizzabilità di \(T\).</p>
+<p class="guida">«ti danno la matrice in un'altra base» (righe \(C_\beta^b\) e \(A_b^\beta\)).</p></div>
+
+<div class="box es"><div class="tit"><span class="check"></span>3.8 · 16 febbraio 2024 · proiettore su un sottospazio di \(\mathbb R^4\)</div>
+<p>Sia \(M\subset\mathbb R^4\) definito da \(\begin{cases}x+2y=0\\x+z+w=0\end{cases}\). a) Si scriva la matrice canonica del proiettore ortogonale \(P\) su \(M\); b) si caratterizzi \(M^\perp\);
+c) si proietti ortogonalmente su \(M^\perp\) il vettore \(v=(1,1,1,1)\).</p>
+<p class="guida">«caratterizza \(W\) e \(W^\perp\)», «proiettore» (attenzione: qui \(\vec n_1\cdot\vec n_2\neq0\), serve Gram-Schmidt).</p></div>
+
+<div class="box es"><div class="tit"><span class="check"></span>3.9 · 10 luglio 2023 · somma e intersezione</div>
+<p>Siano \(U=\operatorname{span}\{(1,-1,2,0),(1,1,1,0),(1,3,0,0),(-1,-1,0,0)\}\) e \(V=\{(x,y,z,w):\ x-y=0,\ -x+2y=0\}\). a) Caratterizzare \(U+V\) e \(U\cap V\);
+b) valutare \(\dim U,\dim V,\dim(U+V),\dim(U\cap V)\); c) scrivere la matrice canonica del proiettore ortogonale su \(V^\perp\).</p>
+<p class="guida">«caratterizza \(M+N\) e \(M\cap N\)», «proiettore».</p></div>
+
+<div class="box es"><div class="tit"><span class="check"></span>3.10 · 12 gennaio 2024 · \(T:\mathbb R^3\to\mathbb R^4\) e proiettori su nucleo e immagine</div>
+<p>Sia \(T:\mathbb R^3\to\mathbb R^4\) definito da \(T(1,1,1)=(3,3,3,3)\), \(T(0,1,1)=(3,2,3,2)\), \(T(1,2,3)=(8,7,8,7)\). a) Matrice di \(T\) nella base canonica; b) \(\ker T\) e
+\(\operatorname{Im}T\); c) matrice del proiettore ortogonale su \(\ker T\) e su \(\operatorname{Im}T\).</p>
+<p class="guida">«matrice \(A\)» (qui è \(4\times3\)), nucleo, immagine, «Proiettore su \(\ker T\) o su \(\operatorname{Im}T\)».</p></div>
+
+<h2>Esercizio 4 – Coniche</h2>
+
+<div class="box es"><div class="tit"><span class="check"></span>4.1 · 16 febbraio 2024 · ellisse data con l'equazione</div>
+<p>Data la conica \(9x^2+8xy+3y^2+10x+2y=0\): a) classificazione; b) assi, vertici, fuochi (nel riferimento originale); c) forma normale e trasformazione ortogonale normalizzante.</p>
+<p class="guida">«classifica», «ellisse o iperbole», «trasformazione ortogonale normalizzante».</p></div>
+
+<div class="box es"><div class="tit"><span class="check"></span>4.2 · 11 settembre 2025 · parabola data con l'equazione</div>
+<p>Data la conica \(x^2+2\sqrt3xy+3y^2-8y+5=0\): classificazione, asse, vertice, fuoco, direttrice, forma normale e trasformazione normalizzante.</p>
+<p class="guida">«parabola: asse, vertice, forma normale, fuoco, direttrice».</p></div>
+
+<div class="box es"><div class="tit"><span class="check"></span>4.3 · 7 ottobre 2024 · iperbole del tipo \(xy+\dots\)</div>
+<p>Data la conica \(xy-2x+4y+1=0\): classificazione, assi, vertici, fuochi, asintoti; forma normale e trasformazione normalizzante.</p>
+<p class="guida">riga «equazione del tipo \(2xy+\dots\)» e «ellisse o iperbole».</p></div>
+
+<div class="box es"><div class="tit"><span class="check"></span>4.4 · 16 luglio 2024 · iperbole dagli asintoti e un punto</div>
+<p>Si consideri la conica avente le rette \(x-2y=0\) e \(2x+y-3=0\) come asintoti e passante per \(P=(0,1)\): a) classificazione ed equazione; b) assi, vertici, fuochi;
+c) forma normale e trasformazione normalizzante.</p>
+<p class="guida">«scrivi l'equazione della conica», riga «iperbole: i due asintoti e un punto».</p></div>
+
+<div class="box es"><div class="tit"><span class="check"></span>4.5 · 10 febbraio 2023 · iperbole dagli asintoti e un vertice</div>
+<p>Scrivere l'equazione dell'iperbole avente come asintoti le rette \(x=0\), \(y=x+2\) e un vertice in \(V=(-2,2\sqrt2)\); determinarne assi e fuochi.</p>
+<p class="guida">stessa riga (il punto è un vertice).</p></div>
+
+<div class="box es"><div class="tit"><span class="check"></span>4.6 · 13 settembre 2024 · conica dai fuochi e un punto</div>
+<p>Si consideri la conica avente fuochi \(F_1=(-1,0)\), \(F_2=(0,1)\) e passante per \(A=(2,3)\): classificazione ed equazione; assi, vertici; forma normale.</p>
+<p class="guida">riga «ellisse/iperbole: i fuochi e un punto \(P\)».</p></div>
+
+<div class="box es"><div class="tit"><span class="check"></span>4.7 · 13 giugno 2025 · parabola da direttrice e vertice</div>
+<p>Si consideri la parabola avente per direttrice la retta \(y-x=0\) e il vertice in \(V=(0,3)\): a) equazione cartesiana; b) asse e fuoco; c) forma normale e trasformazione normalizzante.</p>
+<p class="guida">riga «parabola: direttrice \(d\) e vertice \(V\)».</p></div>
+
+<div class="box es"><div class="tit"><span class="check"></span>4.8 · 10 luglio 2023 · parabola da direttrice, asse per un punto e un punto</div>
+<p>Della parabola \(\gamma\) sappiamo che passa per \(A=(0,1)\), ha come direttrice \(d:\ x-y=0\) e come asse una retta passante per l'origine. a) Equazione di \(\gamma\); b) vertice e fuoco; c) forma normale.</p>
+<p class="guida">riga «parabola: direttrice \(d\), asse … e un punto \(A\)».</p></div>
+
+<div class="box es"><div class="tit"><span class="check"></span>4.9 · 18 luglio 2025 · parabola da asse, vertice e un punto</div>
+<p>Si consideri la parabola avente asse di simmetria \(y=x+1\), vertice \(V=(1,2)\) e passante per \(O=(0,0)\): a) equazione; b) forma normale e trasformazione normalizzante; c) fuoco e direttrice.</p>
+<p class="guida">riga «parabola: direzione dell'asse, vertice \(V\) e un punto».</p></div>
+
+<h2>Esercizio 5 – Trasformazioni del piano</h2>
+
+<div class="box es"><div class="tit"><span class="check"></span>5.1 · 16 febbraio 2024 · trasformazione data</div>
+<p>\(\begin{cases}x'=2\sqrt3x-2y+5-2\sqrt3\\y'=2x+2\sqrt3y-4\sqrt3\end{cases}\). Determinare direzioni invarianti, punti e rette uniti; descrizione geometrica.</p>
+<p class="guida">«direzioni invarianti», «punti uniti», «rette unite», tabella «descrizione geometrica».</p></div>
+
+<div class="box es"><div class="tit"><span class="check"></span>5.2 · 13 gennaio 2025 · trasformazione data</div>
+<p>\(\begin{cases}x'=4x-3y+3\\y'=5x-4y+3\end{cases}\). Determinare direzioni invarianti, punti e rette uniti; descrizione geometrica.</p>
+<p class="guida">come 5.1 (controlla \(A^2\)).</p></div>
+
+<div class="box es"><div class="tit"><span class="check"></span>5.3 · 13 ottobre 2025 · trasformazione data</div>
+<p>\(\begin{cases}x'=x+\sqrt3y+2\sqrt3\\y'=-\sqrt3x-y+\sqrt3-4\end{cases}\). Determinare direzioni invarianti, punti e rette uniti; descrizione geometrica.</p>
+<p class="guida">come 5.1 (ultima riga della tabella).</p></div>
+
+<div class="box es"><div class="tit"><span class="check"></span>5.4 · 14 giugno 2024 · dalle immagini di tre punti</div>
+<p>Si scrivano le equazioni della trasformazione affine che muta \(A=(1,3)\) in \(A'=(1,4)\), \(B=(-1,1)\) in \(B'=(-1,2)\), \(C=(0,1)\) in \(C'=(0,4)\).
+Determinare direzioni invarianti, punti e rette uniti; descrizione geometrica.</p>
+<p class="guida">«scrivi le equazioni» (prima riga), poi come 5.1.</p></div>
+
+<div class="box es"><div class="tit"><span class="check"></span>5.5 · 13 settembre 2024 · retta di punti fissi e un punto</div>
+<p>Si scrivano le equazioni della trasformazione affine che lascia fissi i punti della retta \(2x-\sqrt8y-6=0\) e muta \(O=(0,0)\) in \(O'=(2,-\sqrt8)\). Direzioni invarianti,
+punti e rette uniti; descrizione geometrica. Si dimostri che la trasformazione conserva il perimetro e l'area delle figure.</p>
+<p class="guida">«scrivi le equazioni» (prima riga), «perimetro/area».</p></div>
+
+<div class="box es"><div class="tit"><span class="check"></span>5.6 · 17 marzo 2025 · simmetria obliqua</div>
+<p>Si scrivano le equazioni della simmetria di asse \(4x-2y-2=0\) che lascia fissa la retta \(x+y+1=0\). Determinare direzioni invarianti, punti e rette uniti.</p>
+<p class="guida">riga «simmetria (obliqua) di asse … e direzione \(\vec s\)».</p></div>
+
+<div class="box es"><div class="tit"><span class="check"></span>5.7 · 11 settembre 2025 · composizione</div>
+<p>Si scriva l'equazione della trasformazione composizione di una rotazione di centro \((0,-2)\) e angolo \(\frac\pi3\) seguita dalla simmetria ortogonale rispetto alla retta \(y=x\).
+Determinare direzioni invarianti, punti e rette uniti. Si tratta di una trasformazione notevole?</p>
+<p class="guida">righe «rotazione», «simmetria rispetto a \(y=x\)», «composizione»; poi la tabella.</p></div>
+
+<div style="break-before: page"></div>
+<h2>Risultati per il controllo</h2>
+<p>Qui ci sono i risultati finali (e qualche passaggio chiave): se il tuo numero è diverso, ricontrolla i conti seguendo la sezione della guida indicata.</p>
+
+<table class="tab sol">
+<tr><td>1.1</td><td>\(\det A=k^2\). \(k\neq0\): compatibile per ogni \(h\), una soluzione (tre piani per un punto). \(k=0\): equazioni \(x+z=h,\ x+z=-h,\ y=1\), \(\operatorname{rg}A=2\);
+\(h=0\): \(\infty^1\) (i primi due piani coincidono, tre piani per una retta); \(h\neq0\): incompatibile (due piani paralleli tagliati dal terzo).
+\(k=h=4\): \(\left(-\frac{19}4,\,-2,\,\frac34\right)\).</td></tr>
+<tr><td>1.2</td><td>\(\det(A|B)=k(k-1)^2\). \(k\neq0,1\): incompatibile (tre rette senza punto comune). \(k=0\): soluzione \((0,0)\) (la 3ª equazione diventa \(0=0\)).
+\(k=1,\ h\neq1\): soluzione \((1,0)\) (due rette coincidenti \(x+y=1\) e la retta \(x+hy=1\)). \(k=h=1\): tre rette coincidenti \(x+y=1\), soluzioni \((1-t,\,t)\).</td></tr>
+<tr><td>1.3</td><td>Sempre compatibile. \(k\neq1\): \(\operatorname{rg}A=\operatorname{rg}(A|B)=3\), \(\infty^1\) (i tre iperpiani hanno una retta in comune); con \(w=t\) e \(k\neq\pm1\):
+\(x=\frac{2t-k^2-4k-3}{k^2-1},\ y=\frac{2k+2-t}{k+1},\ z=\frac{k+3-t}{k-1}\); per \(k=-1\): \((t-1,\,t,\,-1,\,0)\). \(k=1\): rango 2, \(\infty^2\) (un piano): \(y=0,\ x=2-z-w\).</td></tr>
+<tr><td>2.1</td><td>Prodotto misto \(-6\neq0\): sghembe. \(\vec u\wedge\vec v=(-5,3,1)\), \(d=\frac6{\sqrt{35}}\). \(H=\left(-\frac8{35},-\frac8{35},\frac{19}{35}\right)\) (\(t=-\frac4{35}\)),
+\(K=\left(\frac{22}{35},-\frac{26}{35},\frac{13}{35}\right)\) (\(s=-\frac{13}{105}\)).</td></tr>
+<tr><td>2.2</td><td>Sostituendo: \(-t-1=0\), solo \(t=-1\): \(r\) incontra \(\alpha\) in \((-1,-1,-1)\). \(\vec n_\beta=(1,1,2)\wedge(1,2,-2)=(-6,4,1)\): \(\beta:\ 6x-4y-z+1=0\).</td></tr>
+<tr><td>2.3</td><td>\(\overrightarrow{AB}\wedge\vec n_\beta=(3,1,-1)\wedge(1,-1,1)=(0,-4,-4)\): \(\alpha:\ y+z-1=0\).</td></tr>
+<tr><td>2.4</td><td>\(r_1\cap r_2=(1,0,0)\). \(\alpha:\ x+y-z-1=0\); \(\alpha_1:\ x+y+2z-1=0\); \(\alpha_2:\ x-2y-z-1=0\). Bisettrici per \((1,0,0)\) con direzioni \((0,1,1)\) e \((-2,1,-1)\)
+(\(|\vec u_1|=|\vec u_2|=\sqrt2\), basta \(\vec u_1\pm\vec u_2\)).</td></tr>
+<tr><td>2.5</td><td>\(\alpha:\ x+y-z-1=0\); \(\beta:\ x-y+1=0\). Vertici \((1,0,0)\), \((0,1,0)\) (su \(r_1\)), \((-1,0,-2)\) (su \(r_2\)); area \(=\frac12|(-1,1,0)\wedge(-2,0,-2)|=\sqrt3\).</td></tr>
+<tr><td>2.6</td><td>\(r:(t,2t,-2t)\); prodotto misto \(18\neq0\): sghembe. \(\vec d=(t-1,2t,-2t-1)\), \(\vec d\cdot\vec u_s=-5t-3\); l'equazione \(4(5t+3)^2=25(9t^2+2t+2)\), cioè
+\(125t^2-70t+14=0\), ha \(\Delta<0\): <b>nessuna</b> retta \(t\) soddisfa le condizioni (quindi non ha senso parlare di unicità). Anche questo è un risultato possibile: va motivato così.</td></tr>
+<tr><td>2.7</td><td>\(C=(t,t,t)\): \(|t-1|=|2-t|\Rightarrow t=\frac32\) (l'altro caso dà \(-1=-2\), impossibile): sfera <b>unica</b>, \(C=\left(\frac32,\frac32,\frac32\right)\), \(R=\frac{\sqrt3}6\):
+\(\left(x-\frac32\right)^2+\left(y-\frac32\right)^2+\left(z-\frac32\right)^2=\frac1{12}\).</td></tr>
+<tr><td>2.8</td><td>Direttrice \(x^2+4y^2=1\). Cono: \(x^2+4y^2-(z-1)^2=0\). In \(P\): normale \((2,0,2)\), piano \(x+z-1=0\) (passa per \(V\) ✓).</td></tr>
+<tr><td>3.1</td><td>\(A=\begin{pmatrix}1&2&3\\-1&2&3\\0&4&6\end{pmatrix}\). \(\ker T=\operatorname{span}\{(0,-3,2)\}\): \(x=0,\ 2y+3z=0\). \(\operatorname{Im}T\): dim 2, \(x+y-z=0\).
+Autovalori \(0,\ \frac{9\pm\sqrt{41}}2\), distinti: diagonalizzabile.</td></tr>
+<tr><td>3.2</td><td>\(\det B=1\). \(A=\begin{pmatrix}3&1&-2\\2&2&-2\\2&1&-1\end{pmatrix}\); \(\ker T=\{\vec0\}\), \(\operatorname{Im}T=\mathbb R^3\). \(Tb_3=2b_3\): autovalori \(1,1,2\) con autovettori
+\(b_1,b_2,b_3\): diagonalizzabile, \(P=B\), \(D=\operatorname{diag}(1,1,2)\).</td></tr>
+<tr><td>3.3</td><td>\(\det B=2\). \(A=\begin{pmatrix}3&-1&0\\0&0&1\\0&-4&4\end{pmatrix}\); rango 3: \(\ker T=\{\vec0\}\), \(\operatorname{Im}T=\mathbb R^3\). Autovalori \(2\) (doppio), \(3\);
+\(\operatorname{rg}(A-2I)=2\): <b>non</b> diagonalizzabile.</td></tr>
+<tr><td>3.4</td><td>\(A=B\,A^b=\begin{pmatrix}3&1&4\\3&1&4\\4&1&5\end{pmatrix}\), \(A_b^b=A^bB=\begin{pmatrix}1&2&2\\1&2&2\\4&5&6\end{pmatrix}\). \(\ker T=\operatorname{span}\{(1,1,-1)\}\),
+\(\operatorname{Im}T:\ x-y=0\). Autovalori \(0\) (doppio), \(9\); \(\operatorname{rg}A=2\): \(\lambda=0\) dà un solo autovettore → non diagonalizzabile.</td></tr>
+<tr><td>3.5</td><td>\(A=\begin{pmatrix}1&2&3\\1&-1&0\\0&1&1\end{pmatrix}\). \(\ker T=\operatorname{span}\{(1,1,-1)\}\): \(x-y=0,\ y+z=0\). \(\operatorname{Im}T:\ x-y-3z=0\).
+\(A_b^b=\begin{pmatrix}2&1&0\\-2&-1&1\\6&3&0\end{pmatrix}\). Autovalori \(0,\ \frac{1\pm\sqrt{13}}2\): diagonalizzabile.</td></tr>
+<tr><td>3.6</td><td>\(b_1+2b_2+b_3=(4,0,2),\ b_2+b_3=(1,0,1),\ b_1+b_2+b_3=(1,1,0)\Rightarrow b_1=(0,1,-1),\ b_2=(3,-1,2),\ b_3=(-2,1,-1)\) (\(\det=-2\)).
+\(A_b^b=\begin{pmatrix}1&1&-1\\0&3&-2\\0&1&0\end{pmatrix}\), \(A=\begin{pmatrix}3&-2&-2\\0&1&0\\1&-1&0\end{pmatrix}\); diagonalizzabile (\(v_1,v_2,v_3\) autovettori, autovalori \(2,1,1\)).</td></tr>
+<tr><td>3.7</td><td>\(C_\beta^b=\begin{pmatrix}2&1&1\\1&1&0\\-1&0&1\end{pmatrix}\), \(A_b^\beta=I\), \(A=B_\beta B^{-1}=\begin{pmatrix}1&1&0\\0&1&0\\0&0&2\end{pmatrix}\): \(\lambda=1\) doppio,
+\(\operatorname{rg}(A-I)=2\) → non diagonalizzabile.</td></tr>
+<tr><td>3.8</td><td>\(M^\perp=\operatorname{span}\{(1,2,0,0),(1,0,1,1)\}\) (prodotto scalare \(1\neq0\)), equazioni \(-2x+y+2z=0,\ -2x+y+2w=0\).
+\(P_M=\frac1{14}\begin{pmatrix}8&-4&-4&-4\\-4&2&2&2\\-4&2&9&-5\\-4&2&-5&9\end{pmatrix}\); proiezione di \(v\) su \(M^\perp\): \(\left(\frac97,\frac67,\frac67,\frac67\right)\).</td></tr>
+<tr><td>3.9</td><td>\(U:\ w=0\), \(\dim U=3\); \(V:\ x=y=0\), \(\dim V=2\). \(U+V=\mathbb R^4\) (dim 4), \(U\cap V=\operatorname{span}\{(0,0,1,0)\}\) (dim 1); \(3+2=4+1\) ✓.
+\(V^\perp=\operatorname{span}\{e_1,e_2\}\): \(P_{V^\perp}=\operatorname{diag}(1,1,0,0)\).</td></tr>
+<tr><td>3.10</td><td>\(A=\begin{pmatrix}0&1&2\\1&0&2\\0&1&2\\1&0&2\end{pmatrix}\). \(\ker T=\operatorname{span}\{(2,2,-1)\}\) (\(y+2z=0,\ x+2z=0\)); \(\operatorname{Im}T=\operatorname{span}\{(0,1,0,1),(1,0,1,0)\}\):
+\(x-z=0,\ y-w=0\). \(P_{\ker}=\frac19\begin{pmatrix}4&4&-2\\4&4&-2\\-2&-2&1\end{pmatrix}\), \(P_{\operatorname{Im}}=\frac12\begin{pmatrix}1&0&1&0\\0&1&0&1\\1&0&1&0\\0&1&0&1\end{pmatrix}\).</td></tr>
+<tr><td>4.1</td><td>\(\det B=-44\), \(\det A=11\): <b>ellisse</b> reale. Centro \((-1,1)\), autovalori \(1,11\), \(\rho=4\): \(\frac{X^2}4+\frac{Y^2}{4/11}=1\). Asse focale \(2x+y+1=0\)
+(direzione \((-1,2)\)), altro asse \(x-2y+3=0\). Vertici \(\left(-1\mp\frac2{\sqrt5},\,1\pm\frac4{\sqrt5}\right)\), \(\left(-1\pm\frac4{\sqrt{55}},\,1\pm\frac2{\sqrt{55}}\right)\);
+fuochi \(\left(-1\mp\frac{2\sqrt{22}}{11},\,1\pm\frac{4\sqrt{22}}{11}\right)\). Trasformazione: \(X=\frac{x-2y+3}{\sqrt5},\ Y=\frac{2x+y+1}{\sqrt5}\).</td></tr>
+<tr><td>4.2</td><td>\(\det A=0\), \(\det B=-16\): <b>parabola</b>. \(\lambda=4\), \(\rho=4\), \(Y=X^2\). Asse \(x+\sqrt3y-\sqrt3=0\), vertice \((0,1)\), fuoco \(\left(-\frac{\sqrt3}8,\frac98\right)\),
+direttrice \(2\sqrt3x-2y+1=0\).</td></tr>
+<tr><td>4.3</td><td>\((x+4)(y-2)=-9\): <b>iperbole equilatera</b>, centro \((-4,2)\), asintoti \(x=-4,\ y=2\); asse trasverso \(x+y+2=0\), altro asse \(x-y+6=0\).
+Forma \(\frac{X^2}{18}-\frac{Y^2}{18}=1\). Vertici \((-7,5),(-1,-1)\); fuochi \((-4\mp3\sqrt2,\ 2\pm3\sqrt2)\).</td></tr>
+<tr><td>4.4</td><td>\((x-2y)(2x+y-3)=4\): \(2x^2-3xy-2y^2-3x+6y-4=0\), <b>iperbole equilatera</b> (asintoti perpendicolari). Centro \(\left(\frac65,\frac35\right)\); asse trasverso \(x+3y-3=0\),
+altro asse \(3x-y-3=0\). \(\frac{X^2}{8/5}-\frac{Y^2}{8/5}=1\). Vertici \((0,1)=P\) e \(\left(\frac{12}5,\frac15\right)\); fuochi \(\left(\frac65,\frac35\right)\pm\frac{2\sqrt2}5(-3,1)\).</td></tr>
+<tr><td>4.5</td><td>\(x(x-y+2)=4\sqrt2\): \(x^2-xy+2x-4\sqrt2=0\); centro \(C=(0,2)\); asse trasverso = retta \(CV\): \(y=(1-\sqrt2)x+2\); altro asse \(y=(1+\sqrt2)x+2\). \(\rho=4\sqrt2\): \(\frac{X^2}{16-8\sqrt2}-\frac{Y^2}{16+8\sqrt2}=1\), \(c=4\sqrt2\); fuochi sull'asse trasverso a distanza \(4\sqrt2\) da \(C\): \(F=C\pm\frac{4\sqrt2}{a}(V-C)\) con \(a=|CV|=\sqrt{16-8\sqrt2}\).</td></tr>
+<tr><td>4.6</td><td>\(|AF_1|=3\sqrt2,\ |AF_2|=2\sqrt2\), \(2c=\sqrt2\). Differenza \(\sqrt2=2c\) → degenere; somma: <b>ellisse</b>, \(a=\frac{5\sqrt2}2,\ b^2=12\). Centro \(\left(-\frac12,\frac12\right)\),
+asse focale \(y=x+1\). \(49x^2-2xy+49y^2+50x-50y-575=0\). Vertici \((2,3)=A\), \((-3,-2)\), \(\left(-\frac12\mp\sqrt6,\ \frac12\pm\sqrt6\right)\).</td></tr>
+<tr><td>4.7</td><td>Asse \(x+y-3=0\), \(D=\left(\frac32,\frac32\right)\), \(F=2V-D=\left(-\frac32,\frac92\right)\). \(x^2+2xy+y^2+6x-18y+45=0\). Forma \(Y=\frac{\sqrt2}{12}X^2\).</td></tr>
+<tr><td>4.8</td><td>Asse \(x+y=0\), \(F=(f,-f)\): \(4f^2+4f+1=0\Rightarrow f=-\frac12\) (radice doppia: <b>una</b> parabola). \(x^2+2xy+y^2+2x-2y+1=0\). \(V=\left(-\frac14,\frac14\right)\),
+\(F=\left(-\frac12,\frac12\right)\); \(Y=\frac{\sqrt2}2X^2\).</td></tr>
+<tr><td>4.9</td><td>\((x-y+1)^2=\lambda(x+y-3)\), con \(O\): \(\lambda=-\frac13\): \(3x^2-6xy+3y^2+7x-5y=0\). \(Y=3\sqrt2X^2\). Fuoco \(\left(\frac{23}{24},\frac{47}{24}\right)\),
+direttrice \(12x+12y-37=0\).</td></tr>
+<tr><td>5.1</td><td>\(A=4\begin{pmatrix}\cos30^\circ&-\sin30^\circ\\\sin30^\circ&\cos30^\circ\end{pmatrix}\): <b>similitudine diretta</b> (rotomotetia) di rapporto 4 e angolo \(30^\circ\), centro = unico punto
+unito \((1,2)\). Nessuna direzione invariante, nessuna retta unita. Aree \(\times16\).</td></tr>
+<tr><td>5.2</td><td>\(A^2=I\), \(\det A=-1\); autovettori \((1,1)\) (\(\lambda=1\)), \((3,5)\) (\(\lambda=-1\)); nessun punto unito → <b>glissosimmetria obliqua</b>: asse \(x-y=0\) (unica retta unita),
+traslazione \(\frac12(A+I)B=(3,3)\).</td></tr>
+<tr><td>5.3</td><td>\(\lambda^2+2=0\): nessuna direzione invariante, nessuna retta unita; unico punto unito \((1,-2)\). \(\det A=2\) (aree \(\times2\), orientamento conservato); non è una
+similitudine: <b>affinità</b> generica. (Curiosità: \(A^2=-2I\).)</td></tr>
+<tr><td>5.4</td><td>\(x'=x,\ y'=2x-y+5\). \(A^2=I\), \(\det A=-1\); punti uniti: la retta \(2x-2y+5=0\) → <b>simmetria obliqua</b> di asse \(2x-2y+5=0\) e direzione \((0,1)\).
+Rette unite: l'asse e tutte le rette \(x=c\).</td></tr>
+<tr><td>5.5</td><td>\(O'\) è il simmetrico di \(O\) rispetto alla retta: è la <b>simmetria ortogonale</b>. \(x'=\frac{x+2\sqrt2y}3+2,\ y'=\frac{2\sqrt2x-y}3-2\sqrt2\). \(A\) ortogonale
+(isometria) → conserva perimetri e aree. Rette unite: l'asse e tutte le rette \(\sqrt2x+y=c\).</td></tr>
+<tr><td>5.6</td><td>\(\vec s=(1,-1)\), \(a s_1+b s_2=6\): \(x'=\frac{-x+2y+2}3,\ y'=\frac{4x+y-2}3\). Direzioni \((1,2)\) (\(\lambda=1\)), \((1,-1)\) (\(\lambda=-1\)); punti uniti: l'asse
+\(2x-y-1=0\); rette unite: l'asse e tutte le rette \(x+y=c\).</td></tr>
+<tr><td>5.7</td><td>\(x'=\frac{\sqrt3}2x+\frac12y-1,\ y'=\frac12x-\frac{\sqrt3}2y-\sqrt3\); isometria inversa senza punti uniti: <b>glissosimmetria</b> di asse \(y=(2-\sqrt3)x+1-\sqrt3\)
+(soluzione completa nel fascicolo 2025-26, 11 settembre).</td></tr>
+</table>
