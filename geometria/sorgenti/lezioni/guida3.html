@@ -43,6 +43,12 @@ come, guarda lì.</p></div>
 <td><b>ortogonale</b></td><td>= perpendicolare (prodotto scalare \(0\))</td></tr>
 <tr><td><b>\(f_x\), \(f_y\)</b></td><td>derivata di \(f\) rispetto a \(x\) tenendo \(y\) fisso (e viceversa). Es. \(f=x^2-3xy\): \(f_x=2x-3y\), \(f_y=-3x\)</td>
 <td><b>\(\operatorname{tr}A\)</b> (traccia)</td><td>somma degli elementi sulla diagonale</td></tr>
+<tr><td><b>matrice inversa</b> \(B^{-1}\)</td><td>la matrice che “annulla” \(B\): \(B\,B^{-1}=I\). Esiste solo se \(\det B\neq0\). Per una \(2\times2\): \(\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\)</td>
+<td><b>ortonormale</b></td><td>vettori perpendicolari a due a due e tutti lunghi 1</td></tr>
+<tr><td><b>iperpiano</b> di \(\mathbb R^4\)</td><td>l'insieme descritto da <b>una</b> equazione in \(x,y,z,w\) (come il piano in \(\mathbb R^3\))</td>
+<td><b>piano bisettore</b></td><td>il piano che divide a metà l'angolo fra due piani: i suoi punti sono alla stessa distanza da entrambi (sono due, perpendicolari)</td></tr>
+<tr><td><b>conica degenere</b></td><td>“conica” che si riduce a rette, a un punto o a niente (es. un'“ellisse” con \(a=c\) è solo il segmento fra i fuochi)</td>
+<td><b>simmetria obliqua</b></td><td>come lo specchio rispetto a una retta, ma i punti si spostano lungo una direzione <b>non</b> perpendicolare alla retta</td></tr>
 </table></div>
 
 <h3>Determinante di una matrice \(2\times2\) e \(3\times3\)</h3>
@@ -263,10 +269,10 @@ Area \(=\frac{\sqrt3}2|s|=2\sqrt3\Rightarrow s=\pm4\): \(B=(5,0,4)\) o \((-3,0,-
 <div class="box rip"><div class="tit">Altre domande sulle sfere tangenti a piani (stessa idea: distanza centro–piano = raggio)</div>
 <ul>
 <li><b>«luogo dei centri delle sfere tangenti ad \(\alpha\) e \(\beta\)»</b>: \(C=(x,y,z)\) qualsiasi; \(d(C,\alpha)=d(C,\beta)\) dà due equazioni (\(E_1=\pm E_2\)): sono i due
-<b>piani bisettori</b> dei diedri formati da \(\alpha\) e \(\beta\) (perpendicolari tra loro; si toglie la retta \(\alpha\cap\beta\), dove il raggio sarebbe 0).
+<b>piani bisettori</b> di \(\alpha\) e \(\beta\) (vedi glossario; si toglie la retta \(\alpha\cap\beta\), dove il raggio sarebbe 0). <span class="why">il centro deve stare alla stessa distanza dai due piani.</span>
 <i>Es. (10 luglio 2023)</i>: \(|x+y+z|=|x-y-z-1|\) (le normali hanno la stessa lunghezza \(\sqrt3\)) → \(2y+2z+1=0\) oppure \(2x-1=0\).</li>
 <li><b>«tangenti a tre piani \(\alpha,\beta,\gamma\) con il centro sul piano \(\pi\)» (quante sono?)</b>: imponi \(d_\alpha=d_\beta\) e \(d_\alpha=d_\gamma\), ciascuna con i due segni, più l'equazione di \(\pi\):
-4 sistemi, ognuno dà al più un centro. <i>Es. (16 giugno 2023)</i>: 3 sfere, centri \((0,0,-1)\), \((1,1,-1)\) con \(R=\frac{\sqrt3}3\) e \(\left(\frac12,\frac12,-\frac32\right)\) con \(R=\frac{\sqrt3}6\) (il quarto sistema è impossibile).</li>
+4 sistemi (segni \(++,+-,-+,--\)), ognuno dà al più un centro: le sfere sono tante quanti i sistemi che hanno soluzione. <i>Es. (16 giugno 2023)</i>: 3 sfere, centri \((0,0,-1)\), \((1,1,-1)\) con \(R=\frac{\sqrt3}3\) e \(\left(\frac12,\frac12,-\frac32\right)\) con \(R=\frac{\sqrt3}6\) (il quarto sistema è impossibile).</li>
 <li><b>«centro sulla retta \(r\)» / «\(r\) asse diametrale», raggio \(R\) dato, tangenti ad \(\alpha\)</b>: \(d(C_t,\alpha)=R\) → due valori di \(t\). Punti di tangenza come nella sezione seguente.
 <i>Es. (14 giugno 2024)</i>: \(C_t=(t,-t,1-2t)\), \(\frac{|2t+3|}{\sqrt3}=\sqrt3\Rightarrow t=0,-3\): centri \((0,0,1)\), \((-3,3,7)\); tangenza in \((1,1,2)\), \((-4,2,6)\).</li>
 <li><b>«tangente ad \(\alpha\) nel punto \(T\) e tangente a \(\beta\)» (è unica?)</b>: il centro sta sulla normale ad \(\alpha\) per \(T\): \(C=T+t\,\vec n_\alpha\), \(R=|t|\,|\vec n_\alpha|\); imponi \(d(C,\beta)=R\).
@@ -396,7 +402,7 @@ Quindi \(T(b_j)=2b_j\) e \(T(e_j)=2e_j\): <b>\(A_b=A=2I\)</b> (colonne \((2,0,0)
 
 <h3 class="q">«ti danno la matrice in un'altra base» (\(A_b^b\), \(A^b\), \(C^b\), \(A_b^\beta\)) e «matrice del cambiamento di base»</h3>
 <p>Metti i vettori di \(b\) in colonna: \(B=(b_1|b_2|b_3)\). \(B\) trasforma le <b>componenti in base \(b\)</b> nelle coordinate normali (\(\vec v=B\,\vec v_b\)); \(B^{-1}\) fa il contrario.
-Nella notazione del professore il <b>pedice</b> è la base in cui scrivi il vettore che entra, l'<b>apice</b> la base in cui leggi quello che esce.</p>
+<b>In pratica</b> quasi sempre basta la prima riga della tabella: \(A=B\,A_b^b\,B^{-1}\) (“traduci in base \(b\), applica \(T\), ritraduci”). Nella notazione del professore il <b>pedice</b> è la base in cui scrivi il vettore che entra, l'<b>apice</b> la base in cui leggi quello che esce.</p>
 <table class="tab"><tr><th>ti danno / ti chiedono</th><th>formula</th></tr>
 <tr><td>\(A_b^b\) (matrice in base \(b\)) → \(A\)</td><td>\(A=B\,A_b^b\,B^{-1}\) &nbsp;(e al contrario \(A_b^b=B^{-1}AB\))</td></tr>
 <tr><td>\(A^b\) («dalla base canonica alla base \(b\)») → \(A\)</td><td>\(A=B\,A^b\)</td></tr>
@@ -404,14 +410,14 @@ Nella notazione del professore il <b>pedice</b> è la base in cui scrivi il vett
 <tr><td>\(C_\beta^b\) (dalla base \(\beta\) alla base \(b\))</td><td>\(C_\beta^b=B^{-1}B_\beta\): colonna \(j\) = componenti di \(\beta_j\) in base \(b\)</td></tr>
 <tr><td>\(A_b^\beta\) (entra in base \(b\), esce in base \(\beta\))</td><td>colonna \(j\) = componenti di \(T(b_j)\) in base \(\beta\); poi \(A=B_\beta\,A_b^\beta\,B^{-1}\)</td></tr></table>
 <p><span class="why">per calcolare \(A\vec v\): \(B^{-1}\) scrive \(\vec v\) in base \(b\), \(A_b^b\) applica \(T\) (in base \(b\)), \(B\) riporta il risultato in coordinate normali.</span>
-<b>Inversa di \(B\)</b> (Gauss-Jordan): scrivi \((B\,|\,I)\) e fai Gauss finché a sinistra ottieni \(I\); a destra c'è \(B^{-1}\). <b>Controllo</b>: \(B\,B^{-1}=I\).</p>
+<b>Inversa di \(B\)</b> (Gauss-Jordan): scrivi accanto a \(B\) la matrice \(I\), cioè \((B\,|\,I)\), e fai le mosse di Gauss <b>su tutte e sei le colonne</b> finché a sinistra ottieni \(I\) (zeri sopra e sotto la diagonale, 1 sulla diagonale); a destra è comparsa \(B^{-1}\). <b>Controllo</b>: \(B\,B^{-1}=I\).</p>
 <p><b>Scorciatoia se \(A_b^b\) è diagonale</b> \(\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3)\): ogni \(b_j\) è autovettore di \(\lambda_j\). Allora \(\ker T=\operatorname{span}\{b_j\text{ con }\lambda_j=0\}\),
 \(\operatorname{Im}T=\operatorname{span}\{b_j\text{ con }\lambda_j\neq0\}\), \(T\) è diagonalizzabile con \(P=B\), \(D=A_b^b\).</p>
 <div class="box es"><div class="tit">Esempio svolto (14 febbraio 2025): \(b_1=(1,0,1),\ b_2=(1,1,0),\ b_3=(-1,1,1)\), \(A_b^b=\operatorname{diag}(0,2,3)\).</div>
 <p>\(\det B=3\neq0\) (base). \(B^{-1}=\frac13\begin{pmatrix}1&-1&2\\1&2&-1\\-1&1&1\end{pmatrix}\), \(A=B\,A_b^b\,B^{-1}=\frac13\begin{pmatrix}5&1&-5\\-1&7&1\\-3&3&3\end{pmatrix}\).
 <b>Controllo</b>: \(A\,b_2=\frac13(6,6,0)=2b_2\) ✓. \(\ker T=\operatorname{span}\{b_1\}\): \(x-z=0,\ y=0\). \(\operatorname{Im}T=\operatorname{span}\{b_2,b_3\}\): \(b_2\wedge b_3=(1,-1,2)\) → \(x-y+2z=0\).
 Diagonalizzabile: \(P=B\), \(D=\operatorname{diag}(0,2,3)\).</p>
-<p><b>Altri risultati per controllo</b>: 13 settembre 2024 (\(A_b^b\) data) \(A=\begin{pmatrix}3&1&0\\3&1&0\\4&1&0\end{pmatrix}\); 12 settembre 2025 (\(Tb_j=\beta_j\)): \(A_b^\beta=I\),
+<p><b>Altri risultati</b> (per controllare i tuoi conti se rifai questi appelli): 13 settembre 2024 (\(A_b^b\) data) \(A=\begin{pmatrix}3&1&0\\3&1&0\\4&1&0\end{pmatrix}\); 12 settembre 2025 (\(Tb_j=\beta_j\)): \(A_b^\beta=I\),
 \(C_\beta^b=\begin{pmatrix}2&1&1\\1&1&0\\-1&0&1\end{pmatrix}\), \(A=B_\beta B^{-1}=\begin{pmatrix}1&1&0\\0&1&0\\0&0&2\end{pmatrix}\), non diagonalizzabile (\(\lambda=1\) doppio, \(\operatorname{rg}(A-I)=2\));
 13 giugno 2025: \((C^b)^{-1}\) dà \(b_1=(-1,-1,-1),\ b_2=(-1,0,-1),\ b_3=(-1,0,-2)\).</p></div>
 
