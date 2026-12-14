@@ -322,7 +322,7 @@ Quindi \(T(b_j)=2b_j\) e \(T(e_j)=2e_j\): <b>\(A_b=A=2I\)</b> (colonne \((2,0,0)
 
 <h3 class="q">«descrivi \(\operatorname{Im}T\): dimensione ed equazioni cartesiane»</h3>
 <ol class="passi"><li>L'immagine è generata dalle <b>colonne</b> di \(A\); \(\dim\operatorname{Im}T=\operatorname{rg}A\).</li>
-<li>Se \(\dim=2\): scegli due colonne non proporzionali, fai il loro prodotto vettoriale \(\vec n\); l'equazione è \(n_1x+n_2y+n_3z=0\). Se \(\dim=3\): \(\operatorname{Im}T=\mathbb R^3\).</li></ol>
+<li>Se \(\dim=2\): scegli due colonne non proporzionali, fai il loro prodotto vettoriale \(\vec n\); l'equazione è \(n_1x+n_2y+n_3z=0\). Se \(\dim=3\): \(\operatorname{Im}T=\mathbb R^3\). Se \(\dim=1\): è la retta generata da una colonna non nulla.</li></ol>
 <p><b>Controllo</b>: \(\dim\ker T+\dim\operatorname{Im}T=3\) (teorema della dimensione); ogni colonna di \(A\) soddisfa l'equazione. <i>Es. (12 giugno)</i>: colonne \((0,0,2),(0,5,0),(0,1,-1)\):
 tutte con \(x=0\), due indipendenti → \(\operatorname{Im}T:\ x=0\), dimensione 2; \(1+2=3\) ✓.</p>
 
@@ -400,7 +400,7 @@ normale senza fare tutta la rotazione.</p>
 <tr><td>\(\neq0\)</td><td>\(>0\)</td><td><b>ellisse</b>: reale se \(\det B\cdot\operatorname{tr}A<0\), altrimenti senza punti reali (immaginaria). Circonferenza se \(a_{11}=a_{22}\) e \(a_{12}=0\)</td></tr>
 <tr><td>\(\neq0\)</td><td>\(<0\)</td><td><b>iperbole</b> (<b>equilatera</b>, cioè con asintoti perpendicolari, se \(\operatorname{tr}A=0\))</td></tr>
 <tr><td>\(\neq0\)</td><td>\(=0\)</td><td><b>parabola</b></td></tr>
-<tr><td>\(=0\)</td><td></td><td><b>degenere</b>: due rette (si fattorizza l'equazione)</td></tr></table>
+<tr><td>\(=0\)</td><td></td><td><b>degenere</b>: coppia di rette (anche coincidenti o immaginarie; si fattorizza l'equazione)</td></tr></table>
 <p><span class="why">\(\det B=0\) vuol dire che il polinomio si spezza nel prodotto di due rette; il segno di \(\det A\) è il prodotto dei due autovalori, che dice se nella forma normale i quadrati
 hanno lo stesso segno (ellisse), segni opposti (iperbole) o se ne manca uno (parabola).</span></p>
 
@@ -411,6 +411,7 @@ hanno lo stesso segno (ellisse), segni opposti (iperbole) o se ne manca uno (par
 <li><b>Autovalori</b> \(\lambda_1,\lambda_2\) di \(A\): \(\lambda^2-(\operatorname{tr}A)\lambda+\det A=0\).</li>
 <li><b>Forma normale</b>: \(\lambda_1X^2+\lambda_2Y^2=\rho\) con \(\rho=-\dfrac{\det B}{\det A}\). Dividi tutto per \(\rho\): \(\dfrac{X^2}{\rho/\lambda_1}+\dfrac{Y^2}{\rho/\lambda_2}=1\).
 <span class="why">nel riferimento nuovo la matrice completa è \(\operatorname{diag}(\lambda_1,\lambda_2,-\rho)\), il cui determinante è \(-\rho\lambda_1\lambda_2=-\rho\det A\); e deve essere uguale a \(\det B\), che è invariante.</span>
+<br>Per l'<b>ellisse</b> metti davanti a \(X^2\) l'autovalore <b>più piccolo</b> (in valore assoluto): così sotto \(X^2\) c'è il denominatore più grande e l'asse \(X\) è quello maggiore (focale).
 <br>Per l'<b>iperbole</b> un denominatore viene positivo e uno negativo. Metti davanti a \(X^2\) l'autovalore <b>che ha lo stesso segno di \(\rho\)</b>: così sotto \(X^2\)
 viene il denominatore positivo e l'equazione è \(\frac{X^2}{a^2}-\frac{Y^2}{b^2}=1\).</li>
 <li><b>Semiassi</b>: \(a^2\) e \(b^2\) sono i denominatori (positivi). <b>Distanza focale</b>: ellisse \(c^2=a^2-b^2\) (con \(a\) il maggiore); iperbole \(c^2=a^2+b^2\).</li>
@@ -453,7 +454,7 @@ fuochi \((1,1)\) e \(\left(\frac43,\frac43\right)\). <b>Controllo</b>: \(\left(\
 <li><b>Forma normale</b>: \(\lambda=\operatorname{tr}A\) (l'autovalore non nullo), \(\rho^2=-\frac{4\det B}{\lambda}\), \(Y=aX^2\) con \(a=\frac\lambda\rho\).
 <span class="why">la forma \(\lambda X^2-\rho Y=0\) ha determinante completo \(-\frac{\lambda\rho^2}4\), che deve essere uguale a \(\det B\).</span></li>
 <li><b>Fuoco</b>: sta sull'asse, a distanza \(\frac1{4a}\) dal vertice. Ci sono due punti dell'asse a quella distanza (uno per parte): sostituiscili tutti e due nel
-polinomio \(f\) della conica. Se \(\lambda>0\), il fuoco è quello che dà un numero <b>negativo</b> (è “dentro” la parabola).</li>
+polinomio \(f\) della conica. Se \(\lambda>0\), il fuoco è quello che dà un numero <b>negativo</b> (è “dentro” la parabola). Se \(\lambda<0\), prima cambia segno a tutta l'equazione.</li>
 <li><b>Direttrice</b>: è perpendicolare all'asse e passa per il punto \(H\) simmetrico del fuoco rispetto al vertice (\(H=2V-F\)).</li>
 </ol>
 <div class="box es"><div class="tit">Esempio svolto: parabola \(x^2-2xy+y^2-2x-1=0\) (dalle lezioni).</div>
@@ -490,7 +491,7 @@ Gli asintoti sono inclinati di \(0^\circ\) e \(60^\circ\): le bisettrici di \(30
 dell'asse <b>non focale</b>, per \(Y\) quella dell'asse <b>focale</b> (nell'ellisse d'esempio: \(X\) da \(x+y-\frac73=0\), \(Y\) da \(y=x\)). Per la parabola: \(X\) dall'asse,
 \(Y\) dalla tangente nel vertice, con il segno scelto in modo che nel fuoco \(Y\) venga positivo.</li>
 <li><b>Verifica che sia una rotazione</b>, guardando solo i numeri davanti a \(x\) e \(y\): ogni riga ha somma dei quadrati \(1\); le due righe sono perpendicolari; il determinante è \(+1\).
-Se viene \(-1\), cambia segno a tutta una delle due righe. (I numeri da soli spostano soltanto e non contano.)</li>
+Se viene \(-1\), cambia segno a tutta una delle due righe (nella parabola cambia quella di \(X\): il segno di \(Y\) è già deciso dal fuoco). (I numeri da soli spostano soltanto e non contano.)</li>
 <li><b>Ricava \(x\) e \(y\)</b>: moltiplica le due equazioni per \(\sqrt{a^2+b^2}\), poi sommale e sottraile.</li>
 <li><b>Sostituisci</b> \(x\) e \(y\) nell'equazione della conica e semplifica: deve venire la forma normale trovata con gli invarianti (è il controllo).</li>
 </ol>
