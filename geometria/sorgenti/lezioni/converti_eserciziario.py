@@ -11,6 +11,7 @@ def fix_math(t,light=False):
     # matrici/determinanti in linea -> formula a sé
     def rep(m):
         b=m.group(1)
+        if m.start()>0 and t[m.start()-1]=='(' : return m.group(0)
         if (re.search(r'\\begin\{(pmatrix|vmatrix|array)\}',b) and len(b)>45) or len(b)>80 or ('\\frac' in b and len(b)>55) or ('\\boxed' in b and len(b)>30):
             if light and not re.search(r'\\begin\{(pmatrix|vmatrix|array)\}',b): return m.group(0)
             return '\\['+b+'\\]'
@@ -93,8 +94,8 @@ for sec in re.split(r'(?=<h2>)',src)[1:]:
         num,data,tipo=[x.strip() for x in tit.split('·',2)]
         testo=re.sub(r'^<p>|</p>$','',testo.strip())
         intro,body=conv_svol(frag[num])
-        html.append(f'''<div class="esblocco"><p class="eshead">Esercizio {num} <span>· prova del {data} · {tipo}</span></p>
-<div class="esercizio"><span class="num">{num})</span><div class="testo"><p>{testo}</p></div></div>
+        html.append(f'''<div class="esblocco"><div class="esbox"><p class="eshead">✏️ Esercizio {num} <span>· prova del {data} · {tipo}</span></p>
+<div class="esercizio"><span class="num">{num})</span><div class="testo"><p>{testo}</p></div></div></div>
 <p class="svolg-head"><b class="label">SVOLGIMENTO</b></p>
 {intro}
 <div class="svolg2">
@@ -104,4 +105,11 @@ for sec in re.split(r'(?=<h2>)',src)[1:]:
 out='\n'.join(html)
 out=re.sub(r'\\\]\s*([.,;:])[ \t]*', lambda m: m.group(1)+'\\] ', out)
 out=re.sub(r'<p class="punto">\s*</p>','',out)
+def tail(m):
+    txt=m.group(1).strip()
+    if not txt: return m.group(0)
+    txt=txt.replace('✓','}\\checkmark\\text{')
+    return '\\quad\\text{'+txt+'}\\]</p>'
+out=re.sub(r'\\\]\s*([^<\\]{1,25})</p>', tail, out)
+out=out.replace('\\text{}','')
 open(base+'ripe/eserciziario_riepilogo.html','w').write(out)

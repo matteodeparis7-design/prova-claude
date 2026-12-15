@@ -95,3 +95,9 @@ table.riass th { background: #eef3fb; }
 .perche { font-style: italic; }
 .perche::before { content: "Perché: "; font-weight: 700; font-style: normal; }
 table.riass { margin: 0.5em 0 0.5em 0; }
+
+.esbox { background: #fdf6ea; border-left: 4px solid #c97d10; border-radius: 3px; padding: 0.35em 0.8em 0.45em; margin: 1.5em 0 0.5em; break-inside: avoid; break-after: avoid; }
+.esbox .eshead { border-top: none; margin: 0 0 0.1em; padding-top: 0; color: #c97d10; }
+.esbox .esercizio { margin: 0.3em 0 0.1em; }
+.esbox .esercizio > .num { padding-left: 0.2em; }
+.esblocco:first-of-type .esbox { margin-top: 0.6em; }
