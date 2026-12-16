@@ -4,25 +4,26 @@
 
 | Gusto | EAN | Valori nutrizionali | Superati | Non superati |
 |---|---|---|---|---|
-| Margherita | 8052675470048 | stampati | 70 | 0 |
-| Diavola | 8052675470062 | stampati | 70 | 0 |
-| Ortolana | 8052675470055 | stampati | 70 | 0 |
-| Broccoletti e salsiccia | 8052675470079 | da compilare | 67 | 0 |
-| Patate e salsiccia | 8052675470086 | da compilare | 67 | 0 |
+| Margherita | 8052675470048 | stampati | 71 | 0 |
+| Diavola | 8052675470062 | stampati | 71 | 0 |
+| Ortolana | 8052675470055 | stampati | 71 | 0 |
+| Broccoletti e salsiccia | 8052675470079 | stampati | 71 | 0 |
+| Patate e salsiccia | 8052675470086 | stampati | 71 | 0 |
 
 ## Controlli generali
 - ✅ Ordine dei gusti: Margherita, Diavola, Ortolana (come il documento nutrizionale), poi le due nuove Broccoletti e salsiccia, Patate e salsiccia
 - ✅ Cinque codici a barre tutti diversi: 8052675470048, 8052675470062, 8052675470055, 8052675470079, 8052675470086
-- ✅ Documento nutrizionale del produttore letto: 3 pizze (Margherita, Mozzarella e salumi = Diavola, Ortolana)
+- ✅ Documenti nutrizionali del produttore letti: Margherita, Mozzarella e salumi (= Diavola), Ortolana, Patate e salsiccia e boscaiola (= le due nuove pizze)
 - ✅ Partita IVA 13331521008 formalmente valida
 
 ## Margherita
-<details><summary>Controlli superati (70)</summary>
+<details><summary>Controlli superati (71)</summary>
 
 - ✅ Ingredienti identici al messaggio del produttore (stesso testo, stesso ordine, stesse percentuali)
 - ✅ Tracce identiche al messaggio del produttore
 - ✅ Allergeni in grassetto: grano, latte, soia, glutine (e nelle tracce frutta a guscio, sesamo) – art. 21 Reg. UE 1169/2011
 - ✅ Percentuali degli ingredienti caratterizzanti (QUID, art. 22) riportate: 2
+- ✅ Valori nutrizionali identici al documento del produttore ("PIZZA MARGHERITA")
 - ✅ Preparazione uguale al messaggio del produttore (versione corretta: 8–10 minuti)
 - ✅ [stampante] ingredienti e tracce stampati per intero
 - ✅ [stampante] preparazione stampata
@@ -92,12 +93,13 @@
 </details>
 
 ## Diavola
-<details><summary>Controlli superati (70)</summary>
+<details><summary>Controlli superati (71)</summary>
 
 - ✅ Ingredienti identici al messaggio del produttore (stesso testo, stesso ordine, stesse percentuali)
 - ✅ Tracce identiche al messaggio del produttore
 - ✅ Allergeni in grassetto: grano, latte, soia, glutine (e nelle tracce frutta a guscio, sesamo) – art. 21 Reg. UE 1169/2011
 - ✅ Percentuali degli ingredienti caratterizzanti (QUID, art. 22) riportate: 3
+- ✅ Valori nutrizionali identici al documento del produttore ("PIZZA MOZZARELLA E SALUMI / INSACCATI")
 - ✅ Preparazione uguale al messaggio del produttore (versione corretta: 8–10 minuti)
 - ✅ [stampante] ingredienti e tracce stampati per intero
 - ✅ [stampante] preparazione stampata
@@ -167,12 +169,13 @@
 </details>
 
 ## Ortolana
-<details><summary>Controlli superati (70)</summary>
+<details><summary>Controlli superati (71)</summary>
 
 - ✅ Ingredienti identici al messaggio del produttore (stesso testo, stesso ordine, stesse percentuali)
 - ✅ Tracce identiche al messaggio del produttore
 - ✅ Allergeni in grassetto: grano, latte, soia, glutine (e nelle tracce frutta a guscio, sesamo) – art. 21 Reg. UE 1169/2011
 - ✅ Percentuali degli ingredienti caratterizzanti (QUID, art. 22) riportate: 4
+- ✅ Valori nutrizionali identici al documento del produttore ("PIZZA ORTOLANA")
 - ✅ Preparazione uguale al messaggio del produttore (versione corretta: 8–10 minuti)
 - ✅ [stampante] ingredienti e tracce stampati per intero
 - ✅ [stampante] preparazione stampata
@@ -242,20 +245,21 @@
 </details>
 
 ## Broccoletti e salsiccia
-- ℹ️ Valori nutrizionali non ancora forniti dal produttore: sono campi compilabili nel PDF.
-<details><summary>Controlli superati (67)</summary>
+<details><summary>Controlli superati (71)</summary>
 
 - ✅ Ingredienti identici al messaggio del produttore (stesso testo, stesso ordine, stesse percentuali)
 - ✅ Tracce identiche al messaggio del produttore
 - ✅ Allergeni in grassetto: grano, latte, soia, glutine (e nelle tracce frutta a guscio, sesamo) – art. 21 Reg. UE 1169/2011
 - ✅ Percentuali degli ingredienti caratterizzanti (QUID, art. 22) riportate: 3
+- ✅ Valori nutrizionali identici al documento del produttore ("PIZZA PATATE E SALSICCIA E BOSCAIOLA")
 - ✅ Preparazione uguale al messaggio del produttore (versione corretta: 8–10 minuti)
 - ✅ [stampante] ingredienti e tracce stampati per intero
 - ✅ [stampante] preparazione stampata
 - ✅ [stampante] denominazione "Pizza romana Broccoletti e salsiccia surgelata" su fronte e retro
 - ✅ [stampante] nessun dato di altri gusti
 - ✅ [stampante] codice a barre letto dalle barre: 8052675470079
-- ✅ [stampante] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata + 8 valori nutrizionali
+- ✅ [stampante] valori nutrizionali stampati (1058 kJ / 252 kcal)
+- ✅ [stampante] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata
 - ✅ [stampante] formato 150 × 100 mm su entrambe le pagine
 - ✅ [stampante] caratteri incorporati
 - ✅ [stampante] fronte: sigillo surgelato
@@ -276,7 +280,8 @@
 - ✅ [colori] denominazione "Pizza romana Broccoletti e salsiccia surgelata" su fronte e retro
 - ✅ [colori] nessun dato di altri gusti
 - ✅ [colori] codice a barre letto dalle barre: 8052675470079
-- ✅ [colori] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata + 8 valori nutrizionali
+- ✅ [colori] valori nutrizionali stampati (1058 kJ / 252 kcal)
+- ✅ [colori] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata
 - ✅ [colori] formato 150 × 100 mm su entrambe le pagine
 - ✅ [colori] caratteri incorporati
 - ✅ [colori] fronte: sigillo surgelato
@@ -296,7 +301,8 @@
 - ✅ [tipografia] denominazione "Pizza romana Broccoletti e salsiccia surgelata" su fronte e retro
 - ✅ [tipografia] nessun dato di altri gusti
 - ✅ [tipografia] codice a barre letto dalle barre: 8052675470079
-- ✅ [tipografia] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata + 8 valori nutrizionali
+- ✅ [tipografia] valori nutrizionali stampati (1058 kJ / 252 kcal)
+- ✅ [tipografia] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata
 - ✅ [tipografia] formato 156 × 106 mm (taglio 150 × 100 + 3 mm) su entrambe le pagine
 - ✅ [tipografia] caratteri incorporati
 - ✅ [tipografia] fronte: sigillo surgelato
@@ -315,20 +321,21 @@
 </details>
 
 ## Patate e salsiccia
-- ℹ️ Valori nutrizionali non ancora forniti dal produttore: sono campi compilabili nel PDF.
-<details><summary>Controlli superati (67)</summary>
+<details><summary>Controlli superati (71)</summary>
 
 - ✅ Ingredienti identici al messaggio del produttore (stesso testo, stesso ordine, stesse percentuali)
 - ✅ Tracce identiche al messaggio del produttore
 - ✅ Allergeni in grassetto: grano, latte, soia, glutine (e nelle tracce frutta a guscio, sesamo) – art. 21 Reg. UE 1169/2011
 - ✅ Percentuali degli ingredienti caratterizzanti (QUID, art. 22) riportate: 3
+- ✅ Valori nutrizionali identici al documento del produttore ("PIZZA PATATE E SALSICCIA E BOSCAIOLA")
 - ✅ Preparazione uguale al messaggio del produttore (versione corretta: 8–10 minuti)
 - ✅ [stampante] ingredienti e tracce stampati per intero
 - ✅ [stampante] preparazione stampata
 - ✅ [stampante] denominazione "Pizza romana Patate e salsiccia surgelata" su fronte e retro
 - ✅ [stampante] nessun dato di altri gusti
 - ✅ [stampante] codice a barre letto dalle barre: 8052675470086
-- ✅ [stampante] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata + 8 valori nutrizionali
+- ✅ [stampante] valori nutrizionali stampati (1058 kJ / 252 kcal)
+- ✅ [stampante] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata
 - ✅ [stampante] formato 150 × 100 mm su entrambe le pagine
 - ✅ [stampante] caratteri incorporati
 - ✅ [stampante] fronte: sigillo surgelato
@@ -349,7 +356,8 @@
 - ✅ [colori] denominazione "Pizza romana Patate e salsiccia surgelata" su fronte e retro
 - ✅ [colori] nessun dato di altri gusti
 - ✅ [colori] codice a barre letto dalle barre: 8052675470086
-- ✅ [colori] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata + 8 valori nutrizionali
+- ✅ [colori] valori nutrizionali stampati (1058 kJ / 252 kcal)
+- ✅ [colori] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata
 - ✅ [colori] formato 150 × 100 mm su entrambe le pagine
 - ✅ [colori] caratteri incorporati
 - ✅ [colori] fronte: sigillo surgelato
@@ -369,7 +377,8 @@
 - ✅ [tipografia] denominazione "Pizza romana Patate e salsiccia surgelata" su fronte e retro
 - ✅ [tipografia] nessun dato di altri gusti
 - ✅ [tipografia] codice a barre letto dalle barre: 8052675470086
-- ✅ [tipografia] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata + 8 valori nutrizionali
+- ✅ [tipografia] valori nutrizionali stampati (1058 kJ / 252 kcal)
+- ✅ [tipografia] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata
 - ✅ [tipografia] formato 156 × 106 mm (taglio 150 × 100 + 3 mm) su entrambe le pagine
 - ✅ [tipografia] caratteri incorporati
 - ✅ [tipografia] fronte: sigillo surgelato

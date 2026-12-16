@@ -29,6 +29,11 @@ sh('pdftotext', ['-layout', FONTE, '-']).split(/[\n\f](?=PIZZA )/).forEach(b => 
   const e = b.match(/Energia\s+([\d.,]+)\s*kJ\s*\/\s*([\d.,]+)\s*kcal/);
   fonte[t[0].trim()] = { energia_kj: e[1], energia_kcal: e[2], grassi: g('Grassi'), saturi: g('saturi'), carboidrati: g('Carboidrati'), zuccheri: g('zuccheri'), fibre: g('Fibre'), proteine: g('Proteine'), sale: g('Sale') };
 });
+// valori delle due nuove pizze (trascrizione del documento del produttore)
+{ const b = fs.readFileSync(path.join(__dirname, 'dati/valori_nuove_pizze.txt'), 'utf8').replace(/^#.*\n/gm, '');
+  const t = b.match(/^PIZZA [^\n]+/); const g = s => (b.match(new RegExp(s + '\\s+([\\d.,]+)\\s*g')) || [])[1];
+  const e = b.match(/Energia\s+([\d.,]+)\s*kJ\s*\/\s*([\d.,]+)\s*kcal/);
+  fonte[t[0].trim()] = { energia_kj: e[1], energia_kcal: e[2], grassi: g('Grassi'), saturi: g('saturi'), carboidrati: g('Carboidrati'), zuccheri: g('zuccheri'), fibre: g('Fibre'), proteine: g('Proteine'), sale: g('Sale') }; }
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage();
   await p.goto(SRC); await p.waitForFunction(() => window.PRONTO);
@@ -41,7 +46,7 @@ sh('pdftotext', ['-layout', FONTE, '-']).split(/[\n\f](?=PIZZA )/).forEach(b => 
   ck(comuni, JSON.stringify(Object.keys(GUSTI)) === JSON.stringify(ordineAtteso), 'Ordine dei gusti: Margherita, Diavola, Ortolana (come il documento nutrizionale), poi le due nuove Broccoletti e salsiccia, Patate e salsiccia');
   const eans = Object.values(GUSTI).map(g => g.ean);
   ck(comuni, new Set(eans).size === 5, 'Cinque codici a barre tutti diversi: ' + eans.join(', '));
-  ck(comuni, Object.keys(fonte).join('|') === 'PIZZA MARGHERITA|PIZZA MOZZARELLA E SALUMI / INSACCATI|PIZZA ORTOLANA', 'Documento nutrizionale del produttore letto: 3 pizze (Margherita, Mozzarella e salumi = Diavola, Ortolana)');
+  ck(comuni, Object.keys(fonte).join('|') === 'PIZZA MARGHERITA|PIZZA MOZZARELLA E SALUMI / INSACCATI|PIZZA ORTOLANA|PIZZA PATATE E SALSICCIA E BOSCAIOLA', 'Documenti nutrizionali del produttore letti: Margherita, Mozzarella e salumi (= Diavola), Ortolana, Patate e salsiccia e boscaiola (= le due nuove pizze)');
   let s = 0; const pv = COMUNI.produttore.piva; for (let i = 0; i < 10; i++) { let d = +pv[i]; if (i % 2) { d *= 2; if (d > 9) d -= 9; } s += d; }
   ck(comuni, (10 - s % 10) % 10 === +pv[10], `Partita IVA ${pv} formalmente valida`);
   // preparazione: confronto con il messaggio del produttore (uniche modifiche: "8 /10" -> "8–10", minuscola dopo i due punti)
@@ -60,6 +65,10 @@ sh('pdftotext', ['-layout', FONTE, '-']).split(/[\n\f](?=PIZZA )/).forEach(b => 
     c(!scoperti.length, scoperti.length ? 'Allergeni non in grassetto: ' + scoperti : 'Allergeni in grassetto: grano, latte, soia, glutine (e nelle tracce frutta a guscio, sesamo) – art. 21 Reg. UE 1169/2011');
     const quid = (ingProd.match(/\d+%/g) || []).length;
     c(quid === (G.ingredienti.match(/\d+%/g) || []).length, `Percentuali degli ingredienti caratterizzanti (QUID, art. 22) riportate: ${quid}`);
+    if (G.fonte_nutrizione) {
+      const F = fonte[G.fonte_nutrizione];
+      c(F && Object.keys(G.nutrizione).every(kk => v2n(G.nutrizione[kk]) === v2n(F[kk])), `Valori nutrizionali identici al documento del produttore ("${G.fonte_nutrizione}")`);
+    } else ko.push('Valori nutrizionali mancanti');
     c(N(COMUNI.preparazione) === prepProd, 'Preparazione uguale al messaggio del produttore (versione corretta: 8–10 minuti)');
     for (const [v, f] of files) {
       const t1 = sh('pdftotext', ['-raw', '-f', '1', '-l', '1', f, '-']), t2 = sh('pdftotext', ['-raw', '-f', '2', '-l', '2', f, '-']);

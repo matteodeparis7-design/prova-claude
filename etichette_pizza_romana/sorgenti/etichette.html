@@ -149,7 +149,7 @@ table.nutri td.vuoto-n{color:transparent}
 <!-- ===================== DATI DEI PRODOTTI ===================== -->
 <!--
   COMUNI = dati uguali per tutti i gusti.  GUSTI = dati di ogni pizza, nell'ordine indicato dal produttore.
-  Fonti: valori nutrizionali "valori-nutrizionali-pizze.pdf"; codici a barre: cartelle "BARCODE <GUSTO>" del produttore;
+  Fonti: valori nutrizionali "valori-nutrizionali-pizze.pdf" e, per le due nuove pizze, dati/valori_nuove_pizze.txt; codici a barre: cartelle "BARCODE <GUSTO>" del produttore;
   ingredienti e preparazione: messaggi del produttore (copia letterale in dati/ingredienti_produttore.txt).
   Allergeni tra **asterischi doppi** = grassetto (Reg. UE 1169/2011 art. 21).
   Valori nutrizionali scritti come forniti: l'etichetta applica gli arrotondamenti UE. Valore vuoto = campo compilabile nel PDF.
@@ -180,13 +180,13 @@ const GUSTI = {
     ingredienti: 'Farina di **grano** tenero tipo "0", mozzarella 24% (**latte**, sale, caglio, fermenti lattici), acqua, zucchine 8%, melanzane 8%, peperoni 6%, semola rimacinata di **grano** duro, farina di **soia**, pasta acida (**glutine**), farina di riso, olio extra vergine di oliva, olio di semi di girasole, sale, lievito naturale, aromi.'
   },
   broccoletti: {
-    nome: 'Broccoletti e salsiccia', fonte_nutrizione: '', ean: '8052675470079',   // valori nutrizionali non ancora forniti: campi compilabili
-    nutrizione: { energia_kj: '', energia_kcal: '', grassi: '', saturi: '', carboidrati: '', zuccheri: '', fibre: '', proteine: '', sale: '' },
+    nome: 'Broccoletti e salsiccia', fonte_nutrizione: 'PIZZA PATATE E SALSICCIA E BOSCAIOLA', ean: '8052675470079',   // il produttore: valori validi per tutte e due le nuove pizze
+    nutrizione: { energia_kj: '1.058', energia_kcal: '252', grassi: '10,35', saturi: '3,9', carboidrati: '28,5', zuccheri: '1,7', fibre: '1,53', proteine: '10,53', sale: '1,33' },
     ingredienti: 'Farina di **grano** tenero tipo "0", mozzarella 22% (**latte**, sale, caglio, fermenti lattici), acqua, broccoletti 14%, salsiccia di suino 12% [carne di suino, sale, pepe, aglio, destrosio, antiossidante: acido ascorbico], semola rimacinata di **grano** duro, farina di **soia**, pasta acida (**glutine**), farina di riso, olio extra vergine di oliva, olio di semi di girasole, sale, lievito naturale, aromi.'
   },
   patate: {
-    nome: 'Patate e salsiccia', fonte_nutrizione: '', ean: '8052675470086',          // valori nutrizionali non ancora forniti: campi compilabili
-    nutrizione: { energia_kj: '', energia_kcal: '', grassi: '', saturi: '', carboidrati: '', zuccheri: '', fibre: '', proteine: '', sale: '' },
+    nome: 'Patate e salsiccia', fonte_nutrizione: 'PIZZA PATATE E SALSICCIA E BOSCAIOLA', ean: '8052675470086',
+    nutrizione: { energia_kj: '1.058', energia_kcal: '252', grassi: '10,35', saturi: '3,9', carboidrati: '28,5', zuccheri: '1,7', fibre: '1,53', proteine: '10,53', sale: '1,33' },
     ingredienti: 'Farina di **grano** tenero tipo "0", mozzarella 21% (**latte**, sale, caglio, fermenti lattici), acqua, patate 19%, salsiccia di suino 12% [carne di suino, sale, pepe, aglio, destrosio, antiossidante: acido ascorbico], semola rimacinata di **grano** duro, farina di **soia**, pasta acida (**glutine**), farina di riso, olio extra vergine di oliva, olio di semi di girasole, sale, rosmarino, lievito naturale, aromi.'
   }
 };

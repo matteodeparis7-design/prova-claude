@@ -1,0 +1,12 @@
+# Trascrizione letterale del documento del produttore (dati/valori_patate_salsiccia_boscaiola.jpg),
+# "Pizza patate e salsiccia e boscaiola - Media di 4 prodotti - per 100 g".
+# Il produttore ha confermato che i valori valgono per tutte e due le nuove pizze (Broccoletti e salsiccia, Patate e salsiccia).
+PIZZA PATATE E SALSICCIA E BOSCAIOLA
+Energia 1.058 kJ / 252 kcal
+Grassi 10,35 g
+saturi 3,9 g
+Carboidrati 28,5 g
+zuccheri 1,7 g
+Fibre 1,53 g
+Proteine 10,53 g
+Sale 1,33 g
