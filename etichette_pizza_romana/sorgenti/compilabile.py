@@ -15,8 +15,8 @@ mb = retro.mediabox; x0, ytop = float(mb.left) + bleed*MM, float(mb.top) - bleed
 font = lambda base: DictionaryObject({NameObject('/Type'): NameObject('/Font'), NameObject('/Subtype'): NameObject('/Type1'),
                                        NameObject('/BaseFont'): NameObject(base), NameObject('/Encoding'): NameObject('/WinAnsiEncoding')})
 helv, hebo = w._add_object(font('/Helvetica')), w._add_object(font('/Helvetica-Bold'))
-DONOTSCROLL, DONOTSPELL, COMBO, EDIT = 1 << 23, 1 << 22, 1 << 17, 1 << 18
-ESEMPI = {'Peso netto (g)': '350', 'Da consumarsi entro': '31/12/2027', 'Lotto': 'L24335', 'Codice materiale busta': 'PP 5'}
+DONOTSCROLL, DONOTSPELL, COMBO, EDIT, MULTILINE = 1 << 23, 1 << 22, 1 << 17, 1 << 18, 1 << 12
+ESEMPI = {'Raccolta differenziata': 'BUSTA - Plastica PP 5. Raccolta: PLASTICA. Verifica le disposizioni del tuo Comune.', 'Peso netto (g)': '350', 'Da consumarsi entro': '31/12/2027', 'Lotto': 'L24335'}
 
 annots = retro.get('/Annots') or ArrayObject()
 campi_pdf = ArrayObject()
@@ -42,7 +42,7 @@ for c in campi:
         a[NameObject('/Opt')] = ArrayObject([TextStringObject(o) for o in c['opzioni']])
     else:
         a[NameObject('/FT')] = NameObject('/Tx')
-        a[NameObject('/Ff')] = NumberObject(DONOTSCROLL | DONOTSPELL)
+        a[NameObject('/Ff')] = NumberObject(DONOTSCROLL | DONOTSPELL | (MULTILINE if c['tipo'] == 'multi' else 0))
         if c['tipo'] == 'peso': a[NameObject('/MaxLen')] = NumberObject(5)
     if PROVA:
         v = ESEMPI.get(c['nome'], '1036 kJ / 248 kcal' if 'Energia' in c['nome'] else '8,0 g')

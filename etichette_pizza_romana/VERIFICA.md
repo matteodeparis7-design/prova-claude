@@ -4,11 +4,11 @@
 
 | Gusto | EAN | Valori nutrizionali | Superati | Non superati |
 |---|---|---|---|---|
-| Margherita | 8052675470048 | stampati | 76 | 0 |
-| Diavola | 8052675470062 | stampati | 76 | 0 |
-| Ortolana | 8052675470055 | stampati | 76 | 0 |
-| Broccoletti e salsiccia | 8052675470079 | da compilare | 73 | 0 |
-| Patate e salsiccia | 8052675470086 | da compilare | 73 | 0 |
+| Margherita | 8052675470048 | stampati | 70 | 0 |
+| Diavola | 8052675470062 | stampati | 70 | 0 |
+| Ortolana | 8052675470055 | stampati | 70 | 0 |
+| Broccoletti e salsiccia | 8052675470079 | da compilare | 67 | 0 |
+| Patate e salsiccia | 8052675470086 | da compilare | 67 | 0 |
 
 ## Controlli generali
 - ✅ Ordine dei gusti: Margherita, Diavola, Ortolana (come il documento nutrizionale), poi le due nuove Broccoletti e salsiccia, Patate e salsiccia
@@ -17,7 +17,7 @@
 - ✅ Partita IVA 13331521008 formalmente valida
 
 ## Margherita
-<details><summary>Controlli superati (76)</summary>
+<details><summary>Controlli superati (70)</summary>
 
 - ✅ Ingredienti identici al messaggio del produttore (stesso testo, stesso ordine, stesse percentuali)
 - ✅ Tracce identiche al messaggio del produttore
@@ -30,7 +30,7 @@
 - ✅ [stampante] nessun dato di altri gusti
 - ✅ [stampante] codice a barre letto dalle barre: 8052675470048
 - ✅ [stampante] valori nutrizionali stampati (1036 kJ / 248 kcal)
-- ✅ [stampante] campi compilabili vuoti: peso, scadenza, lotto, codice busta
+- ✅ [stampante] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata
 - ✅ [stampante] formato 150 × 100 mm su entrambe le pagine
 - ✅ [stampante] caratteri incorporati
 - ✅ [stampante] fronte: sigillo surgelato
@@ -43,8 +43,6 @@
 - ✅ [stampante] retro: operatore
 - ✅ [stampante] retro: indirizzo
 - ✅ [stampante] retro: origine
-- ✅ [stampante] retro: materiale imballaggio
-- ✅ [stampante] retro: raccolta
 - ✅ [stampante] retro: conservazione
 - ✅ [stampante] nessun residuo (Caffè 6x6, vecchio indirizzo, "base/impasto", codice di prova)
 - ✅ [termica] solo bianco e nero (pixel colorati: 0%)
@@ -54,7 +52,7 @@
 - ✅ [colori] nessun dato di altri gusti
 - ✅ [colori] codice a barre letto dalle barre: 8052675470048
 - ✅ [colori] valori nutrizionali stampati (1036 kJ / 248 kcal)
-- ✅ [colori] campi compilabili vuoti: peso, scadenza, lotto, codice busta
+- ✅ [colori] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata
 - ✅ [colori] formato 150 × 100 mm su entrambe le pagine
 - ✅ [colori] caratteri incorporati
 - ✅ [colori] fronte: sigillo surgelato
@@ -67,8 +65,6 @@
 - ✅ [colori] retro: operatore
 - ✅ [colori] retro: indirizzo
 - ✅ [colori] retro: origine
-- ✅ [colori] retro: materiale imballaggio
-- ✅ [colori] retro: raccolta
 - ✅ [colori] retro: conservazione
 - ✅ [colori] nessun residuo (Caffè 6x6, vecchio indirizzo, "base/impasto", codice di prova)
 - ✅ [tipografia] ingredienti e tracce stampati per intero
@@ -77,7 +73,7 @@
 - ✅ [tipografia] nessun dato di altri gusti
 - ✅ [tipografia] codice a barre letto dalle barre: 8052675470048
 - ✅ [tipografia] valori nutrizionali stampati (1036 kJ / 248 kcal)
-- ✅ [tipografia] campi compilabili vuoti: peso, scadenza, lotto, codice busta
+- ✅ [tipografia] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata
 - ✅ [tipografia] formato 156 × 106 mm (taglio 150 × 100 + 3 mm) su entrambe le pagine
 - ✅ [tipografia] caratteri incorporati
 - ✅ [tipografia] fronte: sigillo surgelato
@@ -90,15 +86,13 @@
 - ✅ [tipografia] retro: operatore
 - ✅ [tipografia] retro: indirizzo
 - ✅ [tipografia] retro: origine
-- ✅ [tipografia] retro: materiale imballaggio
-- ✅ [tipografia] retro: raccolta
 - ✅ [tipografia] retro: conservazione
 - ✅ [tipografia] nessun residuo (Caffè 6x6, vecchio indirizzo, "base/impasto", codice di prova)
-- ✅ Altezza minima della x sul retro: 1.23 mm (≥ 1,2 mm)
+- ✅ Altezza minima della x sul retro: 1.26 mm (≥ 1,2 mm)
 </details>
 
 ## Diavola
-<details><summary>Controlli superati (76)</summary>
+<details><summary>Controlli superati (70)</summary>
 
 - ✅ Ingredienti identici al messaggio del produttore (stesso testo, stesso ordine, stesse percentuali)
 - ✅ Tracce identiche al messaggio del produttore
@@ -111,7 +105,7 @@
 - ✅ [stampante] nessun dato di altri gusti
 - ✅ [stampante] codice a barre letto dalle barre: 8052675470062
 - ✅ [stampante] valori nutrizionali stampati (1076 kJ / 257 kcal)
-- ✅ [stampante] campi compilabili vuoti: peso, scadenza, lotto, codice busta
+- ✅ [stampante] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata
 - ✅ [stampante] formato 150 × 100 mm su entrambe le pagine
 - ✅ [stampante] caratteri incorporati
 - ✅ [stampante] fronte: sigillo surgelato
@@ -124,8 +118,6 @@
 - ✅ [stampante] retro: operatore
 - ✅ [stampante] retro: indirizzo
 - ✅ [stampante] retro: origine
-- ✅ [stampante] retro: materiale imballaggio
-- ✅ [stampante] retro: raccolta
 - ✅ [stampante] retro: conservazione
 - ✅ [stampante] nessun residuo (Caffè 6x6, vecchio indirizzo, "base/impasto", codice di prova)
 - ✅ [termica] solo bianco e nero (pixel colorati: 0%)
@@ -135,7 +127,7 @@
 - ✅ [colori] nessun dato di altri gusti
 - ✅ [colori] codice a barre letto dalle barre: 8052675470062
 - ✅ [colori] valori nutrizionali stampati (1076 kJ / 257 kcal)
-- ✅ [colori] campi compilabili vuoti: peso, scadenza, lotto, codice busta
+- ✅ [colori] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata
 - ✅ [colori] formato 150 × 100 mm su entrambe le pagine
 - ✅ [colori] caratteri incorporati
 - ✅ [colori] fronte: sigillo surgelato
@@ -148,8 +140,6 @@
 - ✅ [colori] retro: operatore
 - ✅ [colori] retro: indirizzo
 - ✅ [colori] retro: origine
-- ✅ [colori] retro: materiale imballaggio
-- ✅ [colori] retro: raccolta
 - ✅ [colori] retro: conservazione
 - ✅ [colori] nessun residuo (Caffè 6x6, vecchio indirizzo, "base/impasto", codice di prova)
 - ✅ [tipografia] ingredienti e tracce stampati per intero
@@ -158,7 +148,7 @@
 - ✅ [tipografia] nessun dato di altri gusti
 - ✅ [tipografia] codice a barre letto dalle barre: 8052675470062
 - ✅ [tipografia] valori nutrizionali stampati (1076 kJ / 257 kcal)
-- ✅ [tipografia] campi compilabili vuoti: peso, scadenza, lotto, codice busta
+- ✅ [tipografia] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata
 - ✅ [tipografia] formato 156 × 106 mm (taglio 150 × 100 + 3 mm) su entrambe le pagine
 - ✅ [tipografia] caratteri incorporati
 - ✅ [tipografia] fronte: sigillo surgelato
@@ -171,15 +161,13 @@
 - ✅ [tipografia] retro: operatore
 - ✅ [tipografia] retro: indirizzo
 - ✅ [tipografia] retro: origine
-- ✅ [tipografia] retro: materiale imballaggio
-- ✅ [tipografia] retro: raccolta
 - ✅ [tipografia] retro: conservazione
 - ✅ [tipografia] nessun residuo (Caffè 6x6, vecchio indirizzo, "base/impasto", codice di prova)
-- ✅ Altezza minima della x sul retro: 1.23 mm (≥ 1,2 mm)
+- ✅ Altezza minima della x sul retro: 1.26 mm (≥ 1,2 mm)
 </details>
 
 ## Ortolana
-<details><summary>Controlli superati (76)</summary>
+<details><summary>Controlli superati (70)</summary>
 
 - ✅ Ingredienti identici al messaggio del produttore (stesso testo, stesso ordine, stesse percentuali)
 - ✅ Tracce identiche al messaggio del produttore
@@ -192,7 +180,7 @@
 - ✅ [stampante] nessun dato di altri gusti
 - ✅ [stampante] codice a barre letto dalle barre: 8052675470055
 - ✅ [stampante] valori nutrizionali stampati (1000 kJ / 239 kcal)
-- ✅ [stampante] campi compilabili vuoti: peso, scadenza, lotto, codice busta
+- ✅ [stampante] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata
 - ✅ [stampante] formato 150 × 100 mm su entrambe le pagine
 - ✅ [stampante] caratteri incorporati
 - ✅ [stampante] fronte: sigillo surgelato
@@ -205,8 +193,6 @@
 - ✅ [stampante] retro: operatore
 - ✅ [stampante] retro: indirizzo
 - ✅ [stampante] retro: origine
-- ✅ [stampante] retro: materiale imballaggio
-- ✅ [stampante] retro: raccolta
 - ✅ [stampante] retro: conservazione
 - ✅ [stampante] nessun residuo (Caffè 6x6, vecchio indirizzo, "base/impasto", codice di prova)
 - ✅ [termica] solo bianco e nero (pixel colorati: 0%)
@@ -216,7 +202,7 @@
 - ✅ [colori] nessun dato di altri gusti
 - ✅ [colori] codice a barre letto dalle barre: 8052675470055
 - ✅ [colori] valori nutrizionali stampati (1000 kJ / 239 kcal)
-- ✅ [colori] campi compilabili vuoti: peso, scadenza, lotto, codice busta
+- ✅ [colori] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata
 - ✅ [colori] formato 150 × 100 mm su entrambe le pagine
 - ✅ [colori] caratteri incorporati
 - ✅ [colori] fronte: sigillo surgelato
@@ -229,8 +215,6 @@
 - ✅ [colori] retro: operatore
 - ✅ [colori] retro: indirizzo
 - ✅ [colori] retro: origine
-- ✅ [colori] retro: materiale imballaggio
-- ✅ [colori] retro: raccolta
 - ✅ [colori] retro: conservazione
 - ✅ [colori] nessun residuo (Caffè 6x6, vecchio indirizzo, "base/impasto", codice di prova)
 - ✅ [tipografia] ingredienti e tracce stampati per intero
@@ -239,7 +223,7 @@
 - ✅ [tipografia] nessun dato di altri gusti
 - ✅ [tipografia] codice a barre letto dalle barre: 8052675470055
 - ✅ [tipografia] valori nutrizionali stampati (1000 kJ / 239 kcal)
-- ✅ [tipografia] campi compilabili vuoti: peso, scadenza, lotto, codice busta
+- ✅ [tipografia] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata
 - ✅ [tipografia] formato 156 × 106 mm (taglio 150 × 100 + 3 mm) su entrambe le pagine
 - ✅ [tipografia] caratteri incorporati
 - ✅ [tipografia] fronte: sigillo surgelato
@@ -252,16 +236,14 @@
 - ✅ [tipografia] retro: operatore
 - ✅ [tipografia] retro: indirizzo
 - ✅ [tipografia] retro: origine
-- ✅ [tipografia] retro: materiale imballaggio
-- ✅ [tipografia] retro: raccolta
 - ✅ [tipografia] retro: conservazione
 - ✅ [tipografia] nessun residuo (Caffè 6x6, vecchio indirizzo, "base/impasto", codice di prova)
-- ✅ Altezza minima della x sul retro: 1.23 mm (≥ 1,2 mm)
+- ✅ Altezza minima della x sul retro: 1.26 mm (≥ 1,2 mm)
 </details>
 
 ## Broccoletti e salsiccia
 - ℹ️ Valori nutrizionali non ancora forniti dal produttore: sono campi compilabili nel PDF.
-<details><summary>Controlli superati (73)</summary>
+<details><summary>Controlli superati (67)</summary>
 
 - ✅ Ingredienti identici al messaggio del produttore (stesso testo, stesso ordine, stesse percentuali)
 - ✅ Tracce identiche al messaggio del produttore
@@ -273,7 +255,7 @@
 - ✅ [stampante] denominazione "Pizza romana Broccoletti e salsiccia surgelata" su fronte e retro
 - ✅ [stampante] nessun dato di altri gusti
 - ✅ [stampante] codice a barre letto dalle barre: 8052675470079
-- ✅ [stampante] campi compilabili vuoti: peso, scadenza, lotto, codice busta + 8 valori nutrizionali
+- ✅ [stampante] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata + 8 valori nutrizionali
 - ✅ [stampante] formato 150 × 100 mm su entrambe le pagine
 - ✅ [stampante] caratteri incorporati
 - ✅ [stampante] fronte: sigillo surgelato
@@ -286,8 +268,6 @@
 - ✅ [stampante] retro: operatore
 - ✅ [stampante] retro: indirizzo
 - ✅ [stampante] retro: origine
-- ✅ [stampante] retro: materiale imballaggio
-- ✅ [stampante] retro: raccolta
 - ✅ [stampante] retro: conservazione
 - ✅ [stampante] nessun residuo (Caffè 6x6, vecchio indirizzo, "base/impasto", codice di prova)
 - ✅ [termica] solo bianco e nero (pixel colorati: 0%)
@@ -296,7 +276,7 @@
 - ✅ [colori] denominazione "Pizza romana Broccoletti e salsiccia surgelata" su fronte e retro
 - ✅ [colori] nessun dato di altri gusti
 - ✅ [colori] codice a barre letto dalle barre: 8052675470079
-- ✅ [colori] campi compilabili vuoti: peso, scadenza, lotto, codice busta + 8 valori nutrizionali
+- ✅ [colori] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata + 8 valori nutrizionali
 - ✅ [colori] formato 150 × 100 mm su entrambe le pagine
 - ✅ [colori] caratteri incorporati
 - ✅ [colori] fronte: sigillo surgelato
@@ -309,8 +289,6 @@
 - ✅ [colori] retro: operatore
 - ✅ [colori] retro: indirizzo
 - ✅ [colori] retro: origine
-- ✅ [colori] retro: materiale imballaggio
-- ✅ [colori] retro: raccolta
 - ✅ [colori] retro: conservazione
 - ✅ [colori] nessun residuo (Caffè 6x6, vecchio indirizzo, "base/impasto", codice di prova)
 - ✅ [tipografia] ingredienti e tracce stampati per intero
@@ -318,7 +296,7 @@
 - ✅ [tipografia] denominazione "Pizza romana Broccoletti e salsiccia surgelata" su fronte e retro
 - ✅ [tipografia] nessun dato di altri gusti
 - ✅ [tipografia] codice a barre letto dalle barre: 8052675470079
-- ✅ [tipografia] campi compilabili vuoti: peso, scadenza, lotto, codice busta + 8 valori nutrizionali
+- ✅ [tipografia] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata + 8 valori nutrizionali
 - ✅ [tipografia] formato 156 × 106 mm (taglio 150 × 100 + 3 mm) su entrambe le pagine
 - ✅ [tipografia] caratteri incorporati
 - ✅ [tipografia] fronte: sigillo surgelato
@@ -331,16 +309,14 @@
 - ✅ [tipografia] retro: operatore
 - ✅ [tipografia] retro: indirizzo
 - ✅ [tipografia] retro: origine
-- ✅ [tipografia] retro: materiale imballaggio
-- ✅ [tipografia] retro: raccolta
 - ✅ [tipografia] retro: conservazione
 - ✅ [tipografia] nessun residuo (Caffè 6x6, vecchio indirizzo, "base/impasto", codice di prova)
-- ✅ Altezza minima della x sul retro: 1.23 mm (≥ 1,2 mm)
+- ✅ Altezza minima della x sul retro: 1.26 mm (≥ 1,2 mm)
 </details>
 
 ## Patate e salsiccia
 - ℹ️ Valori nutrizionali non ancora forniti dal produttore: sono campi compilabili nel PDF.
-<details><summary>Controlli superati (73)</summary>
+<details><summary>Controlli superati (67)</summary>
 
 - ✅ Ingredienti identici al messaggio del produttore (stesso testo, stesso ordine, stesse percentuali)
 - ✅ Tracce identiche al messaggio del produttore
@@ -352,7 +328,7 @@
 - ✅ [stampante] denominazione "Pizza romana Patate e salsiccia surgelata" su fronte e retro
 - ✅ [stampante] nessun dato di altri gusti
 - ✅ [stampante] codice a barre letto dalle barre: 8052675470086
-- ✅ [stampante] campi compilabili vuoti: peso, scadenza, lotto, codice busta + 8 valori nutrizionali
+- ✅ [stampante] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata + 8 valori nutrizionali
 - ✅ [stampante] formato 150 × 100 mm su entrambe le pagine
 - ✅ [stampante] caratteri incorporati
 - ✅ [stampante] fronte: sigillo surgelato
@@ -365,8 +341,6 @@
 - ✅ [stampante] retro: operatore
 - ✅ [stampante] retro: indirizzo
 - ✅ [stampante] retro: origine
-- ✅ [stampante] retro: materiale imballaggio
-- ✅ [stampante] retro: raccolta
 - ✅ [stampante] retro: conservazione
 - ✅ [stampante] nessun residuo (Caffè 6x6, vecchio indirizzo, "base/impasto", codice di prova)
 - ✅ [termica] solo bianco e nero (pixel colorati: 0%)
@@ -375,7 +349,7 @@
 - ✅ [colori] denominazione "Pizza romana Patate e salsiccia surgelata" su fronte e retro
 - ✅ [colori] nessun dato di altri gusti
 - ✅ [colori] codice a barre letto dalle barre: 8052675470086
-- ✅ [colori] campi compilabili vuoti: peso, scadenza, lotto, codice busta + 8 valori nutrizionali
+- ✅ [colori] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata + 8 valori nutrizionali
 - ✅ [colori] formato 150 × 100 mm su entrambe le pagine
 - ✅ [colori] caratteri incorporati
 - ✅ [colori] fronte: sigillo surgelato
@@ -388,8 +362,6 @@
 - ✅ [colori] retro: operatore
 - ✅ [colori] retro: indirizzo
 - ✅ [colori] retro: origine
-- ✅ [colori] retro: materiale imballaggio
-- ✅ [colori] retro: raccolta
 - ✅ [colori] retro: conservazione
 - ✅ [colori] nessun residuo (Caffè 6x6, vecchio indirizzo, "base/impasto", codice di prova)
 - ✅ [tipografia] ingredienti e tracce stampati per intero
@@ -397,7 +369,7 @@
 - ✅ [tipografia] denominazione "Pizza romana Patate e salsiccia surgelata" su fronte e retro
 - ✅ [tipografia] nessun dato di altri gusti
 - ✅ [tipografia] codice a barre letto dalle barre: 8052675470086
-- ✅ [tipografia] campi compilabili vuoti: peso, scadenza, lotto, codice busta + 8 valori nutrizionali
+- ✅ [tipografia] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata + 8 valori nutrizionali
 - ✅ [tipografia] formato 156 × 106 mm (taglio 150 × 100 + 3 mm) su entrambe le pagine
 - ✅ [tipografia] caratteri incorporati
 - ✅ [tipografia] fronte: sigillo surgelato
@@ -410,9 +382,7 @@
 - ✅ [tipografia] retro: operatore
 - ✅ [tipografia] retro: indirizzo
 - ✅ [tipografia] retro: origine
-- ✅ [tipografia] retro: materiale imballaggio
-- ✅ [tipografia] retro: raccolta
 - ✅ [tipografia] retro: conservazione
 - ✅ [tipografia] nessun residuo (Caffè 6x6, vecchio indirizzo, "base/impasto", codice di prova)
-- ✅ Altezza minima della x sul retro: 1.23 mm (≥ 1,2 mm)
+- ✅ Altezza minima della x sul retro: 1.26 mm (≥ 1,2 mm)
 </details>

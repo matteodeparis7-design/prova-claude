@@ -129,7 +129,7 @@ table.nutri td.vuoto-n{color:transparent}
 .ingr{margin-bottom:.9mm}
 .riciclo{margin-top:auto;display:flex;align-items:center;gap:1.4mm}
 .riciclo svg{flex:none}
-.riciclo .txt{font-size:6.8pt;line-height:1.12}
+.riciclo .txt{font-size:6.8pt;line-height:1.12;flex:1;height:9.6mm}
 .riciclo .cod{display:inline-block;min-width:11mm;font-weight:700}
 
 .conserva{width:100%;border-collapse:collapse;font-family:BarlowC;font-size:7.2pt;line-height:1.05}
@@ -414,8 +414,7 @@ document.getElementById('testoPreparazione').innerHTML = conGrassetto(DATI.prepa
 const pr = DATI.produttore;
 document.getElementById('testoProduttore').innerHTML = `Prodotto e confezionato da:<br><b>${esc(pr.ragione)}</b><br>${esc(pr.indirizzo)}<br>P.IVA ${esc(pr.piva)} · Origine: ${esc(pr.origine)}`;
 const im = DATI.imballaggio;
-document.getElementById('testoRiciclo').innerHTML =
-  `<b>${esc(im.componente.toUpperCase())}</b> · ${esc(im.materiale)} <span class="cod" id="codImb">${MODULO ? '' : '___'}</span><br>Raccolta: <b>${esc(im.raccolta.toUpperCase())}</b>. Verifica le disposizioni del tuo Comune.`;
+document.getElementById('testoRiciclo').innerHTML = '';   // etichettatura ambientale: la compila il produttore nel PDF
 // --- peso (si compila nel PDF)
 document.getElementById('pesoVal').innerHTML = MODULO ? '<span style="display:inline-block;width:11.5mm"></span>' : '<span class="vuoto"></span>';
 // --- codice a barre
@@ -505,12 +504,9 @@ const misuraCampi = () => {
   campi.push(Object.assign(rect(tmc.left, tmc.top - 1, tmc.right, tmc.bottom + 1.5), { nome: 'Da consumarsi entro', tipo: 'testo', pt: 8, grassetto: true,
     aiuto: 'Data, es. 31/12/2027' }));
   campi.push(Object.assign(rect(lot.left, lot.top - 3, lot.right, lot.bottom + 2), { nome: 'Lotto', tipo: 'testo', pt: 8, grassetto: true, aiuto: 'Numero di lotto' }));
-  const cod = box(document.getElementById('codImb')), rtx = box(document.getElementById('testoRiciclo').parentNode);
-  const cc = (cod.top + cod.bottom) / 2;      // campo di testo centrato sulla riga "BUSTA · Plastica"
-  const rigaBusta = (() => { const rg = document.createRange(); rg.setStart(document.getElementById('testoRiciclo').firstChild, 0); rg.setEnd(document.getElementById('testoRiciclo').firstChild, 1); return rg.getBoundingClientRect(); })();
-  const cB = (rigaBusta.top + rigaBusta.bottom) / 2;
-  campi.push(Object.assign(rect(cod.left - 1, cB - 7, rtx.right, cB + 7), { nome: 'Codice materiale busta', tipo: 'testo', pt: 6.8, grassetto: true,
-    aiuto: 'Codice del materiale della busta, indicato dal fornitore delle buste: PP 5, LDPE 4, HDPE 2, PET 1 oppure O 7 per i materiali accoppiati.' }));
+  const ric = box(document.getElementById('testoRiciclo'));
+  campi.push(Object.assign(rect(ric.left, ric.top, ric.right, ric.bottom), { nome: 'Raccolta differenziata', tipo: 'multi', pt: 6.8,
+    aiuto: 'Indicazioni per lo smaltimento della busta, es.: BUSTA - Plastica PP 5. Raccolta: PLASTICA. Verifica le disposizioni del tuo Comune.' }));
   document.querySelectorAll('table.nutri td.vuoto-n').forEach(td => {
     const r = box(td), et = td.previousElementSibling.textContent.trim();
     const lab = box(td.previousElementSibling.firstChild ? (() => { const rg = document.createRange(); rg.selectNodeContents(td.previousElementSibling); return { getBoundingClientRect: () => rg.getBoundingClientRect() }; })() : td);

@@ -84,10 +84,10 @@ from pypdf import PdfReader
 r=PdfReader(sys.argv[1]); f=r.get_fields() or {}
 print(json.dumps({'campi':{k:str(v.get('/V') or '') for k,v in f.items()},'pag':[[round(float(p.mediabox.width)/72*25.4,1),round(float(p.mediabox.height)/72*25.4,1)] for p in r.pages],'trim':[[round(float(p.trimbox.width)/72*25.4,1),round(float(p.trimbox.height)/72*25.4,1)] for p in r.pages]}))`, f]);
       const I = JSON.parse(info);
-      const attesi = ['Peso netto (g)', 'Da consumarsi entro', 'Lotto', 'Codice materiale busta'];
+      const attesi = ['Peso netto (g)', 'Da consumarsi entro', 'Lotto', 'Raccolta differenziata'];
       const nNutri = G.fonte_nutrizione ? 0 : 8;
       c(attesi.every(x => x in I.campi) && Object.keys(I.campi).length === 4 + nNutri && Object.values(I.campi).every(x => x === ''),
-        `[${tag}] campi compilabili vuoti: peso, scadenza, lotto, codice busta${nNutri ? ' + 8 valori nutrizionali' : ''}`);
+        `[${tag}] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata${nNutri ? ' + 8 valori nutrizionali' : ''}`);
       c(I.trim.every(([w, h]) => w === 150 && h === 100) && I.pag.every(([w, h]) => v.includes('3mm') ? (w === 156 && h === 106) : (w === 150 && h === 100)),
         `[${tag}] formato ${v.includes('3mm') ? '156 × 106 mm (taglio 150 × 100 + 3 mm)' : '150 × 100 mm'} su entrambe le pagine`);
       c(!/Type 3/.test(sh('pdffonts', [f])), `[${tag}] caratteri incorporati`);
@@ -95,7 +95,7 @@ print(json.dumps({'campi':{k:str(v.get('/V') or '') for k,v in f.items()},'pag':
         c(T1.replace(/[^a-z]/g, '').includes(x.toLowerCase()), `[${tag}] fronte: ${m}`);
       for (const [x, m] of [['Una volta scongelato, il prodotto non deve essere ricongelato', 'non ricongelare'], ['Da consumarsi preferibilmente entro il', 'scadenza'], ['Lotto', 'lotto'],
         ['PESO NETTO', 'peso netto'], ['Gustoso di Boccuccia Angelo', 'operatore'], ['Contrada Toce, 9 – 00033 Cave (RM)', 'indirizzo'], ['Origine: Italia', 'origine'],
-        ['BUSTA · Plastica', 'materiale imballaggio'], ['Raccolta: PLASTICA', 'raccolta'], ['fino alla data', 'conservazione']])
+        ['fino alla data', 'conservazione']])
         c(T2.includes(N(x)), `[${tag}] retro: ${m}`);
       c(!/caff[eè] ?6x6|giorgioli|base per|impasto|patch|470031/i.test(t1 + t2), `[${tag}] nessun residuo (Caffè 6x6, vecchio indirizzo, "base/impasto", codice di prova)`);
       if (v === 'STAMPANTE_TERMICA') {
