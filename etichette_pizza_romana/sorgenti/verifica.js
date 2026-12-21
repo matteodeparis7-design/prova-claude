@@ -40,12 +40,12 @@ sh('pdftotext', ['-layout', FONTE, '-']).split(/[\n\f](?=PIZZA )/).forEach(b => 
   const { GUSTI, COMUNI } = await p.evaluate(() => ({ GUSTI, COMUNI }));
   const righe = [], dettagli = [];
   let totKo = 0;
-  const ordineAtteso = ['margherita', 'diavola', 'ortolana', 'broccoletti', 'patate'];
+  const ordineAtteso = ['margherita', 'diavola', 'ortolana', 'broccoletti', 'patate', 'boscaiola'];
   const comuni = [];
   const ck = (lista, c, m) => lista.push([c, m]);
-  ck(comuni, JSON.stringify(Object.keys(GUSTI)) === JSON.stringify(ordineAtteso), 'Ordine dei gusti: Margherita, Diavola, Ortolana (come il documento nutrizionale), poi le due nuove Broccoletti e salsiccia, Patate e salsiccia');
+  ck(comuni, JSON.stringify(Object.keys(GUSTI)) === JSON.stringify(ordineAtteso), 'Ordine dei gusti: Margherita, Diavola, Ortolana (come il documento nutrizionale), poi le nuove Broccoletti e salsiccia, Patate e salsiccia, Boscaiola');
   const eans = Object.values(GUSTI).map(g => g.ean);
-  ck(comuni, new Set(eans).size === 5, 'Cinque codici a barre tutti diversi: ' + eans.join(', '));
+  const eanOk = eans.filter(Boolean); ck(comuni, new Set(eanOk).size === eanOk.length, 'Codici a barre forniti tutti diversi: ' + eanOk.join(', '));
   ck(comuni, Object.keys(fonte).join('|') === 'PIZZA MARGHERITA|PIZZA MOZZARELLA E SALUMI / INSACCATI|PIZZA ORTOLANA|PIZZA PATATE E SALSICCIA E BOSCAIOLA', 'Documenti nutrizionali del produttore letti: Margherita, Mozzarella e salumi (= Diavola), Ortolana, Patate e salsiccia e boscaiola (= le due nuove pizze)');
   let s = 0; const pv = COMUNI.produttore.piva; for (let i = 0; i < 10; i++) { let d = +pv[i]; if (i % 2) { d *= 2; if (d > 9) d -= 9; } s += d; }
   ck(comuni, (10 - s % 10) % 10 === +pv[10], `Partita IVA ${pv} formalmente valida`);
@@ -79,8 +79,8 @@ sh('pdftotext', ['-layout', FONTE, '-']).split(/[\n\f](?=PIZZA )/).forEach(b => 
       c(T1.includes(N(`${G.nome} surgelata`)) && T2.includes(N(`Pizza romana ${G.nome} surgelata`)), `[${tag}] denominazione "Pizza romana ${G.nome} surgelata" su fronte e retro`);
       const altri = Object.values(GUSTI).filter(o => o.nome !== G.nome && !G.nome.includes(o.nome)).filter(o => T1.includes(N(o.nome + ' surgelata')) || T2.includes(N('Pizza romana ' + o.nome)));
       c(!altri.length, `[${tag}] nessun dato di altri gusti`);
-      const letto = sh('python3', ['-I', path.join(__dirname, 'decodifica_ean.py'), f, '2']).trim();
-      c(letto === G.ean, `[${tag}] codice a barre letto dalle barre: ${letto}`);
+      const letto = G.ean ? sh('python3', ['-I', path.join(__dirname, 'decodifica_ean.py'), f, '2']).trim() : '';
+      if (G.ean) c(letto === G.ean, `[${tag}] codice a barre letto dalle barre: ${letto}`);
       if (G.fonte_nutrizione) {
         const n = G.nutrizione, en = `${Math.round(v2n(n.energia_kj))} kJ / ${Math.round(v2n(n.energia_kcal))} kcal`;
         const r = t2.split('\n');
@@ -126,6 +126,7 @@ print(round(m*100,3))`, tmp]).trim();
       .filter(e => e.textContent.trim()).map(e => { const cs = getComputedStyle(e); return [cs.fontFamily.split(',')[0].replace(/"/g, ''), parseFloat(cs.fontSize) * 25.4 / 96]; }));
     const min = Math.min(...mis.map(([fm, mm]) => mm * (xh[fm] || .5)));
     c(min >= 1.2, `Altezza minima della x sul retro: ${min.toFixed(2)} mm (≥ 1,2 mm)`);
+    if (!G.ean) note.push('Codice a barre non ancora fornito dal produttore: al suo posto c\'è il riquadro "Codice a barre da inserire".');
     if (!G.fonte_nutrizione) note.push('Valori nutrizionali non ancora forniti dal produttore: sono campi compilabili nel PDF.');
     totKo += ko.length;
     righe.push(`| ${G.nome} | ${G.ean} | ${G.fonte_nutrizione ? 'stampati' : 'da compilare'} | ${ok.length} | ${ko.length} |`);

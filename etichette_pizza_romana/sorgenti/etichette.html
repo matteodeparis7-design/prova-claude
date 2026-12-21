@@ -188,6 +188,11 @@ const GUSTI = {
     nome: 'Patate e salsiccia', fonte_nutrizione: 'PIZZA PATATE E SALSICCIA E BOSCAIOLA', ean: '8052675470086',
     nutrizione: { energia_kj: '1.058', energia_kcal: '252', grassi: '10,35', saturi: '3,9', carboidrati: '28,5', zuccheri: '1,7', fibre: '1,53', proteine: '10,53', sale: '1,33' },
     ingredienti: 'Farina di **grano** tenero tipo "0", mozzarella 21% (**latte**, sale, caglio, fermenti lattici), acqua, patate 19%, salsiccia di suino 12% [carne di suino, sale, pepe, aglio, destrosio, antiossidante: acido ascorbico], semola rimacinata di **grano** duro, farina di **soia**, pasta acida (**glutine**), farina di riso, olio extra vergine di oliva, olio di semi di girasole, sale, rosmarino, lievito naturale, aromi.'
+  },
+  boscaiola: {
+    nome: 'Boscaiola', fonte_nutrizione: 'PIZZA PATATE E SALSICCIA E BOSCAIOLA', ean: '',   // codice a barre non ancora fornito dal produttore
+    nutrizione: { energia_kj: '1.058', energia_kcal: '252', grassi: '10,35', saturi: '3,9', carboidrati: '28,5', zuccheri: '1,7', fibre: '1,53', proteine: '10,53', sale: '1,33' },
+    ingredienti: 'Farina di **grano** tenero tipo "0", mozzarella 21% (**latte**, sale, caglio, fermenti lattici), acqua, salsiccia di suino 14% [carne di suino, sale, pepe, aglio, destrosio, antiossidante: acido ascorbico], funghi 14%, semola rimacinata di **grano** duro, farina di **soia**, pasta acida (**glutine**), farina di riso, olio extra vergine di oliva, olio di semi di girasole, sale, rosmarino, lievito naturale, aromi.'
   }
 };
 const GUSTO = new URLSearchParams(location.search).get('gusto') || Object.keys(GUSTI)[0];

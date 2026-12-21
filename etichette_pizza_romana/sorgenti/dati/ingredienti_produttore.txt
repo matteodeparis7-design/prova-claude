@@ -15,5 +15,8 @@ Può contenere tracce di frutta a guscio e sesamo.
 [patate]
 Farina di grano tenero tipo "0", mozzarella 21% (latte, sale, caglio, fermenti lattici), acqua, patate 19%, salsiccia di suino 12% [carne di suino, sale, pepe, aglio, destrosio, antiossidante: acido ascorbico], semola rimacinata di grano duro, farina di soia, pasta acida (glutine), farina di riso, olio extra vergine di oliva, olio di semi di girasole, sale, rosmarino, lievito naturale, aromi.
 Può contenere tracce di frutta a guscio e sesamo.
+[boscaiola]
+Farina di grano tenero tipo "0", mozzarella 21% (latte, sale, caglio, fermenti lattici), acqua,  salsiccia di suino 14% [carne di suino, sale, pepe, aglio, destrosio, antiossidante: acido ascorbico], funghi 14%, semola rimacinata di grano duro, farina di soia, pasta acida (glutine), farina di riso, olio extra vergine di oliva, olio di semi di girasole, sale, rosmarino, lievito naturale, aromi.
+Può contenere tracce di frutta a guscio e sesamo.
 [preparazione]
 Cottura in forno: Preriscaldare a 220 °C. Togliere l'involucro e cuocere per 8 /10 minuti, o fino a doratura desiderata (i tempi possono variare in base al forno).
