@@ -10,11 +10,12 @@
 | Broccoletti e salsiccia | 8052675470079 | stampati | 71 | 0 |
 | Patate e salsiccia | 8052675470086 | stampati | 71 | 0 |
 | Boscaiola |  | stampati | 68 | 0 |
+| Napoli |  | stampati | 68 | 0 |
 
 ## Controlli generali
-- ✅ Ordine dei gusti: Margherita, Diavola, Ortolana (come il documento nutrizionale), poi le nuove Broccoletti e salsiccia, Patate e salsiccia, Boscaiola
+- ✅ Ordine dei gusti: Margherita, Diavola, Ortolana (come il documento nutrizionale), poi le nuove Broccoletti e salsiccia, Patate e salsiccia, Boscaiola, Napoli
 - ✅ Codici a barre forniti tutti diversi: 8052675470048, 8052675470062, 8052675470055, 8052675470079, 8052675470086
-- ✅ Documenti nutrizionali del produttore letti: Margherita, Mozzarella e salumi (= Diavola), Ortolana, Patate e salsiccia e boscaiola (= le due nuove pizze)
+- ✅ Documenti nutrizionali del produttore letti: Margherita, Mozzarella e salumi (= Diavola), Ortolana, Patate e salsiccia e boscaiola (= le nuove pizze), Napoli
 - ✅ Partita IVA 13331521008 formalmente valida
 
 ## Margherita
@@ -453,6 +454,80 @@
 - ✅ [tipografia] denominazione "Pizza romana Boscaiola surgelata" su fronte e retro
 - ✅ [tipografia] nessun dato di altri gusti
 - ✅ [tipografia] valori nutrizionali stampati (1058 kJ / 252 kcal)
+- ✅ [tipografia] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata
+- ✅ [tipografia] formato 156 × 106 mm (taglio 150 × 100 + 3 mm) su entrambe le pagine
+- ✅ [tipografia] caratteri incorporati
+- ✅ [tipografia] fronte: sigillo surgelato
+- ✅ [tipografia] fronte: bollino tricolore
+- ✅ [tipografia] fronte: nastro artigianale
+- ✅ [tipografia] retro: non ricongelare
+- ✅ [tipografia] retro: scadenza
+- ✅ [tipografia] retro: lotto
+- ✅ [tipografia] retro: peso netto
+- ✅ [tipografia] retro: operatore
+- ✅ [tipografia] retro: indirizzo
+- ✅ [tipografia] retro: origine
+- ✅ [tipografia] retro: conservazione
+- ✅ [tipografia] nessun residuo (Caffè 6x6, vecchio indirizzo, "base/impasto", codice di prova)
+- ✅ Altezza minima della x sul retro: 1.26 mm (≥ 1,2 mm)
+</details>
+
+## Napoli
+- ℹ️ Codice a barre non ancora fornito dal produttore: al suo posto c'è il riquadro "Codice a barre da inserire".
+<details><summary>Controlli superati (68)</summary>
+
+- ✅ Ingredienti identici al messaggio del produttore (stesso testo, stesso ordine, stesse percentuali)
+- ✅ Tracce identiche al messaggio del produttore
+- ✅ Allergeni in grassetto: grano, latte, soia, glutine, pesce (e nelle tracce frutta a guscio, sesamo) – art. 21 Reg. UE 1169/2011
+- ✅ Percentuali degli ingredienti caratterizzanti (QUID, art. 22) riportate: 3
+- ✅ Valori nutrizionali identici al documento del produttore ("PIZZA NAPOLI")
+- ✅ Preparazione uguale al messaggio del produttore (versione corretta: 8–10 minuti)
+- ✅ [stampante] ingredienti e tracce stampati per intero
+- ✅ [stampante] preparazione stampata
+- ✅ [stampante] denominazione "Pizza romana Napoli surgelata" su fronte e retro
+- ✅ [stampante] nessun dato di altri gusti
+- ✅ [stampante] valori nutrizionali stampati (853 kJ / 202 kcal)
+- ✅ [stampante] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata
+- ✅ [stampante] formato 150 × 100 mm su entrambe le pagine
+- ✅ [stampante] caratteri incorporati
+- ✅ [stampante] fronte: sigillo surgelato
+- ✅ [stampante] fronte: bollino tricolore
+- ✅ [stampante] fronte: nastro artigianale
+- ✅ [stampante] retro: non ricongelare
+- ✅ [stampante] retro: scadenza
+- ✅ [stampante] retro: lotto
+- ✅ [stampante] retro: peso netto
+- ✅ [stampante] retro: operatore
+- ✅ [stampante] retro: indirizzo
+- ✅ [stampante] retro: origine
+- ✅ [stampante] retro: conservazione
+- ✅ [stampante] nessun residuo (Caffè 6x6, vecchio indirizzo, "base/impasto", codice di prova)
+- ✅ [termica] solo bianco e nero (pixel colorati: 0%)
+- ✅ [colori] ingredienti e tracce stampati per intero
+- ✅ [colori] preparazione stampata
+- ✅ [colori] denominazione "Pizza romana Napoli surgelata" su fronte e retro
+- ✅ [colori] nessun dato di altri gusti
+- ✅ [colori] valori nutrizionali stampati (853 kJ / 202 kcal)
+- ✅ [colori] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata
+- ✅ [colori] formato 150 × 100 mm su entrambe le pagine
+- ✅ [colori] caratteri incorporati
+- ✅ [colori] fronte: sigillo surgelato
+- ✅ [colori] fronte: bollino tricolore
+- ✅ [colori] fronte: nastro artigianale
+- ✅ [colori] retro: non ricongelare
+- ✅ [colori] retro: scadenza
+- ✅ [colori] retro: lotto
+- ✅ [colori] retro: peso netto
+- ✅ [colori] retro: operatore
+- ✅ [colori] retro: indirizzo
+- ✅ [colori] retro: origine
+- ✅ [colori] retro: conservazione
+- ✅ [colori] nessun residuo (Caffè 6x6, vecchio indirizzo, "base/impasto", codice di prova)
+- ✅ [tipografia] ingredienti e tracce stampati per intero
+- ✅ [tipografia] preparazione stampata
+- ✅ [tipografia] denominazione "Pizza romana Napoli surgelata" su fronte e retro
+- ✅ [tipografia] nessun dato di altri gusti
+- ✅ [tipografia] valori nutrizionali stampati (853 kJ / 202 kcal)
 - ✅ [tipografia] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata
 - ✅ [tipografia] formato 156 × 106 mm (taglio 150 × 100 + 3 mm) su entrambe le pagine
 - ✅ [tipografia] caratteri incorporati

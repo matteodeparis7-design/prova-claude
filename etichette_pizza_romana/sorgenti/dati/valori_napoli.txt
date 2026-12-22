@@ -1,0 +1,10 @@
+# Trascrizione letterale della pagina "Pizza Napoli" del documento del produttore (dati/valori-nutrizionali-pizze_v2_con_napoli.pdf).
+PIZZA NAPOLI
+Energia 853 kJ / 202 kcal
+Grassi 5,6 g
+saturi 2,5 g
+Carboidrati 28,4 g
+zuccheri 1,8 g
+Fibre 1,2 g
+Proteine 9,0 g
+Sale 0,89 g

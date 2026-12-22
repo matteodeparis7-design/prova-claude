@@ -193,6 +193,11 @@ const GUSTI = {
     nome: 'Boscaiola', fonte_nutrizione: 'PIZZA PATATE E SALSICCIA E BOSCAIOLA', ean: '',   // codice a barre non ancora fornito dal produttore
     nutrizione: { energia_kj: '1.058', energia_kcal: '252', grassi: '10,35', saturi: '3,9', carboidrati: '28,5', zuccheri: '1,7', fibre: '1,53', proteine: '10,53', sale: '1,33' },
     ingredienti: 'Farina di **grano** tenero tipo "0", mozzarella 21% (**latte**, sale, caglio, fermenti lattici), acqua, salsiccia di suino 14% [carne di suino, sale, pepe, aglio, destrosio, antiossidante: acido ascorbico], funghi 14%, semola rimacinata di **grano** duro, farina di **soia**, pasta acida (**glutine**), farina di riso, olio extra vergine di oliva, olio di semi di girasole, sale, rosmarino, lievito naturale, aromi.'
+  },
+  napoli: {   // produttore: ingredienti della Margherita + alici 5%
+    nome: 'Napoli', fonte_nutrizione: 'PIZZA NAPOLI', ean: '',   // codice a barre non ancora fornito dal produttore
+    nutrizione: { energia_kj: '853', energia_kcal: '202', grassi: '5,6', saturi: '2,5', carboidrati: '28,4', zuccheri: '1,8', fibre: '1,2', proteine: '9,0', sale: '0,89' },
+    ingredienti: 'Acqua, farina di **grano** tenero tipo "0", polpa di pomodoro 20%, mozzarella 20% (**latte**, sale, caglio, fermenti lattici), alici 5% (**pesce**), semola rimacinata di **grano** duro, farina di **soia**, pasta acida (**glutine**), farina di riso, olio extra vergine di oliva, olio di semi di girasole, sale, lievito naturale.'
   }
 };
 const GUSTO = new URLSearchParams(location.search).get('gusto') || Object.keys(GUSTI)[0];
