@@ -9,12 +9,12 @@
 | Ortolana | 8052675470055 | stampati | 71 | 0 |
 | Broccoletti e salsiccia | 8052675470079 | stampati | 71 | 0 |
 | Patate e salsiccia | 8052675470086 | stampati | 71 | 0 |
-| Boscaiola |  | stampati | 68 | 0 |
-| Napoli |  | stampati | 68 | 0 |
+| Boscaiola | 8052675470093 | stampati | 71 | 0 |
+| Napoli | 8052675470109 | stampati | 71 | 0 |
 
 ## Controlli generali
 - ✅ Ordine dei gusti: Margherita, Diavola, Ortolana (come il documento nutrizionale), poi le nuove Broccoletti e salsiccia, Patate e salsiccia, Boscaiola, Napoli
-- ✅ Codici a barre forniti tutti diversi: 8052675470048, 8052675470062, 8052675470055, 8052675470079, 8052675470086
+- ✅ Codici a barre forniti tutti diversi: 8052675470048, 8052675470062, 8052675470055, 8052675470079, 8052675470086, 8052675470093, 8052675470109
 - ✅ Documenti nutrizionali del produttore letti: Margherita, Mozzarella e salumi (= Diavola), Ortolana, Patate e salsiccia e boscaiola (= le nuove pizze), Napoli
 - ✅ Partita IVA 13331521008 formalmente valida
 
@@ -399,8 +399,7 @@
 </details>
 
 ## Boscaiola
-- ℹ️ Codice a barre non ancora fornito dal produttore: al suo posto c'è il riquadro "Codice a barre da inserire".
-<details><summary>Controlli superati (68)</summary>
+<details><summary>Controlli superati (71)</summary>
 
 - ✅ Ingredienti identici al messaggio del produttore (stesso testo, stesso ordine, stesse percentuali)
 - ✅ Tracce identiche al messaggio del produttore
@@ -412,6 +411,7 @@
 - ✅ [stampante] preparazione stampata
 - ✅ [stampante] denominazione "Pizza romana Boscaiola surgelata" su fronte e retro
 - ✅ [stampante] nessun dato di altri gusti
+- ✅ [stampante] codice a barre letto dalle barre: 8052675470093
 - ✅ [stampante] valori nutrizionali stampati (1058 kJ / 252 kcal)
 - ✅ [stampante] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata
 - ✅ [stampante] formato 150 × 100 mm su entrambe le pagine
@@ -433,6 +433,7 @@
 - ✅ [colori] preparazione stampata
 - ✅ [colori] denominazione "Pizza romana Boscaiola surgelata" su fronte e retro
 - ✅ [colori] nessun dato di altri gusti
+- ✅ [colori] codice a barre letto dalle barre: 8052675470093
 - ✅ [colori] valori nutrizionali stampati (1058 kJ / 252 kcal)
 - ✅ [colori] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata
 - ✅ [colori] formato 150 × 100 mm su entrambe le pagine
@@ -453,6 +454,7 @@
 - ✅ [tipografia] preparazione stampata
 - ✅ [tipografia] denominazione "Pizza romana Boscaiola surgelata" su fronte e retro
 - ✅ [tipografia] nessun dato di altri gusti
+- ✅ [tipografia] codice a barre letto dalle barre: 8052675470093
 - ✅ [tipografia] valori nutrizionali stampati (1058 kJ / 252 kcal)
 - ✅ [tipografia] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata
 - ✅ [tipografia] formato 156 × 106 mm (taglio 150 × 100 + 3 mm) su entrambe le pagine
@@ -473,8 +475,7 @@
 </details>
 
 ## Napoli
-- ℹ️ Codice a barre non ancora fornito dal produttore: al suo posto c'è il riquadro "Codice a barre da inserire".
-<details><summary>Controlli superati (68)</summary>
+<details><summary>Controlli superati (71)</summary>
 
 - ✅ Ingredienti identici al messaggio del produttore (stesso testo, stesso ordine, stesse percentuali)
 - ✅ Tracce identiche al messaggio del produttore
@@ -486,6 +487,7 @@
 - ✅ [stampante] preparazione stampata
 - ✅ [stampante] denominazione "Pizza romana Napoli surgelata" su fronte e retro
 - ✅ [stampante] nessun dato di altri gusti
+- ✅ [stampante] codice a barre letto dalle barre: 8052675470109
 - ✅ [stampante] valori nutrizionali stampati (853 kJ / 202 kcal)
 - ✅ [stampante] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata
 - ✅ [stampante] formato 150 × 100 mm su entrambe le pagine
@@ -507,6 +509,7 @@
 - ✅ [colori] preparazione stampata
 - ✅ [colori] denominazione "Pizza romana Napoli surgelata" su fronte e retro
 - ✅ [colori] nessun dato di altri gusti
+- ✅ [colori] codice a barre letto dalle barre: 8052675470109
 - ✅ [colori] valori nutrizionali stampati (853 kJ / 202 kcal)
 - ✅ [colori] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata
 - ✅ [colori] formato 150 × 100 mm su entrambe le pagine
@@ -527,6 +530,7 @@
 - ✅ [tipografia] preparazione stampata
 - ✅ [tipografia] denominazione "Pizza romana Napoli surgelata" su fronte e retro
 - ✅ [tipografia] nessun dato di altri gusti
+- ✅ [tipografia] codice a barre letto dalle barre: 8052675470109
 - ✅ [tipografia] valori nutrizionali stampati (853 kJ / 202 kcal)
 - ✅ [tipografia] campi compilabili vuoti: peso, scadenza, lotto, raccolta differenziata
 - ✅ [tipografia] formato 156 × 106 mm (taglio 150 × 100 + 3 mm) su entrambe le pagine
