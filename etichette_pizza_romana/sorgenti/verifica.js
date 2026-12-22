@@ -62,7 +62,7 @@ for (const fv of ['valori_nuove_pizze.txt', 'valori_napoli.txt']) { const b = fs
     c(N('Può contenere tracce di ' + COMUNI.tracce.replace(/\*\*/g, '') + '.') === N(trProd), 'Tracce identiche al messaggio del produttore');
     const fuori = G.ingredienti.replace(/\*\*(.+?)\*\*/g, ' ').toLowerCase();
     const scoperti = ALLERGENI.filter(a => new RegExp('\\b' + a + '\\b').test(fuori));
-    c(!scoperti.length, scoperti.length ? 'Allergeni non in grassetto: ' + scoperti : 'Allergeni in grassetto: grano, latte, soia, glutine' + (/pesce/.test(G.ingredienti) ? ', pesce' : '') + ' (e nelle tracce frutta a guscio, sesamo) – art. 21 Reg. UE 1169/2011');
+    c(!scoperti.length, scoperti.length ? 'Allergeni non in grassetto: ' + scoperti : 'Allergeni in grassetto: grano, latte, soia, glutine' + (/\*\*alici\*\*/.test(G.ingredienti) ? ', alici (pesce)' : '') + ' (e nelle tracce frutta a guscio, sesamo) – art. 21 Reg. UE 1169/2011');
     const quid = (ingProd.match(/\d+%/g) || []).length;
     c(quid === (G.ingredienti.match(/\d+%/g) || []).length, `Percentuali degli ingredienti caratterizzanti (QUID, art. 22) riportate: ${quid}`);
     if (G.fonte_nutrizione) {

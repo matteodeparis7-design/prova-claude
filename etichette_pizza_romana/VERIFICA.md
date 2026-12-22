@@ -478,7 +478,7 @@
 
 - ✅ Ingredienti identici al messaggio del produttore (stesso testo, stesso ordine, stesse percentuali)
 - ✅ Tracce identiche al messaggio del produttore
-- ✅ Allergeni in grassetto: grano, latte, soia, glutine, pesce (e nelle tracce frutta a guscio, sesamo) – art. 21 Reg. UE 1169/2011
+- ✅ Allergeni in grassetto: grano, latte, soia, glutine, alici (pesce) (e nelle tracce frutta a guscio, sesamo) – art. 21 Reg. UE 1169/2011
 - ✅ Percentuali degli ingredienti caratterizzanti (QUID, art. 22) riportate: 3
 - ✅ Valori nutrizionali identici al documento del produttore ("PIZZA NAPOLI")
 - ✅ Preparazione uguale al messaggio del produttore (versione corretta: 8–10 minuti)
